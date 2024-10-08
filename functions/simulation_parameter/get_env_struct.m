@@ -1,0 +1,64 @@
+function sim_envoirment_out = get_env_struct(K, sim_param)
+%GET_ENVOIRMENT_STRUCT Return struct with the envoirment of the simulation
+%   This function constructs a struct containing different envoirment
+%   parameters
+% 
+% INPUT: 
+%	K - Number of ground users
+%	sim_parameter - Struct with the constant simulation parameters
+%
+% OUTPUT:
+%	sim_envoirment_out - Struct containing the different envoirment parameters
+%		- 'GU_pos', Position of the ground users (GU) [m]
+%		- 'BS_pos', Position of the base-station (BS) [m]
+%		- 'P_kmax', Maximum power for each ground user [dB]
+%		- 'beta_k', Number of data blocks transmitted per ground user
+%		- 'R_backhaul', Maximum rate for the backhaul channel
+%		- 'complexity_k', Complexity of for progressing at the DT server [cycle/bit]
+%		- 'h_k', Access channel fading coefficients
+%       - 'current_info_str', String for info about the current sim step
+
+% Maximum transmit power (equal distribution as default)
+P_kmax = ones(K, 1) * sim_param.P_kmax_equal; % Maximum power for each ground user [dB]
+
+% Position of the sensors (GU)
+GU_pos = [linspace(0.4, 0.6, K); 0.25 * ones(1, K); zeros(1, K)] * sim_param.length_flying_square;
+% GU_pos = [rand(2, K) * sim_param.length_flying_square; zeros(1, K)];
+
+% Position of the base-station (GU)
+BS_pos = [sim_param.length_flying_square/2 * ones(2, 1); 0];
+% BS_pos = [rand(2, 1) * sim_param.length_flying_square; 0];
+
+% Complexity of for progressing at the DT server
+complexity_k = 2 * 1e3 * ones(K, 1);
+
+% Processing freq o the sensor
+compression_freq_k = 4 * 1e5 * ones(K, 1);
+
+Data_k = 400e01 * ones(K, 1);
+
+% Calculate fading in access channel
+load('h_channel_test1.mat', 'save_h_access_k');
+h_k = save_h_access_k;
+
+distance_k = norms(GU_pos - BS_pos, 2).';
+H_k = sqrt(sim_param.A_0) * distance_k.^(-sim_param.pathloss_exp/2) .* h_k;
+
+compression_ratio_max_k = 10 * ones(K, 1);
+
+
+% Struct with the previously defined envoirment
+sim_envoirment_out = struct( ...
+    'GU_pos', GU_pos, ... % Position of the ground users (GU) [m]
+	'BS_pos', BS_pos, ...
+    'P_kmax', P_kmax, ... % Maximum power for each ground user [dB]
+    'complexity_k', complexity_k, ... % Complexity of for progressing at the DT server
+    'compression_freq_k', compression_freq_k, ... % Standard deviation of the channel
+    'compression_ratio_max_k', compression_ratio_max_k, ...
+	'Data_k', Data_k, ... % Amount of data that is transmitted
+	'h_k', h_k, ... % Channel fading coefficients
+	'H_k', H_k ...
+    );
+
+end
+
