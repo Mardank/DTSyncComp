@@ -12,7 +12,7 @@ T_total_compression = sum(T_compression_k);
 
 %% === Transmission time ===
 cvx_begin 
-    cvx_solver mosek;
+    cvx_solver mosek
     cvx_quiet true
 
 	% === Optimization Variables ===
@@ -43,6 +43,10 @@ cvx_begin
 			>= rate_k(k);
         end
 cvx_end
+
+if cvx_status ~= "Solved"
+    fprintf('CVX status is not "%s"\n', cvx_status)
+end
 
 %% === Transmission time ===
 cvx_begin 
@@ -75,6 +79,11 @@ cvx_end
 % for k = 1:K
 %     rate_tmp(k) = (-1) * rel_entr(bandwidth_k(k), bandwidth_k(k) + c_k(k)) ./ log(2);
 % end
+
+if cvx_status ~= "Solved"
+    fprintf('CVX status is not "%s"\n', cvx_status)
+end
+
 
 T_out = T_total_compression + T_total_transmission + T_total_processing;
 

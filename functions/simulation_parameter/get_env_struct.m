@@ -39,7 +39,11 @@ Data_k = 400e01 * ones(K, 1);
 
 % Calculate fading in access channel
 load('h_channel_test1.mat', 'save_h_access_k');
-h_k = save_h_access_k;
+if K == 3
+    h_k = save_h_access_k;
+else
+    h_k = get_h_channel(K, sim_param);
+end    
 
 distance_k = norms(GU_pos - BS_pos, 2).';
 H_k = sqrt(sim_param.A_0) * distance_k.^(-sim_param.pathloss_exp/2) .* h_k;

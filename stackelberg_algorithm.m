@@ -1,19 +1,26 @@
 % close all
 clear
 
-K = 3;
-L = 499;
-
-rng(2)
+K = 8;
+L = 99;
 
 % Load the system structures
 sim_param = get_param_struct();
 sim_env = get_env_struct(K, sim_param);
 sim_setting = get_setting_struct();
 
+sim_env.Data_k = sim_env.Data_k .* rand(K, 1);
+sim_env.complexity_k = sim_env.complexity_k .* rand(K, 1);
+sim_env.compression_freq_k = sim_env.compression_freq_k .* rand(K, 1);
+
 dim_lambda_k = 2;
 
-lambda_init = [25, 5; 4, 60; 30, 30] ;
+if K == 3
+    lambda_init = [25, 5; 4, 60; 30, 30];
+else 
+    lambda_init = round(rand(K,2) * 100);
+end
+
 lambda_k = lambda_init .* ones(K, 1);
 
 lambda_k_over_l = zeros(K, dim_lambda_k, L+1);
@@ -25,8 +32,11 @@ rate_k_over_l = zeros(K, L);
 bandwidth_k_over_l = zeros(K, L);
 processing_freq_server_k_over_l = zeros(K, L);
 
+T_total_last = 0;
+
 % Iterative 
 for l_iter = 1:L
+    %% Leader optimization problem
     result_leader = leader_opt_problem(K, lambda_k, sim_env, sim_param, sim_setting);
     
     fprintf('(l = %d) T_total = %f;\n', l_iter, result_leader.T_opt);
@@ -37,7 +47,8 @@ for l_iter = 1:L
     bandwidth_k_over_l(:, l_iter) = result_leader.bandwidth_k;
     processing_freq_server_k_over_l(:, l_iter) = result_leader.processing_freq_server_k;
     T_total_over_l(l_iter) = result_leader.T_opt;
-
+    
+    %% Subgradient update
     beta_opt_k = compression_ratio_follower_vec(lambda_k, sim_env, sim_param, sim_setting);
     beta_opt_func = @(x, k) compression_ratio_follower_single(x, k, sim_env, sim_param, sim_setting);
     
@@ -63,33 +74,70 @@ for l_iter = 1:L
     end
     
     lambda_k = lambda_k_over_l(:,:,l_iter+1);
+    if l_iter >= 5
+        if mean(abs(diff(T_total_over_l(l_iter-4:l_iter)))) <= 1e-2
+            break
+        end
+    end
 end
 
-diff_T_total = abs(diff(T_total_over_l));
+%% Test centralized algorithm
+res_alg_centralized = centralized_problem(K, sim_env, sim_param, sim_setting);
 
+fprintf('Centralized:\nT_total = %f;\n', res_alg_centralized.T_opt);
+
+%% Plot total time
 figure(1)
-subplot(3,2,1)
-grid on
-semilogy(1:L, T_total_over_l)
-subplot(3,2,2)
-grid on
-semilogy(1:L-1, diff_T_total)
 
-diff_bandwidth = diff(bandwidth_k_over_l, [], 2);
+diff_T_total = abs(diff(T_total_over_l(1:l_iter)));
+
+subplot(3,2,1)
+start_L = 1;
+semilogy(start_L:l_iter, T_total_over_l(start_L:l_iter))
+grid on
+xlabel('iteration l', 'Interpreter', 'latex')
+ylabel('Total time: $T_{total}^{(l)}$ [s]', 'Interpreter', 'latex')
+title('Total synchronization time over the iteration index l')
+
+subplot(3,2,2)
+semilogy(1:l_iter-1, diff_T_total)
+grid on
+xlabel('iteration l', 'Interpreter', 'latex')
+ylabel('$\Delta T_{total}^{(l)}$ [s]', 'Interpreter', 'latex')
+title('Difference in the total time between two iterations')
+
+%% Plot bandwidth
+diff_bandwidth = diff(bandwidth_k_over_l(:, 1:l_iter), [], 2);
 
 subplot(3,2,3)
+plot(1:l_iter, bandwidth_k_over_l(:, 1:l_iter))
 grid on
-plot(1:L, bandwidth_k_over_l)
-subplot(3,2,4)
-grid on
-plot(1:L-1, diff_bandwidth)
+xlabel('iteration l', 'Interpreter', 'latex')
+ylabel('Bandwidth $b_k^{(l)}$ [Hz]', 'Interpreter', 'latex')
+title('Bandwidth over the iteration index l')
 
-diff_lambda_k = abs(diff(squeeze(lambda_k_over_l(:, 2, :)), [], 2));
+subplot(3,2,4)
+plot(1:l_iter-1, diff_bandwidth)
+grid on
+xlabel('iteration l', 'Interpreter', 'latex')
+ylabel('$\Delta b_k^{(l)}$ [Hz]', 'Interpreter', 'latex')
+title('Difference in the bandwidth between two iterations')
+
+%% Plot 
+diff_lambda_k = abs(diff(squeeze(lambda_k_over_l(:, 2, 1:l_iter+1)), [], 2));
 
 subplot(3,2,5)
+semilogy(1:l_iter+1, squeeze(lambda_k_over_l(:, 2, 1:l_iter+1)))
 grid on
-semilogy(1:L+1, squeeze(lambda_k_over_l(:, 2, :)))
-subplot(3,2,6)
-grid on
-semilogy(1:L, diff_lambda_k)
+xlabel('iteration l', 'Interpreter', 'latex')
+ylabel('Dual variable: $\lambda_{k,2}^{(l)}$', 'Interpreter', 'latex')
+title('Dual variables over the iteration index l')
 
+subplot(3,2,6)
+semilogy(1:l_iter, diff_lambda_k)
+grid on
+xlabel('iteration l', 'Interpreter', 'latex')
+ylabel('$\Delta \lambda_{k,2}^{(l)}$', 'Interpreter', 'latex')
+title('Difference in the dual variables between two iterations')
+
+diff_rate_k = diff(rate_k_over_l, [], 2);
