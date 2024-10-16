@@ -1,17 +1,20 @@
 % close all
 clear
 
-K = 8;
-L = 99;
+% rng(2, 'twister')
+
+K = 4;
+L = 20;
 
 % Load the system structures
 sim_param = get_param_struct();
 sim_env = get_env_struct(K, sim_param);
 sim_setting = get_setting_struct();
 
-sim_env.Data_k = sim_env.Data_k .* rand(K, 1);
-sim_env.complexity_k = sim_env.complexity_k .* rand(K, 1);
-sim_env.compression_freq_k = sim_env.compression_freq_k .* rand(K, 1);
+% sim_env.Data_k = sim_env.Data_k .* rand(K, 1) * 2;
+% sim_env.complexity_k = sim_env.complexity_k .* rand(K, 1) * 2;
+% sim_env.compression_freq_k = sim_env.compression_freq_k .* rand(K, 1) * 2;
+% sim_env.P_kmax = sim_env.P_kmax .* rand(K, 1) * 2 + 0.01;
 
 dim_lambda_k = 2;
 
