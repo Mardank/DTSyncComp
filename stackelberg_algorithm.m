@@ -40,7 +40,7 @@ T_total_last = 0;
 % Iterative 
 for l_iter = 1:L
     %% Leader optimization problem
-    result_leader = leader_opt_problem(K, lambda_k, sim_env, sim_param, sim_setting);
+    result_leader = leader_opt_problem_minsum(K, lambda_k, sim_env, sim_param, sim_setting);
     
     fprintf('(l = %d) T_total = %f;\n', l_iter, result_leader.T_opt);
 
@@ -58,23 +58,7 @@ for l_iter = 1:L
     mu_opt_k = mu_transmission_follower_vec(lambda_k, rate_k, sim_env, sim_param, sim_setting);
     mu_opt_func = @(x, k) mu_transmission_follower_single(x, rate_k(k), k, sim_env, sim_param, sim_setting);
     
-    for k_iter = 1:K 
-        lambda_init = lambda_k(k_iter, :).';
-        rate = rate_k(k_iter);
-    
-        subgradient_follower_func = @(x) subgradient_follower(beta_opt_func(x, k_iter), mu_opt_func(x, k_iter));
-    
-        lagrange_follower_func = @(x) lagrange_follower(beta_opt_func(x, k_iter), mu_opt_func(x, k_iter), ...
-            rate, x, k_iter, sim_env, sim_param);
-        
-        % result_gradient_acsent = follower_gradient_ascent(lagrange_follower_func, subgradient_follower_func, ...
-        %     lambda_init, k_iter, sim_env, sim_param, sim_setting);
-        
-        lambda_next = follower_gradient_update(lagrange_follower_func, subgradient_follower_func, lambda_init, k_iter, ...
-            sim_env, sim_param, sim_setting);
-        
-        lambda_k_over_l(k_iter, :, l_iter+1) = lambda_next;
-    end
+    lambda_k_over_l(:, :, l_iter+1) = update_lambda_all_followers(K, lambda_k, rate_k, beta_opt_func, mu_opt_func, sim_env, sim_param, sim_setting);
     
     lambda_k = lambda_k_over_l(:,:,l_iter+1);
     if l_iter >= 5
@@ -85,62 +69,9 @@ for l_iter = 1:L
 end
 
 %% Test centralized algorithm
-res_alg_centralized = centralized_problem(K, sim_env, sim_param, sim_setting);
+res_alg_centralized = centralized_problem_minsum(K, sim_env, sim_param, sim_setting);
 
 fprintf('Centralized:\nT_total = %f;\n', res_alg_centralized.T_opt);
 
-%% Plot total time
-figure(1)
-
-diff_T_total = abs(diff(T_total_over_l(1:l_iter)));
-
-subplot(3,2,1)
-start_L = 1;
-semilogy(start_L:l_iter, T_total_over_l(start_L:l_iter))
-grid on
-xlabel('iteration l', 'Interpreter', 'latex')
-ylabel('Total time: $T_{total}^{(l)}$ [s]', 'Interpreter', 'latex')
-title('Total synchronization time over the iteration index l')
-
-subplot(3,2,2)
-semilogy(1:l_iter-1, diff_T_total)
-grid on
-xlabel('iteration l', 'Interpreter', 'latex')
-ylabel('$\Delta T_{total}^{(l)}$ [s]', 'Interpreter', 'latex')
-title('Difference in the total time between two iterations')
-
-%% Plot bandwidth
-diff_bandwidth = diff(bandwidth_k_over_l(:, 1:l_iter), [], 2);
-
-subplot(3,2,3)
-plot(1:l_iter, bandwidth_k_over_l(:, 1:l_iter))
-grid on
-xlabel('iteration l', 'Interpreter', 'latex')
-ylabel('Bandwidth $b_k^{(l)}$ [Hz]', 'Interpreter', 'latex')
-title('Bandwidth over the iteration index l')
-
-subplot(3,2,4)
-plot(1:l_iter-1, diff_bandwidth)
-grid on
-xlabel('iteration l', 'Interpreter', 'latex')
-ylabel('$\Delta b_k^{(l)}$ [Hz]', 'Interpreter', 'latex')
-title('Difference in the bandwidth between two iterations')
-
-%% Plot 
-diff_lambda_k = abs(diff(squeeze(lambda_k_over_l(:, 2, 1:l_iter+1)), [], 2));
-
-subplot(3,2,5)
-semilogy(1:l_iter+1, squeeze(lambda_k_over_l(:, 2, 1:l_iter+1)))
-grid on
-xlabel('iteration l', 'Interpreter', 'latex')
-ylabel('Dual variable: $\lambda_{k,2}^{(l)}$', 'Interpreter', 'latex')
-title('Dual variables over the iteration index l')
-
-subplot(3,2,6)
-semilogy(1:l_iter, diff_lambda_k)
-grid on
-xlabel('iteration l', 'Interpreter', 'latex')
-ylabel('$\Delta \lambda_{k,2}^{(l)}$', 'Interpreter', 'latex')
-title('Difference in the dual variables between two iterations')
-
-diff_rate_k = diff(rate_k_over_l, [], 2);
+%% Plot the simulation results over the iterations
+fig_out = plot_se_results(T_total_over_l, bandwidth_k_over_l, lambda_k_over_l, l_iter, 1);
