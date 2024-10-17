@@ -8,15 +8,15 @@ cvx_begin
     cvx_quiet true
 
 	% === Optimization Variables ===
-	variable bandwidth_k(K);
+	variable bandwidth_k(K) nonnegative;
     variable rate_k(K) nonnegative;
 	
 	variable compression_ratio_k(K);
-	variable processing_freq_server_k(K);
+	variable processing_freq_server_k(K) nonnegative;
 
-	variable T_compression_k(K);
-	variable T_transmission_k(K);
-	variable T_processing_k(K);
+	variable T_compression_k(K) nonnegative;
+	variable T_transmission_k(K) nonnegative;
+	variable T_processing_k(K) nonnegative;
     
     c_k = sim_env.P_kmax .* pow_pos(abs(sim_env.H_k),2) / sim_param.N_0;
 
@@ -40,12 +40,11 @@ cvx_begin
 		% C5a - Compression time
 		(sim_env.Data_k .* (exp(compression_ratio_k .* sim_param.compression_alg_const) - exp(sim_param.compression_alg_const)))./sim_env.compression_freq_k <= T_compression_k;
 		
-		% C5b - Transmission time
+		% C5b - Transmission time 
 		for k = 1:K
 			rate_k(k) ...
 			>= sim_env.Data_k(k) .* prod_inv([T_transmission_k(k), compression_ratio_k(k)]);
 		end
-		% bandwidth_k .* log2(1 + (sim_param.P_kmax_equal .* pow_pos(abs(sim_env.H_k),3))./(bandwidth_k .* sim_param.N_0)) >= sim_env .* Data_k ./ (T_transmission_k .* compression_ratio_k);
 	
 		% C5c - Processing time
 		sim_env.Data_k .* sim_env.complexity_k .* inv_pos(processing_freq_server_k) <= T_processing_k;

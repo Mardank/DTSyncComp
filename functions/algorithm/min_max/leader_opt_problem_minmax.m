@@ -1,4 +1,4 @@
-function result_leader = leader_opt_problem(K, lambda_k, sim_env, sim_param, sim_setting)
+function result_leader = leader_opt_problem_minmax(K, lambda_k, sim_env, sim_param, sim_setting)
 %LEADER_OPT_PROBLEM Summary of this function goes here
 %   Detailed explanation goes here
 
@@ -13,6 +13,7 @@ T_total_compression = sum(T_compression_k);
 %% === Transmission time ===
 cvx_begin 
     cvx_solver mosek
+    cvx_precision low
     cvx_quiet true
 
 	% === Optimization Variables ===

@@ -42,10 +42,12 @@ cvx_begin
 			(-1) * rel_entr(bandwidth_k(k), bandwidth_k(k) + c_k(k)) ./ log(2) ...
 			>= rate_k(k);
         end
+        % (-1) * rel_entr(bandwidth_k, bandwidth_k + c_k) ./ log(2) ...
+		% 	>= rate_k;
 cvx_end
 
 if cvx_status ~= "Solved"
-    fprintf('CVX status is not "%s"\n', cvx_status)
+    fprintf('CVX status r_k is "%s"\n', cvx_status)
 end
 
 %% === Transmission time ===
@@ -81,7 +83,7 @@ cvx_end
 % end
 
 if cvx_status ~= "Solved"
-    fprintf('CVX status is not "%s"\n', cvx_status)
+    fprintf('CVX status f_k^{DT} is "%s"\n', cvx_status)
 end
 
 
