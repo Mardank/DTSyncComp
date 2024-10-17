@@ -1,6 +1,9 @@
-function result_leader = centralized_problem_minmax(K, sim_env, sim_param, sim_setting)
+function result_leader = centralized_problem_minmax(K, sim_struct)
 %CENTRALIZED_PROBLEM Summary of this function goes here
 %   Detailed explanation goes here
+
+sim_env = sim_struct.sim_env;
+sim_param = sim_struct.sim_param;
 
 %% === Transmission time ===
 cvx_begin 

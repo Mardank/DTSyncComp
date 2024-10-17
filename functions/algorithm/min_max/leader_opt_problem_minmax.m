@@ -1,6 +1,9 @@
-function result_leader = leader_opt_problem_minmax(K, lambda_k, sim_env, sim_param, sim_setting)
+function result_leader = leader_opt_problem_minmax(K, lambda_k, sim_struct)
 %LEADER_OPT_PROBLEM Summary of this function goes here
 %   Detailed explanation goes here
+
+sim_env = sim_struct.sim_env;
+sim_param = sim_struct.sim_param;
 
 %% === Compression time ===
 compression_ratio_k = compression_ratio_follower_vec(lambda_k, sim_env, sim_param);

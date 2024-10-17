@@ -1,7 +1,9 @@
-function result_follower = follower_gradient_ascent(L_func, grad_L, x_init, k, sim_env, sim_param, sim_setting)
+function result_follower = follower_gradient_ascent(L_func, grad_L, x_init, k, sim_struct)
 %FOLLOWER_GRADIENT_ASCENT Summary of this function goes here
 %   Detailed explanation goes here
-    
+
+    sim_setting = sim_struct.sim_setting;
+
     I = sim_setting.follower_iteration_max;
     
     x_over_i = ones(2, I+1);

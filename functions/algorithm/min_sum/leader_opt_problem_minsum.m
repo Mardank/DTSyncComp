@@ -1,13 +1,16 @@
-function result_leader = leader_opt_problem(K, lambda_k, sim_env, sim_param, sim_setting)
+function result_leader = leader_opt_problem_minsum(K, lambda_k, sim_struct)
 %LEADER_OPT_PROBLEM Summary of this function goes here
 %   Detailed explanation goes here
 
+sim_env = sim_struct.sim_env;
+sim_param = sim_struct.sim_param;
+
 %% === Compression time ===
-compression_ratio_k = compression_ratio_follower_vec(lambda_k, sim_env, sim_param);
-% mu_transmission_k = mu_transmission_follower_vec(lambda_k, rate_k, sim_env, sim_param, sim_setting);
+compression_ratio_k = compression_ratio_follower_vec(lambda_k, sim_struct);
+% mu_transmission_k = mu_transmission_follower_vec(lambda_k, rate_k, sim_struct);
 
 T_compression_k = sim_env.Data_k ./ sim_env.compression_freq_k ...
-    .* func_compression_complexity(compression_ratio_k, sim_param);
+    .* func_compression_complexity(compression_ratio_k, sim_struct);
 T_total_compression = sum(T_compression_k);
 
 %% === Transmission time ===
@@ -25,7 +28,6 @@ cvx_begin
 
     % = Transmission time =
     T_transmission_k = sqrt(lambda_k(:, 2) .* sim_env.Data_k) .* pow_p(rate_k, -1/2);
-    % T_transmission_k = sim_env.Data_k  .* inv_pos(rate_tmp .* compression_ratio_k);
 
 	% === Objective Function ===
 	minimize(T_total_transmission)
