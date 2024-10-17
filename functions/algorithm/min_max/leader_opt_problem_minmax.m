@@ -1,17 +1,18 @@
-function result_leader = leader_opt_problem_minmax(K, lambda_k, sim_struct)
+function result_leader = leader_opt_problem_minmax(lambda_k, sim_struct)
 %LEADER_OPT_PROBLEM Summary of this function goes here
 %   Detailed explanation goes here
+
+K = sim_struct.K;
 
 sim_env = sim_struct.sim_env;
 sim_param = sim_struct.sim_param;
 
 %% === Compression time ===
-compression_ratio_k = compression_ratio_follower_vec(lambda_k, sim_env, sim_param);
+compression_ratio_k = compression_ratio_follower_vec(lambda_k, sim_struct);
 % mu_transmission_k = mu_transmission_follower_vec(lambda_k, rate_k, sim_env, sim_param, sim_setting);
 
 T_compression_k = sim_env.Data_k ./ sim_env.compression_freq_k ...
-    .* func_compression_complexity(compression_ratio_k, sim_param);
-T_total_compression = sum(T_compression_k);
+    .* func_compression_complexity(compression_ratio_k, sim_struct);
 
 %% === Transmission time ===
 cvx_begin 
@@ -24,15 +25,13 @@ cvx_begin
     variable processing_freq_server_k(K);
     variable rate_k(K) nonnegative;
 	
+    variable T_transmission_k(K);
     variable T_processing_k(K);
 
     variable T_total
     
     c_k = sim_env.P_kmax .* pow_pos(abs(sim_env.H_k),2) / sim_param.N_0;
 
-    % = Transmission time =
-    T_transmission_k = sqrt(lambda_k(:, 2) .* sim_env.Data_k) .* pow_p(rate_k, -1/2);
-    % T_transmission_k = sim_env.Data_k  .* inv_pos(rate_tmp .* compression_ratio_k);
 
 	% === Objective Function ===
 	minimize(T_total)
@@ -52,6 +51,9 @@ cvx_begin
 			(-1) * rel_entr(bandwidth_k(k), bandwidth_k(k) + c_k(k)) ./ log(2) ...
 			>= rate_k(k);
         end
+
+        % = Transmission time =
+        T_transmission_k >= sqrt(lambda_k(:, 2) .* sim_env.Data_k) .* pow_p(rate_k, -1/2);
 
         % = DT processing time = 
         pow_p(T_processing_k, -1) <= processing_freq_server_k ./ (sim_env.Data_k .* sim_env.complexity_k);

@@ -1,6 +1,8 @@
-function result_leader = leader_opt_problem_minsum(K, lambda_k, sim_struct)
+function result_leader = leader_opt_problem_minsum(lambda_k, sim_struct)
 %LEADER_OPT_PROBLEM Summary of this function goes here
 %   Detailed explanation goes here
+
+K = sim_struct.K;
 
 sim_env = sim_struct.sim_env;
 sim_param = sim_struct.sim_param;

@@ -1,6 +1,8 @@
-function result_leader = centralized_problem_minmax(K, sim_struct)
+function result_leader = centralized_problem_minmax(sim_struct)
 %CENTRALIZED_PROBLEM Summary of this function goes here
 %   Detailed explanation goes here
+
+K = sim_struct.K;
 
 sim_env = sim_struct.sim_env;
 sim_param = sim_struct.sim_param;
@@ -9,7 +11,7 @@ sim_param = sim_struct.sim_param;
 cvx_begin 
     cvx_solver mosek
     cvx_precision low
-    cvx_quiet false
+    cvx_quiet true
 
 	% === Optimization Variables ===
 	variable bandwidth_k(K) nonnegative;

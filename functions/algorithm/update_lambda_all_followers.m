@@ -1,7 +1,9 @@
-function lambda_next_out = update_lambda_all_followers(K, lambda_k, rate_k, beta_opt_func, mu_opt_func, sim_struct)
+function lambda_next_out = update_lambda_all_followers(lambda_k, rate_k, beta_opt_func, mu_opt_func, sim_struct)
 %UPDATE_LAMBDA_ALL_FOLLOWERS Summary of this function goes here
 %   Detailed explanation goes here
     
+    K = sim_struct.K;
+
     lambda_next_out = zeros(K, 2);
     
     for k_iter = 1:K 

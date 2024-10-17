@@ -1,17 +1,25 @@
-function sim_complete_out = get_complete_struct(K)
+function sim_complete_out = get_complete_struct(K, L)
 %GET_SIM_STRUCT Summary of this function goes here
 %   Detailed explanation goes here
     
     sim_param = get_param_struct();
     sim_env = get_env_struct(K, sim_param);
-    sim_setting = get_setting_struct();
+    sim_setting = get_setting_struct(L);
     
-    sim_env.Data_k = sim_env.Data_k .* rand(K, 1) * 2;
-    sim_env.complexity_k = sim_env.complexity_k .* rand(K, 1) * 2;
-    sim_env.compression_freq_k = sim_env.compression_freq_k .* rand(K, 1) * 2;
-    sim_env.P_kmax = sim_env.P_kmax .* rand(K, 1) * 2 + 0.01;
-
+    if sim_setting.get_random
+        sim_env.Data_k = sim_env.Data_k .* rand(K, 1) * 2;
+        sim_env.complexity_k = sim_env.complexity_k .* rand(K, 1) * 2;
+        sim_env.compression_freq_k = sim_env.compression_freq_k .* rand(K, 1) * 2;
+        sim_env.P_kmax = sim_env.P_kmax .* rand(K, 1) * 2 + 0.01;
+    else
+        sim_env.Data_k = load('sim_env_save').sim_struct.sim_env.Data_k;
+        sim_env.complexity_k = load('sim_env_save').sim_struct.sim_env.complexity_k;
+        sim_env.compression_freq_k = load('sim_env_save').sim_struct.sim_env.compression_freq_k;
+        sim_env.P_kmax = load('sim_env_save').sim_struct.sim_env.P_kmax;
+    end
+    
     sim_complete_out = struct( ...
+        'K', K, ...
         'sim_env', sim_env, ...
         'sim_param', sim_param, ...
         'sim_setting', sim_setting);

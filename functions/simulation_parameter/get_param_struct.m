@@ -35,7 +35,8 @@ sim_param_out = struct( ...
 	'beta_max', {12}, ... % Maximum compression ratio
 	'compression_alg_const', {5}, ... % Compression ratio
 	'length_flying_square', {100}, ... % Length of the flying square
-    'std_acces_sigma', {1} ... % Standard deviation of the channel
+    'std_acces_sigma', {1}, ... % Standard deviation of the channel
+    'dim_lambda_k', {2} ...
     );
 
 end
