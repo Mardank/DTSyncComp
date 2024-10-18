@@ -17,13 +17,13 @@ T_compression_k = sim_env.Data_k ./ sim_env.compression_freq_k ...
 %% === Transmission time ===
 cvx_begin 
     cvx_solver mosek
-    cvx_precision low
+    % cvx_precision low
     cvx_quiet true
 
 	% === Optimization Variables ===
 	variable bandwidth_k(K);
     variable processing_freq_server_k(K);
-    variable rate_k(K) nonnegative;
+    % variable rate_k(K) nonnegative;
 	
     variable T_transmission_k(K);
     variable T_processing_k(K);
@@ -32,6 +32,7 @@ cvx_begin
     
     c_k = sim_env.P_kmax .* pow_pos(abs(sim_env.H_k),2) / sim_param.N_0;
 
+    rate_k = (-1) * rel_entr(bandwidth_k, bandwidth_k + c_k) ./ log(2);
 
 	% === Objective Function ===
 	minimize(T_total)
@@ -47,10 +48,12 @@ cvx_begin
 		sum(processing_freq_server_k) <= sim_param.C_DT;
 
         % C3 - Communication rate
-        for k = 1:K
-			(-1) * rel_entr(bandwidth_k(k), bandwidth_k(k) + c_k(k)) ./ log(2) ...
-			>= rate_k(k);
-        end
+        % for k = 1:K
+		% 	(-1) * rel_entr(bandwidth_k(k), bandwidth_k(k) + c_k(k)) ./ log(2) ...
+		% 	>= rate_k(k);
+        % end
+        % (-1) * rel_entr(bandwidth_k, bandwidth_k + c_k) ./ log(2) >= rate_k
+
 
         % = Transmission time =
         T_transmission_k >= sqrt(lambda_k(:, 2) .* sim_env.Data_k) .* pow_p(rate_k, -1/2);
@@ -72,7 +75,7 @@ end
 % end
 
 
-T_out = sum(T_compression_k + T_transmission_k + T_processing_k);
+T_out = max(T_compression_k + T_transmission_k + T_processing_k);
 
 result_leader = struct( ...
     'rate_k', rate_k, ...

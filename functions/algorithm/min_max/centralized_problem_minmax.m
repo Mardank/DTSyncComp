@@ -10,7 +10,7 @@ sim_param = sim_struct.sim_param;
 %% === Transmission time ===
 cvx_begin 
     cvx_solver mosek
-    cvx_precision low
+    % cvx_precision low
     cvx_quiet true
 
 	% === Optimization Variables ===
@@ -59,7 +59,7 @@ if cvx_status ~= "Solved"
     fprintf('CVX status is "%s"\n', cvx_status)
 end
 
-T_out = sum(T_compression_k + T_transmission_k + T_processing_k);
+T_out = max(T_compression_k + T_transmission_k + T_processing_k);
 
 result_leader = struct( ...
     'bandwidth_k', bandwidth_k, ...

@@ -5,10 +5,12 @@ function result_leader = centralized_problem_minsum(sim_struct)
 sim_env = sim_struct.sim_env;
 sim_param = sim_struct.sim_param;
 
+K = sim_struct.K;
+
 %% === Transmission time ===
 cvx_begin 
     cvx_solver mosek
-    cvx_precision low
+    % cvx_precision low
     cvx_quiet true
 
 	% === Optimization Variables ===

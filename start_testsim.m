@@ -9,7 +9,6 @@ MC_max = 100;
 
 % Load the struct
 sim_struct = get_complete_struct(K, L);
-sim_struct.sim_setting.get_random = true;
 
 T_total_stackelberg = zeros(MC_max, 1);
 mean_T_total_stackelberg = zeros(MC_max, 1);
@@ -22,7 +21,7 @@ hold on
 mc_iter = 1;
 
 while mc_iter <= MC_max
-    try 
+    % try 
         %% Call stackelberg algorithm
         res_out = stackelberg_algorithm(sim_struct);
         
@@ -66,14 +65,15 @@ while mc_iter <= MC_max
         [h_k_new, H_k_new] = get_new_channel(sim_struct);
         sim_struct.sim_env.h_k = h_k_new;
         sim_struct.sim_env.H_k = H_k_new;
-        
+
         mc_iter = mc_iter + 1;
-    catch
+    % catch
         % Update the channel
-        [h_k_new, H_k_new] = get_new_channel(sim_struct);
-        sim_struct.sim_env.h_k = h_k_new;
-        sim_struct.sim_env.H_k = H_k_new;
-    end
+    %     [h_k_new, H_k_new] = get_new_channel(sim_struct);
+    %     sim_struct.sim_env.h_k = h_k_new;
+    %     sim_struct.sim_env.H_k = H_k_new;
+    % end
+    
 end  
 
 
