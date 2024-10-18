@@ -42,7 +42,7 @@ load('h_channel_test1.mat', 'save_h_access_k');
 if K == 3
     h_k = save_h_access_k;
 else
-    h_k = get_h_channel(K, sim_param);
+    h_k = calc_h_channel(K, sim_param);
 end    
 
 distance_k = norms(GU_pos - BS_pos, 2).';
