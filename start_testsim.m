@@ -8,7 +8,8 @@ L = 29;
 MC_max = 100;
 
 % Load the struct
-sim_struct = get_complete_struct(K, L);
+sim_struct = get_complete_struct(K);
+sim_struct.sim_param.B = sim_struct.sim_param.B * 1e6;
 
 T_total_stackelberg = zeros(MC_max, 1);
 mean_T_total_stackelberg = zeros(MC_max, 1);
@@ -24,7 +25,7 @@ while mc_iter <= MC_max
     % try 
         %% Call stackelberg algorithm
         res_out = stackelberg_algorithm(sim_struct);
-        
+        sim_struct.sim_param.B
         if sim_struct.sim_setting.print_final_result
             fprintf('Stackelberg Game:\n T_total(l = %d) = %f;\n', res_out.num_iteration, res_out.T_opt);
         end
@@ -50,8 +51,8 @@ while mc_iter <= MC_max
         end
 
         T_total_centralized(mc_iter) = res_alg_centralized.T_opt;
-        mean_T_total_stackelberg(mc_iter) = mean(T_total_centralized(1:mc_iter));
-        plot(mc_iter, mean_T_total_stackelberg(mc_iter), 'ob')
+        meanT_total_centralized(mc_iter) = mean(T_total_centralized(1:mc_iter));
+        plot(mc_iter, meanT_total_centralized(mc_iter), 'ob')
         drawnow;
         
         %% Plot the simulation results over the iterations
