@@ -17,7 +17,7 @@ T_compression_k = sim_env.Data_k ./ sim_env.compression_freq_k ...
 %% === Transmission time ===
 cvx_begin 
     cvx_solver mosek
-    % cvx_precision low
+    cvx_precision low
     cvx_quiet true
 
 	% === Optimization Variables ===
@@ -64,7 +64,7 @@ cvx_begin
 cvx_end
 
 if cvx_status ~= "Solved"
-    fprintf('CVX status is not "%s"\n', cvx_status)
+    fprintf('\t\t\tCVX status is not "%s"\n', cvx_status)
 end
 
 % cvx_optval

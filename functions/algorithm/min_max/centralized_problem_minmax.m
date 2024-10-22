@@ -10,8 +10,8 @@ sim_param = sim_struct.sim_param;
 %% === Transmission time ===
 cvx_begin 
     cvx_solver mosek
-    % cvx_precision low
-    cvx_quiet true
+    cvx_precision low
+    % cvx_quiet true
 
 	% === Optimization Variables ===
 	variable bandwidth_k(K) nonnegative;
@@ -45,9 +45,9 @@ cvx_begin
 		
 		% C5b - Transmission time
 		for k = 1:K
-			(-1) * rel_entr(bandwidth_k(k), bandwidth_k(k) + c_k(k)) ./ log(2) ...
-			>= sim_env.Data_k(k) .* prod_inv([T_transmission_k(k), compression_ratio_k(k)]);
-		end
+			(-1) * rel_entr(bandwidth_k(k), bandwidth_k(k) + c_k(k)) ./ log(2) ./ 1e-4 ...
+			>= sim_env.Data_k(k) .* prod_inv([T_transmission_k(k), compression_ratio_k(k)]) ./ 1e-4;
+        end
 		% (-1) * rel_entr(bandwidth_k, bandwidth_k + c_k) ./ log(2) ...
         %     >= sim_env.Data_k .* prod_inv([T_transmission_k.'; compression_ratio_k.']).'
 
@@ -56,7 +56,8 @@ cvx_begin
 cvx_end
 
 if cvx_status ~= "Solved"
-    fprintf('CVX status is "%s"\n', cvx_status)
+    fprintf('\t\t\tCVX status is "%s"\n', cvx_status)
+    error('The centralized_problem_minmax failed while solving the centralized problem!')
 end
 
 T_out = max(T_compression_k + T_transmission_k + T_processing_k);

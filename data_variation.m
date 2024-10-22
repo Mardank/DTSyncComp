@@ -2,7 +2,7 @@
 close all
 clear
 
-K = 4;
+K = 5;
 sim_struct = get_complete_struct(K);
 
 

@@ -38,12 +38,7 @@ compression_freq_k = 4 * 1e5 * ones(K, 1);
 Data_k = 400e01 * ones(K, 1);
 
 % Calculate fading in access channel
-load('h_channel_test1.mat', 'save_h_access_k');
-if K == 3
-    h_k = save_h_access_k;
-else
-    h_k = calc_h_channel(K, sim_param);
-end    
+h_k = calc_h_channel(K, sim_param);    
 
 distance_k = norms(GU_pos - BS_pos, 2).';
 H_k = sqrt(sim_param.A_0) * distance_k.^(-sim_param.pathloss_exp/2) .* h_k;

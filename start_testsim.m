@@ -1,15 +1,12 @@
 close all
 clear
 
-rng(6, 'twister')
-
-K = 4;
+K = 16;
 L = 29;
 MC_max = 100;
 
 % Load the struct
 sim_struct = get_complete_struct(K);
-sim_struct.sim_param.B = sim_struct.sim_param.B * 1e6;
 
 T_total_stackelberg = zeros(MC_max, 1);
 mean_T_total_stackelberg = zeros(MC_max, 1);
