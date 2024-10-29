@@ -45,7 +45,7 @@ function res_out = stackelberg_algorithm(sim_struct)
         lambda_k = lambda_k_over_l(:,:,l_iter+1);
 
         if l_iter >= 5
-            if mean(abs(diff(T_total_over_l(l_iter-4:l_iter)))) <= 1e-2
+            if mean(abs(diff(T_total_over_l(l_iter-4:l_iter)))) <= 1e-4
                 break
             end
         end

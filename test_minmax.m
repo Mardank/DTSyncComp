@@ -10,23 +10,23 @@ sim_struct = get_complete_struct(K);
 sim_param = sim_struct.sim_param;
 sim_env = sim_struct.sim_env;
 
-sim_env.Data_k = sim_env.Data_k .* [0.75; 1.0; 1.25];
+sim_env.Data_k = sim_env.Data_k;
 sim_env.P_kmax = sim_env.P_kmax * 5;
-sim_param.compression_alg_const = 4;
-sim_param.B = sim_param.B * 2 * 1e1;
-sim_env.compression_freq_k = sim_env.compression_freq_k;
-sim_env.complexity_k = sim_env.complexity_k * 1e1;
-sim_param.C_DT = sim_param.C_DT ./ 1e2;
+sim_param.compression_alg_const = 5;
+% sim_param.B = sim_param.B * 2 * 1e1;
+sim_env.compression_freq_k = sim_env.compression_freq_k .* [0.25; 1.0; 1.75];
+% sim_env.complexity_k = sim_env.complexity_k * 1e1;
+% sim_param.C_DT = sim_param.C_DT ./ 1e2;
 
 cvx_begin
 	cvx_solver mosek
-	% cvx_precision low
+	cvx_precision medium
 	
 	%% === Optimization Variables ===
-	variable bandwidth_k(K) ;
+	variable bandwidth_k(K) nonnegative;
     variable rate_k(K);
-	variable compression_ratio_k(K) nonnegative;
-	variable processing_freq_server_k(K);
+	variable compression_ratio_k(K);
+	variable processing_freq_server_k(K) nonnegative;
 
 	variable T_total nonnegative;
 	variable T_compression_k(K);
@@ -49,7 +49,7 @@ cvx_begin
 
 		% C3 - Constraint processing frequency
         const_C3 = sim_param.C_DT / 1e2;
-		sum(processing_freq_server_k) <= sim_param.C_DT;
+		sum(processing_freq_server_k) / const_C3 <= sim_param.C_DT / const_C3;
 
 		% C4 - Total time 
         const_C4 = 1e2;
@@ -81,7 +81,7 @@ cvx_begin
 cvx_end
 
 %% Plot
-compression_ratio_span = linspace(1, 3, 100);
+compression_ratio_span = linspace(1, 2.4, 100);
 
 figure(1)
 set(gcf, 'Windowstyle', 'docked')
