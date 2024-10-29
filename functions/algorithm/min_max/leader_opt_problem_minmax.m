@@ -17,7 +17,7 @@ T_compression_k = sim_env.Data_k ./ sim_env.compression_freq_k ...
 %% === Transmission time ===
 cvx_begin 
     cvx_solver mosek
-    cvx_precision low
+    cvx_precision medium
     cvx_quiet true
 
 	% === Optimization Variables ===
@@ -75,7 +75,7 @@ end
 % end
 
 
-T_out = max(T_compression_k + T_transmission_k + T_processing_k);
+T_out = sum(T_compression_k + T_transmission_k + T_processing_k);
 
 result_leader = struct( ...
     'rate_k', rate_k, ...

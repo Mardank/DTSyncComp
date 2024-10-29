@@ -30,7 +30,7 @@ BS_pos = [sim_param.length_flying_square/2 * ones(2, 1); 0];
 % BS_pos = [rand(2, 1) * sim_param.length_flying_square; 0];
 
 % Complexity of for progressing at the DT server
-complexity_k = 2 * 1e3 * ones(K, 1);
+complexity_k = 2 * 1e4 * ones(K, 1);
 
 % Processing freq o the sensor
 compression_freq_k = 4 * 1e5 * ones(K, 1);

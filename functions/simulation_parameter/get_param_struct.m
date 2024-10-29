@@ -27,10 +27,10 @@ function sim_param_out = get_param_struct()
 sim_param_out = struct( ...
     'A_0', {db2pow(-30)}, ... % Channel power at reference distance 1m [dB]
     'N_0', {sqrt(db2pow(-90) * 1e-3)}, ... % square root of the power spectral density of the channel noise
-    'kappa_m', {1e6}, ... % Energy ratio between the NLOS and LOS components
+    'kappa_m', {1e2}, ... % Energy ratio between the NLOS and LOS components
     'pathloss_exp', {2}, ... % Pathloss exponent for LOS communication
-	'B', {5e04}, ... % Total bandwidth for all channels [Hz]
-	'C_DT', {100 * 1e06}, ... % The computing frequency of the DT server
+	'B', {1e06}, ... % Total bandwidth for all channels [Hz]
+	'C_DT', {1 * 1e06}, ... % The computing frequency of the DT server
     'P_kmax_equal', {db2pow(15) * 1e-3}, ... % Maximum power for each user [dB]
 	'beta_max', {12}, ... % Maximum compression ratio
 	'compression_alg_const', {5}, ... % Compression ratio

@@ -57,16 +57,17 @@ end
 %% === Transmission time ===
 cvx_begin 
     cvx_solver mosek
-    cvx_quiet true
+    % cvx_quiet true
+    % cvx_precision low;
 
 	% === Optimization Variables ===
     variable processing_freq_server_k(K);
 
     variable T_total_processing;
-    variable T_processing_k(K);
+    variable T_processing_k(K) nonnegative;
 
 	% === Objective Function ===
-	minimize(T_total_processing)
+	minimize(T_total_processing )
 
 	% === Optimization Constraints ===
 	subject to

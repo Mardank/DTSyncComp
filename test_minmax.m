@@ -10,17 +10,17 @@ sim_struct = get_complete_struct(K);
 sim_param = sim_struct.sim_param;
 sim_env = sim_struct.sim_env;
 
-sim_env.Data_k = sim_env.Data_k;
+sim_env.Data_k = sim_env.Data_k .* [0.25; 1.0; 1.75];
 sim_env.P_kmax = sim_env.P_kmax * 5;
-sim_param.compression_alg_const = 5;
+sim_param.compression_alg_const = 4;
 % sim_param.B = sim_param.B * 2 * 1e1;
-sim_env.compression_freq_k = sim_env.compression_freq_k .* [0.25; 1.0; 1.75];
+sim_env.compression_freq_k = sim_env.compression_freq_k;
 % sim_env.complexity_k = sim_env.complexity_k * 1e1;
 % sim_param.C_DT = sim_param.C_DT ./ 1e2;
 
 cvx_begin
 	cvx_solver mosek
-	cvx_precision medium
+	% cvx_precision medium
 	
 	%% === Optimization Variables ===
 	variable bandwidth_k(K) nonnegative;
@@ -81,7 +81,7 @@ cvx_begin
 cvx_end
 
 %% Plot
-compression_ratio_span = linspace(1, 2.4, 100);
+compression_ratio_span = linspace(1, 3, 100);
 
 figure(1)
 set(gcf, 'Windowstyle', 'docked')
