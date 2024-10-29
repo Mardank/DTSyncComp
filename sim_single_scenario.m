@@ -6,13 +6,11 @@ K = 4;
 % Load the system structures
 sim_struct = get_complete_struct(K);
 
-sim_struct.sim_env.Data_k = sim_struct.sim_env.Data_k .* (0.01 + rand(K,1)*1.98);
-sim_struct.sim_env.P_kmax = sim_struct.sim_env.P_kmax * 5;
-sim_struct.sim_param.compression_alg_const = 5;
-sim_struct.sim_param.B = sim_struct.sim_param.B / 1e2;
-sim_struct.sim_env.compression_freq_k = sim_struct.sim_env.compression_freq_k;
-sim_struct.sim_env.complexity_k = sim_struct.sim_env.complexity_k .* (0.01 + rand(K,1)*1.98);
-sim_struct.sim_param.C_DT = sim_struct.sim_param.C_DT ./ 1e2;
+sim_struct.sim_env.Data_k = sim_struct.sim_env.Data_k;
+sim_struct.sim_env.P_kmax = sim_struct.sim_env.P_kmax;
+sim_struct.sim_param.B = sim_struct.sim_param.B;
+sim_struct.sim_env.complexity_k = sim_struct.sim_env.complexity_k;
+sim_struct.sim_param.C_DT = sim_struct.sim_param.C_DT;
 
 sim_struct.sim_setting.minmax_objective = true;
 

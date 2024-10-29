@@ -33,9 +33,9 @@ BS_pos = [sim_param.length_flying_square/2 * ones(2, 1); 0];
 complexity_k = 2 * 1e4 * ones(K, 1);
 
 % Processing freq o the sensor
-compression_freq_k = 4 * 1e5 * ones(K, 1);
+compression_freq_k = 4 * 1e4 * ones(K, 1);
 
-Data_k = 400e01 * ones(K, 1);
+Data_k = 4 * 1e3 * ones(K, 1);
 
 % Calculate fading in access channel
 h_k = calc_h_channel(K, sim_param);    
