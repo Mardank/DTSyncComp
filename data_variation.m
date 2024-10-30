@@ -21,9 +21,9 @@ variation_slope = @(p) linspace(1-p, 1+p, K).';
 % iterate over the different scenarios
 var_iter = 1;
 
-avg_T_over_Data_k_stackelberg = zeros(variation_max, 1);
-avg_T_over_Data_k_centralized = zeros(variation_max, 1);
-mean_Iteration_over_Data_k = zeros(variation_max, 1);
+avg_T_over_Data_k_stackelberg = zeros(variation_max, 2);
+avg_T_over_Data_k_centralized = zeros(variation_max, 2);
+mean_Iteration_over_Data_k = zeros(variation_max, 2);
 
 while var_iter <= variation_max
     fprintf('Variation: %d/%d;\n', var_iter, variation_max)
@@ -43,12 +43,12 @@ while var_iter <= variation_max
 end
 
 figure
-plot(range_p, avg_T_over_Data_k_stackelberg)
-legend('completion_time')
+plot(linespec(0, 2*max_p/(K-1), variation_max), avg_T_over_Data_k_stackelberg)
+legend('completion time')
 
-base_path = fullfile("compression-stackelberg", "results", "variation_diversity");
+base_path = fullfile("results", "variation_diversity");
 gen_output_folder(base_path)
 
-saveas(gcf, fullfile(folder_name, 'variation_diversity.png'))
-saveas(gcf, fullfile(folder_name, 'variation_diversity'), 'epsc')
-savefig(fullfile(folder_name, 'variation_diversity'))
+saveas(gcf, fullfile(base_path, 'variation_diversity.png'))
+saveas(gcf, fullfile(base_path, 'variation_diversity'), 'epsc')
+savefig(fullfile(base_path, 'variation_diversity'))
