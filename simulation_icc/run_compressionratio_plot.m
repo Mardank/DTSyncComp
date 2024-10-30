@@ -1,0 +1,44 @@
+clear
+
+K = 4;
+
+% Load the system structures
+sim_struct = get_complete_struct(K);
+
+lambda_init = round(rand(sim_struct.K, sim_struct.sim_param.dim_lambda_k) * 100);
+lambda_init(lambda_init == 0) = 1;
+lambda_k = lambda_init .* ones(K, 1);
+
+lambda_k_over_l = zeros(K, sim_struct.sim_param.dim_lambda_k, L+1);
+lambda_k_over_l(:, :, 1) = lambda_k;
+
+T_total_over_l = zeros(1, L);
+
+rate_k_over_l = zeros(K, L);
+bandwidth_k_over_l = zeros(K, L);
+processing_freq_server_k_over_l = zeros(K, L);
+
+% Iterative 
+for l_iter = 1:L
+    result_leader = leader_opt_problem_minmax(lambda_k, sim_struct);
+    
+    rate_k = result_leader.rate_k;
+
+    rate_k_over_l(:, l_iter) = result_leader.rate_k;
+    bandwidth_k_over_l(:, l_iter) = result_leader.bandwidth_k;
+    processing_freq_server_k_over_l(:, l_iter) = result_leader.processing_freq_server_k;
+    T_total_over_l(l_iter) = result_leader.T_opt;
+    
+    %% Subgradient update
+    beta_opt_func = @(x, k) compression_ratio_follower_single(x, k, sim_struct);
+    mu_opt_func = @(x, k) mu_transmission_follower_single(x, rate_k(k), k, sim_struct);
+    
+    lambda_k_over_l(:, :, l_iter+1) = update_lambda_all_followers(lambda_k, rate_k, beta_opt_func, mu_opt_func, sim_struct);
+    lambda_k = lambda_k_over_l(:,:,l_iter+1);
+
+    if l_iter >= 5
+        if mean(abs(diff(T_total_over_l(l_iter-4:l_iter)))) <= 1e-4
+            break
+        end
+    end
+end
