@@ -11,6 +11,8 @@ function res_out = mc_evaluation(sim_struct)
     T_total_centralized = zeros(MC_max, 1);
     mean_T_total_centralized = zeros(MC_max, 1);
     
+    compression_ratio_stackelberg = zeros(MC_max, sim_struct.K);
+    
     if sim_struct.sim_setting.plot_iter_result
         fig_mean_out = figure();
         hold on
@@ -28,6 +30,8 @@ function res_out = mc_evaluation(sim_struct)
             end
             
             iteration_stackelberg(mc_iter) = res_out.num_iteration;
+            compression_ratio_stackelberg(mc_iter, :) = res_out.result_leader_last.compression_ratio_k;
+
             T_total_stackelberg(mc_iter) = res_out.T_opt;
             mean_T_total_stackelberg(mc_iter) = mean(T_total_stackelberg(1:mc_iter));
 
@@ -47,8 +51,8 @@ function res_out = mc_evaluation(sim_struct)
                 fprintf('\tCentralized:\n\t\tT_total = %f;\n', res_alg_centralized.T_opt);
             end
             
-            if isnan(res_alg_centralized.T_opt)
-                error('The centralized_problem_minsum failed while solving the centralized problem!')
+            if isnan(res_alg_centralized.T_opt) || res_alg_centralized.cvx_status == "Failed" || res_alg_centralized.cvx_status == "Inaccurate/Unbounded"
+                error('The centralized_problem_minxxx failed while solving the centralized problem!')
             end
     
             T_total_centralized(mc_iter) = res_alg_centralized.T_opt;
@@ -85,7 +89,8 @@ function res_out = mc_evaluation(sim_struct)
         'mean_T_total_stackelberg', mean_T_total_stackelberg, ...
         'T_total_centralized', T_total_centralized, ...
         'meanT_total_centralized', mean_T_total_centralized, ...
-        'iteration_stackelberg', iteration_stackelberg ...
+        'iteration_stackelberg', iteration_stackelberg, ...
+        'compression_ratio_stackelberg', compression_ratio_stackelberg...
         );
     
         if sim_struct.sim_setting.plot_iter_result

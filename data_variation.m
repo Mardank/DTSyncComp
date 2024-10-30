@@ -2,16 +2,19 @@
 close all
 clear
 
-K = 5;
+K = 4;
 sim_struct = get_complete_struct(K);
 
 
 % Variation of the data size Data_k
 
-variation_max = 21;
-max_p = 0.5;
+variation_max = 15;
+max_p = 0.75;
 range_p = linspace(0, max_p, variation_max);
-default_Data_k = sim_struct.sim_env.Data_k;
+
+default_P_kmax = sim_struct.sim_env.P_kmax;
+default_compression_freq_k = sim_struct.sim_env.compression_freq_k;
+default_complexity_k = sim_struct.sim_env.complexity_k;
 
 variation_slope = @(p) linspace(1-p, 1+p, K).';
 
@@ -25,7 +28,9 @@ mean_Iteration_over_Data_k = zeros(variation_max, 1);
 while var_iter <= variation_max
     fprintf('Variation: %d/%d;\n', var_iter, variation_max)
 
-    sim_struct.sim_env.Data_k = default_Data_k .* variation_slope(range_p(var_iter));
+    sim_struct.sim_env.P_kmax = default_P_kmax .* variation_slope(range_p(var_iter));
+    sim_struct.sim_env.compression_freq_k = default_compression_freq_k .* variation_slope(range_p(var_iter));
+    sim_struct.sim_env.complexity_k = default_complexity_k .* variation_slope(range_p(var_iter));
 
     res_out = mc_evaluation(sim_struct);
 
@@ -39,6 +44,11 @@ end
 
 figure
 plot(range_p, avg_T_over_Data_k_stackelberg)
-hold on
-plot(range_p, avg_T_over_Data_k_centralized)
-legend('Stackelberg', 'Centralized')
+legend('completion_time')
+
+base_path = fullfile("compression-stackelberg", "results", "variation_diversity");
+gen_output_folder(base_path)
+
+saveas(gcf, fullfile(folder_name, 'variation_diversity.png'))
+saveas(gcf, fullfile(folder_name, 'variation_diversity'), 'epsc')
+savefig(fullfile(folder_name, 'variation_diversity'))

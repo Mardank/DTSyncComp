@@ -6,13 +6,11 @@ K = 4;
 % Load the system structures
 sim_struct = get_complete_struct(K);
 
-sim_struct.sim_env.Data_k = sim_struct.sim_env.Data_k;
-sim_struct.sim_env.P_kmax = sim_struct.sim_env.P_kmax;
+sim_struct.sim_env.Data_k = sim_struct.sim_env.Data_k; % .* [0.2; 0.8; 1.2; 1.8];
+sim_struct.sim_env.P_kmax = sim_struct.sim_env.P_kmax; % .* [0.2; 0.8; 1.2; 1.8];
 sim_struct.sim_param.B = sim_struct.sim_param.B;
-sim_struct.sim_env.complexity_k = sim_struct.sim_env.complexity_k;
+sim_struct.sim_env.complexity_k = sim_struct.sim_env.complexity_k; % .* [0.2; 0.8; 1.2; 1.8];
 sim_struct.sim_param.C_DT = sim_struct.sim_param.C_DT;
-
-sim_struct.sim_setting.minmax_objective = true;
 
 res_out = stackelberg_algorithm(sim_struct);
 

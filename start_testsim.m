@@ -1,7 +1,7 @@
 close all
 clear
 
-K = 16;
+K = 4;
 L = 29;
 MC_max = 100;
 
@@ -10,6 +10,7 @@ sim_struct = get_complete_struct(K);
 
 T_total_stackelberg = zeros(MC_max, 1);
 mean_T_total_stackelberg = zeros(MC_max, 1);
+
 T_total_centralized = zeros(MC_max, 1);
 meanT_total_centralized = zeros(MC_max, 1);
 
@@ -22,7 +23,7 @@ while mc_iter <= MC_max
     % try 
         %% Call stackelberg algorithm
         res_out = stackelberg_algorithm(sim_struct);
-        sim_struct.sim_param.B
+        
         if sim_struct.sim_setting.print_final_result
             fprintf('Stackelberg Game:\n T_total(l = %d) = %f;\n', res_out.num_iteration, res_out.T_opt);
         end

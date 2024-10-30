@@ -31,7 +31,7 @@ sim_param_out = struct( ...
     'pathloss_exp', {2}, ... % Pathloss exponent for LOS communication
 	'B', {1e05}, ... % Total bandwidth for all channels [Hz]
 	'C_DT', {1 * 1e06}, ... % The computing frequency of the DT server
-    'P_kmax_equal', {db2pow(15) * 1e-3}, ... % Maximum power for each user [dB]
+    'P_kmax_equal', {db2pow(20) * 1e-3}, ... % Maximum power for each user [dB]
 	'beta_max', {12}, ... % Maximum compression ratio
 	'compression_alg_const', {5}, ... % Compression ratio
 	'length_flying_square', {100}, ... % Length of the flying square
