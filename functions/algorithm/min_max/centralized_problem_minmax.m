@@ -57,12 +57,6 @@ cvx_begin
 
 
 		% C5b - Transmission time
-		% for k = 1:K
-		% 	(-1) * rel_entr(bandwidth_k(k), bandwidth_k(k) + c_k(k)) ./ log(2) ...
-		% 	>= sim_env.Data_k(k) .* prod_inv([T_transmission_k(k), compression_ratio_k(k)]);
-        % end
-		% (-1) * rel_entr(bandwidth_k, bandwidth_k + c_k) ./ log(2) * 1e2 ...
-        %     >= sim_env.Data_k .* prod_inv([T_transmission_k.'; compression_ratio_k.']).' * 1e2
         (-1) * rel_entr(bandwidth_k, bandwidth_k + c_k) ./ log(2) >= rate_k
 		rate_k >= sim_env.Data_k .* prod_inv([T_transmission_k.'; compression_ratio_k.']).'
 

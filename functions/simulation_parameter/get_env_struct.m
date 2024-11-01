@@ -24,6 +24,8 @@ P_kmax = ones(K, 1) * sim_param.P_kmax_equal; % Maximum power for each ground us
 % Position of the sensors (GU)
 GU_pos = [linspace(0.4, 0.6, K); 0.25 * ones(1, K); zeros(1, K)] * sim_param.length_flying_square;
 % GU_pos = [rand(2, K) * sim_param.length_flying_square; zeros(1, K)];
+ang_K = linspace(-pi/8, pi/8, K);
+GU_pos = [50 - 20*sin(ang_K); 50 - 20*cos(ang_K); zeros(1, K)];
 
 % Position of the base-station (GU)
 BS_pos = [sim_param.length_flying_square/2 * ones(2, 1); 0];

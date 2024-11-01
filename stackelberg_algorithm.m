@@ -21,11 +21,13 @@ function res_out = stackelberg_algorithm(sim_struct)
     % Iterative 
     for l_iter = 1:L
         %% Leader optimization problem
-        if sim_struct.sim_setting.minmax_objective
+        if sim_struct.baseline_mode == "bs1"
+            result_leader = leader_opt_problem_minmax_bs1(lambda_k, sim_struct);
+        elseif sim_struct.baseline_mode == "bs2"
+            result_leader = leader_opt_problem_minmax_bs2(lambda_k, sim_struct);
+        else
             result_leader = leader_opt_problem_minmax(lambda_k, sim_struct);
-        else 
-            result_leader = leader_opt_problem_minsum(lambda_k, sim_struct);
-        end 
+        end
         
         if sim_struct.sim_setting.print_iter_result
             fprintf('(l = %d) T_total = %f;\n', l_iter, result_leader.T_opt);
@@ -42,8 +44,9 @@ function res_out = stackelberg_algorithm(sim_struct)
         mu_opt_func = @(x, k) mu_transmission_follower_single(x, rate_k(k), k, sim_struct);
         
         lambda_k_over_l(:, :, l_iter+1) = update_lambda_all_followers(lambda_k, rate_k, beta_opt_func, mu_opt_func, sim_struct);
+        
         lambda_k = lambda_k_over_l(:,:,l_iter+1);
-
+        
         if l_iter >= 5
             if mean(abs(diff(T_total_over_l(l_iter-4:l_iter)))) <= 1e-4
                 break
