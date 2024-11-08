@@ -5,7 +5,7 @@ K = 4;
 % Load the system structures
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 10;
+sim_struct.sim_setting.MC_max = 3;
 
 num_scenarios = 4;
 Y_beta = zeros(num_scenarios, K);

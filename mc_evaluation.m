@@ -10,6 +10,9 @@ function res_out = mc_evaluation(sim_struct)
     mean_T_total_stackelberg = zeros(MC_max, 1);
     
     compression_ratio_stackelberg = zeros(MC_max, sim_struct.K);
+    T_comp_stackelberg = zeros(MC_max, sim_struct.K);
+    T_trans_stackelberg = zeros(MC_max, sim_struct.K);
+    T_proc_stackelberg = zeros(MC_max, sim_struct.K);
     
     if sim_struct.sim_setting.plot_iter_result
         fig_mean_out = figure();
@@ -21,16 +24,27 @@ function res_out = mc_evaluation(sim_struct)
     [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_channel_mc(sim_struct, mc_iter);
 
     while mc_iter <= MC_max
-        try 
+        % try 
             %% Call stackelberg algorithm
             res_out = stackelberg_algorithm(sim_struct);
             
             if sim_struct.sim_setting.print_final_result
-                fprintf('\tStackelberg Game:\n\t\tT_total(l = %d) = %f;\n', res_out.num_iteration, res_out.T_opt);
+                % fprintf('\tT_total(l = %d) = %f;\n', res_out.num_iteration, res_out.T_opt);
+                if ismember(sim_struct.baseline_mode, ["bs2", "wc"])
+                    fprintf('\tMC: %d/%d - T_total = %f;\n', mc_iter, MC_max, res_out.T_opt);
+                else
+                    fprintf('\tMC: %d/%d - T_total(l = %d) = %f;\n', mc_iter, MC_max, res_out.num_iteration, res_out.T_opt);
+                end
             end
             
-            iteration_stackelberg(mc_iter) = res_out.num_iteration;
+            if ~ismember(sim_struct.baseline_mode, ["bs2", "wc"])
+                iteration_stackelberg(mc_iter) = res_out.num_iteration;
+            end
+                
             compression_ratio_stackelberg(mc_iter, :) = res_out.result_leader_last.compression_ratio_k;
+            T_comp_stackelberg(mc_iter, :) = res_out.result_leader_last.T_compression_k;
+            T_trans_stackelberg(mc_iter, :) = res_out.result_leader_last.T_transmission_k;
+            T_proc_stackelberg(mc_iter, :) = res_out.result_leader_last.T_processing_k;
 
             T_total_stackelberg(mc_iter) = res_out.T_opt;
             mean_T_total_stackelberg(mc_iter) = mean(T_total_stackelberg(1:mc_iter));
@@ -51,17 +65,20 @@ function res_out = mc_evaluation(sim_struct)
             mc_iter = mc_iter + 1;
             [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_channel_mc(sim_struct, mc_iter);
     
-        catch
+        % catch
             % Update the channel
-            [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_random_channel(sim_struct);
-        end
+            % [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_random_channel(sim_struct);
+        % end
     end
     
     res_out = struct( ...
         'T_total_stackelberg', T_total_stackelberg, ...
         'mean_T_total_stackelberg', mean_T_total_stackelberg, ...
         'iteration_stackelberg', iteration_stackelberg, ...
-        'compression_ratio_stackelberg', compression_ratio_stackelberg...
+        'T_comp_stackelberg', T_comp_stackelberg, ...
+        'T_trans_stackelberg', T_trans_stackelberg, ...
+        'T_proc_stackelberg', T_proc_stackelberg, ...
+        'compression_ratio_stackelberg', compression_ratio_stackelberg ...
         );
     
         if sim_struct.sim_setting.plot_iter_result

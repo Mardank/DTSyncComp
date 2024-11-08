@@ -29,10 +29,6 @@ var_iter = 8;
 % sim_struct.sim_env.complexity_k = default_complexity_k .* [0.2; 0.8; 1.2; 1.8];
 sim_struct.sim_env.compression_freq_k = default_compression_freq_k .* [0.2; 0.8; 1.2; 1.8];
 
-% sim_struct.sim_env.P_kmax = default_P_kmax .* variation_slope(range_p(var_iter));
-% sim_struct.sim_env.compression_freq_k = default_compression_freq_k .* variation_slope(range_p(var_iter));
-% sim_struct.sim_env.complexity_k = default_complexity_k .* variation_slope(range_p(var_iter));
-        
 %% Proposed
 res_out = stackelberg_algorithm(sim_struct);
 fprintf('proposed:\tT_total(l = %d) = %f;\n', res_out.num_iteration, res_out.T_opt);
@@ -45,6 +41,10 @@ fprintf('bs1:\tT_total(l = %d) = %f;\n', res_out_bs1.num_iteration, res_out_bs1.
 %% Baseline scheme 2
 sim_struct.baseline_mode = "bs2";
 res_out_bs2 = stackelberg_algorithm(sim_struct);
-fprintf('bs2:\tT_total(l = %d) = %f;\n', res_out_bs2.num_iteration, res_out_bs2.T_opt);
+fprintf('bs2:\tT_total = %f;\n', res_out_bs2.T_opt);
 
 
+%% worst case scheme
+sim_struct.baseline_mode = "wc";
+res_out_wc = stackelberg_algorithm(sim_struct);
+fprintf('wc:\tT_total = %f;\n', res_out_wc.T_opt);

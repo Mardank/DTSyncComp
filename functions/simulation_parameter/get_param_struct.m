@@ -26,15 +26,15 @@ function sim_param_out = get_param_struct()
 
 sim_param_out = struct( ...
     'A_0', {db2pow(-30)}, ... % Channel power at reference distance 1m [dB]
-    'N_0', {sqrt(db2pow(-90) * 1e-3)}, ... % square root of the power spectral density of the channel noise
-    'kappa_m', {1e2}, ... % Energy ratio between the NLOS and LOS components
+    'N_0', {db2pow(-90) * 1e-3}, ... % square root of the power spectral density of the channel noise
+    'kappa_m', {1e1}, ... % Energy ratio between the NLOS and LOS components
     'pathloss_exp', {2}, ... % Pathloss exponent for LOS communication
 	'B', {1e05}, ... % Total bandwidth for all channels [Hz]
-	'C_DT', {1 * 1e06}, ... % The computing frequency of the DT server
-    'P_kmax_equal', {db2pow(20) * 1e-3}, ... % Maximum power for each user [dB]
-	'beta_max', {12}, ... % Maximum compression ratio
-	'compression_alg_const', {5}, ... % Compression ratio
-	'length_flying_square', {100}, ... % Length of the flying square
+	'C_DT', {50 * 1e06}, ... % The computing frequency of the DT server
+    'P_kmax_equal', {db2pow(15) * 1e-3}, ... % Maximum power for each user [dB]
+	'beta_max', {3}, ... % Maximum compression ratio
+	'compression_alg_const', {3}, ... % Compression ratio
+	'length_flying_square', {1.5 * 1e3}, ... % Length of the flying square
     'std_acces_sigma', {1}, ... % Standard deviation of the channel
     'dim_lambda_k', {2} ...
     );

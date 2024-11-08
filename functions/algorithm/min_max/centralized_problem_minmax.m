@@ -44,7 +44,6 @@ cvx_begin
 		sum(processing_freq_server_k) / const_C3 <= sim_param.C_DT / const_C3;
 
 		% C4 - Total time 
-        const_C4 = 1e2;
 		(T_compression_k + T_transmission_k + T_processing_k) <= T_total;
 		
 		% C5a - Compression time
