@@ -9,7 +9,7 @@ function compression_ratio_out = compression_ratio_follower_vec(lambda_k, sim_st
         .* log(sim_env.compression_freq_k ./ (sim_param.compression_alg_const * sim_env.Data_k) ...
         .* sum(lambda_k, 2));
 
-% compression_ratio_out = min(compression_ratio_out, sim_env.compression_ratio_max_k(k));
+compression_ratio_out = min(compression_ratio_out, sim_env.compression_ratio_max_k);
 
 end
 
