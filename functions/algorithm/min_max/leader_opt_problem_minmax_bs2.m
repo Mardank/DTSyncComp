@@ -26,7 +26,7 @@ cvx_begin
 	variable T_transmission_k(K) nonnegative;
 	variable T_processing_k(K);
 	
-    c_k = get_c_k(sim_struct)
+    c_k = get_c_k(sim_struct);
 
 	%% === Objective Function ===
 	minimize(T_total)

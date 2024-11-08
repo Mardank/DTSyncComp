@@ -39,7 +39,7 @@ cvx_begin
     variable T_total_transmission;
     % variable T_transmission_k(K);
     
-    c_k = get_c_k(sim_struct)
+    c_k = get_c_k(sim_struct);
 
     % = Transmission time =
     % rate_tmp = (-1) * rel_entr(bandwidth_k, bandwidth_k + c_k);
