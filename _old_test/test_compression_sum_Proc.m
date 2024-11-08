@@ -33,7 +33,7 @@ cvx_begin
 	variable T_transmission_k(K);
 	variable T_processing_k(K);
 	
-    c_k = sim_env.P_kmax .* pow_pos(abs(sim_env.H_k),2) / sim_param.N_0;
+    c_k = get_c_k(sim_struct)
 
 	%% === Objective Function ===
 	minimize(sum(T_compression_k + T_transmission_k + T_processing_k))

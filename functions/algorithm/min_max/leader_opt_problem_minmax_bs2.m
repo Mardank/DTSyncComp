@@ -26,7 +26,7 @@ cvx_begin
 	variable T_transmission_k(K) nonnegative;
 	variable T_processing_k(K);
 	
-    c_k = sim_env.P_kmax .* pow_pos(abs(sim_env.H_k),2) / sim_param.N_0;
+    c_k = get_c_k(sim_struct)
 
 	%% === Objective Function ===
 	minimize(T_total)
@@ -38,7 +38,7 @@ cvx_begin
 		sum(bandwidth_k) / const_C1 <= sim_param.B / const_C1;
 
 		% C2 - Maximum and Minimum compression ratio
-		1 <= compression_ratio_k <= 12;
+		1 <= compression_ratio_k <= sim_env.compression_ratio_max_k;
 
 		% C3 - Constraint processing frequency
         const_C3 = 1;

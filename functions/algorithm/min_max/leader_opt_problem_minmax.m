@@ -30,7 +30,7 @@ cvx_begin
 
     variable T_total
     
-    c_k = sim_env.P_kmax .* pow_pos(abs(sim_env.H_k),2) / sim_param.N_0;
+    c_k = get_c_k(sim_struct)
 
     rate_k = (-1) * rel_entr(bandwidth_k, bandwidth_k + c_k) ./ log(2);
 
