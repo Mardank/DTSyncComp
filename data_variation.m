@@ -27,10 +27,13 @@ for bs_iter = 1:4
         if bs_iter == 2 
             sim_struct.baseline_mode = "bs1";
         end
-        if bs_iter == 3
+        if bs_iter == 3 
             sim_struct.baseline_mode = "bs2";
-        end 
+        end
         if bs_iter == 4
+            sim_struct.baseline_mode = "bs3";
+        end 
+        if bs_iter == 5
             sim_struct.baseline_mode = "wc";
         end 
 

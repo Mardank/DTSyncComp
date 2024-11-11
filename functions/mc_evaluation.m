@@ -30,14 +30,14 @@ function res_out = mc_evaluation(sim_struct)
             
             if sim_struct.sim_setting.print_final_result
                 % fprintf('\tT_total(l = %d) = %f;\n', res_out.num_iteration, res_out.T_opt);
-                if ismember(sim_struct.baseline_mode, ["bs2", "wc"])
+                if ismember(sim_struct.baseline_mode, ["bs3", "wc"])
                     fprintf('\tMC: %d/%d - T_total = %f;\n', mc_iter, MC_max, res_out.T_opt);
                 else
                     fprintf('\tMC: %d/%d - T_total(l = %d) = %f;\n', mc_iter, MC_max, res_out.num_iteration, res_out.T_opt);
                 end
             end
             
-            if ~ismember(sim_struct.baseline_mode, ["bs2", "wc"])
+            if ~ismember(sim_struct.baseline_mode, ["bs3", "wc"])
                 iteration_stackelberg(mc_iter) = res_out.num_iteration;
             end
                 

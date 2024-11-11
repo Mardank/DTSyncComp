@@ -6,7 +6,7 @@ function sim_complete_out = get_complete_struct(K)
     sim_env = get_env_struct(K, sim_param);
     sim_setting = get_setting_struct();
     
-    channel_h_k = gen_h_channels(K, sim_param, sim_setting.MC_max+1);
+    channel_h_k = gen_h_channels(K, sim_param, sim_setting.MC_max_bound+1);
 
     sim_complete_out = struct( ...
         'K', K, ...

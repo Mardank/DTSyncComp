@@ -4,9 +4,6 @@ clear
 
 K = 4;
 sim_struct = get_complete_struct(K);
-sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 10;
-
 
 variation_max = 10;
 max_p = 0.75;
@@ -39,12 +36,16 @@ res_out_bs1 = stackelberg_algorithm(sim_struct);
 fprintf('bs1:\tT_total(l = %d) = %f;\n', res_out_bs1.num_iteration, res_out_bs1.T_opt);
 
 %% Baseline scheme 2
-sim_struct.baseline_mode = "bs2";
-res_out_bs2 = stackelberg_algorithm(sim_struct);
-fprintf('bs2:\tT_total = %f;\n', res_out_bs2.T_opt);
+sim_struct.baseline_mode = "bs3";
+res_out_bs3 = stackelberg_algorithm(sim_struct);
+fprintf('bs3:\tT_total = %f;\n', res_out_bs3.T_opt);
 
 
 %% worst case scheme
 sim_struct.baseline_mode = "wc";
 res_out_wc = stackelberg_algorithm(sim_struct);
 fprintf('wc:\tT_total = %f;\n', res_out_wc.T_opt);
+
+%% centralized
+res_out_centralized = centralized_problem_minmax(sim_struct);
+fprintf('ce:\tT_total = %f;\n', res_out_centralized.T_opt);

@@ -25,6 +25,8 @@ function res_out = stackelberg_algorithm(sim_struct)
             result_leader = leader_opt_problem_minmax_bs1(lambda_k, sim_struct);
         elseif sim_struct.baseline_mode == "bs2"
             result_leader = leader_opt_problem_minmax_bs2(lambda_k, sim_struct);
+        elseif sim_struct.baseline_mode == "bs3"
+            result_leader = leader_opt_problem_minmax_bs3(lambda_k, sim_struct);
 
             break
         elseif sim_struct.baseline_mode == "wc"
@@ -55,13 +57,13 @@ function res_out = stackelberg_algorithm(sim_struct)
         lambda_k = lambda_k_over_l(:,:,l_iter+1);
         
         if l_iter >= 5
-            if mean(abs(diff(T_total_over_l(l_iter-4:l_iter)))) <= 1e-4
+            if mean(abs(diff(T_total_over_l(l_iter-4:l_iter)))) <= sim_struct.sim_setting.stackelberg_conv_bound
                 break
             end
         end
     end
     
-    if sim_struct.baseline_mode == "wc" || sim_struct.baseline_mode == "bs2"
+    if sim_struct.baseline_mode == "wc" || sim_struct.baseline_mode == "bs3"
         res_out = struct( ...
             'result_leader_last', result_leader, ...
             'T_opt', result_leader.T_opt ...
