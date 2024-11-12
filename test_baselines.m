@@ -24,7 +24,7 @@ var_iter = 8;
 % sim_struct.sim_env.Data_k = sim_struct.sim_env.Data_k .* [0.2; 0.8; 1.2; 1.8];
 % sim_struct.sim_env.P_kmax = default_P_kmax .*  [0.2; 0.8; 1.2; 1.8];
 % sim_struct.sim_env.complexity_k = default_complexity_k .* [0.2; 0.8; 1.2; 1.8];
-sim_struct.sim_env.compression_freq_k = default_compression_freq_k .* [0.2; 0.8; 1.2; 1.8];
+% sim_struct.sim_env.compression_freq_k = default_compression_freq_k .* [0.2; 0.8; 1.2; 1.8];
 
 %% Proposed
 res_out = stackelberg_algorithm(sim_struct);
@@ -35,17 +35,16 @@ sim_struct.baseline_mode = "bs1";
 res_out_bs1 = stackelberg_algorithm(sim_struct);
 fprintf('bs1:\tT_total(l = %d) = %f;\n', res_out_bs1.num_iteration, res_out_bs1.T_opt);
 
-%% Baseline scheme 2
+%% Baseline scheme 3
 sim_struct.baseline_mode = "bs3";
 res_out_bs3 = stackelberg_algorithm(sim_struct);
 fprintf('bs3:\tT_total = %f;\n', res_out_bs3.T_opt);
-
 
 %% worst case scheme
 sim_struct.baseline_mode = "wc";
 res_out_wc = stackelberg_algorithm(sim_struct);
 fprintf('wc:\tT_total = %f;\n', res_out_wc.T_opt);
 
-%% centralized
-res_out_centralized = centralized_problem_minmax(sim_struct);
-fprintf('ce:\tT_total = %f;\n', res_out_centralized.T_opt);
+% %% centralized
+% res_out_centralized = centralized_problem_minmax(sim_struct);
+% fprintf('ce:\tT_total = %f;\n', res_out_centralized.T_opt);
