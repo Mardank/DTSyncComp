@@ -7,9 +7,14 @@ sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
 sim_struct.sim_setting.MC_max = 5;
 
+% === Generate the noise and phase of (N)LoS ===
 [theta_k, noise_k] = get_h_k_phase_noise(sim_struct);
+
+% set the default noise
 sim_struct.channel_h_k = get_channelgain_phase_noise(theta_k, noise_k, sim_struct);
 [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_channel_mc(sim_struct, 1);
+
+% === energy ratio (kappa) range ===
 
 variation_max = 20;
 min_kappa = 0.01;
@@ -29,7 +34,6 @@ avg_compratio_over_kappa = zeros(variation_max, num_schemes, K);
 legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', 'same ratio $(\beta = \beta_k)$', 'no compression $(\beta_k = 1)$'};
 added_legend = cell(1, length(calc_schemes));
 
-
 % iterate over the different scenario
 bs_index = 1;
 for bs_iter = calc_schemes
@@ -42,6 +46,7 @@ for bs_iter = calc_schemes
     while var_iter <= variation_max
         fprintf('Variation: %d/%d;\n', var_iter, variation_max)
         
+        % === Generate the channel fading and gain  === 
         sim_struct.sim_param.kappa_m = range_kappa(var_iter);
         sim_struct.channel_h_k = get_channelgain_phase_noise(theta_k, noise_k, sim_struct);
         [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_channel_mc(sim_struct, 1);
