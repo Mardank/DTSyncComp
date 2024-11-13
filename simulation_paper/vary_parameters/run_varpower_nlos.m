@@ -9,7 +9,7 @@ sim_struct.sim_setting.plot_iter_result = false;
 sim_struct.sim_setting.MC_max = 15;
 % sim_struct.channel_h_k = load('test_channel.mat').sim_struct.channel_h_k;%
 
-% === Generate the noise and phase of (N)LoS ===
+% Generate the noise and phase of (N)LoS
 [theta_k, noise_k] = get_h_k_phase_noise(sim_struct);
 
 % set the default noise
@@ -33,11 +33,11 @@ num_kappa = length(range_kappa);
 list_schemes = ["ps", "bs1", "bs2", "bs3", "wc"];
 num_schemes = length(list_schemes);
 
+calc_schemes = [1, 2, 5];
+
 % Create result range over variation, schemes and energy ratio
 avg_T_over_power_stackelberg = zeros(variation_max, num_schemes, num_kappa);
 avg_compratio_over_power = zeros(variation_max, num_schemes, num_kappa, K);
-
-calc_schemes = [1, 2, 5];
 
 legend_schemes = {'proposed scheme ', 'fixed $f_k^\mathrm{DT}$ ', 'fixed $b_k$ ', 'same ratio $(\beta = \beta_k)$ ', 'no compression $(\beta_k = 1)$ '};
 added_legend = cell(1, length(calc_schemes) * num_kappa);

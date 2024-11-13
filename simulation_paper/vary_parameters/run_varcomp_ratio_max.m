@@ -5,57 +5,74 @@ clear
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 10;
+sim_struct.sim_setting.MC_max = 50;
 
-num_variation = 5;
+% max compression ratio range 
+variation_max = 32;
 min_compratio = 1;
 max_compratio = 2.5;
-range_power = linspace(min_compratio, max_compratio, num_variation);
+range_compratio_max = linspace(min_compratio, max_compratio, variation_max);
 
 default_compratio_max_k = sim_struct.sim_env.compression_ratio_max_k;
 
-list_schemes = ["ps", "bs1", "bs3", "wc"];
+% baseline schemes range
+list_schemes = ["ps", "bs1", "bs2", "bs3", "wc"];
 num_schemes = length(list_schemes);
 
-calc_schemes = [1, 2, 4];
+calc_schemes = [1, 2, 5];
 
-avg_T_over_compratio_max = zeros(num_variation, num_schemes);
-legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'same ratio $(\beta = \beta_k)$', 'no compression $(\beta_k = 1)$'};
+% Create result range over variation and schemes
+avg_T_over_compratio_max = zeros(variation_max, num_schemes);
+avg_compratio_over_compratio_max = zeros(variation_max, num_schemes, K);
+
+legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', 'same ratio $(\beta = \beta_k)$', 'no compression $(\beta_k = 1)$'};
 added_legend = cell(1, length(calc_schemes));
 
 
-% iterate over the different scenario
-bs_index = 1;
-for bs_iter = calc_schemes
-    sim_struct.baseline_mode = list_schemes(bs_iter);
-    added_legend{bs_index} = cell2mat(legend_schemes(bs_iter));
+%% iterate over the parameter
+parfor var_iter = 1:variation_max
+    sim_struct_local = sim_struct;
+    fprintf('Started Variter: %d/%d;\n', var_iter, variation_max)
 
-    var_iter = 1;
-    while var_iter <= num_variation
-        fprintf('Variation: %d/%d;\n', var_iter, num_variation)
+    % Set the maximum compression ratio
+    sim_struct_local.sim_env.compression_ratio_max_k = range_compratio_max(var_iter) * ones(K, 1);
+
+    bs_index = 1;
+    for bs_iter = calc_schemes
+        sim_struct_local.status_string = sprintf('\tVarKappa: velo = %.f/%.f, schemes = %.f/%.f', ...
+            var_iter, variation_max, bs_index, length(calc_schemes));
         
-        sim_struct.sim_env.compression_ratio_max_k = range_power(var_iter) * ones(K, 1);
-        res_out = mc_evaluation(sim_struct);
+        sim_struct_local.baseline_mode = list_schemes(bs_iter);
+
+        res_out = mc_evaluation(sim_struct_local);
     
         avg_T_over_compratio_max(var_iter, bs_iter) = mean(res_out.T_total_stackelberg);
+        avg_compratio_over_compratio_max(var_iter, bs_iter, :) = mean(res_out.compression_ratio_stackelberg, 1);
+
     
         close all
-        var_iter = var_iter + 1;
+        bs_index = bs_index + 1;
     end
+end
 
-    bs_index = bs_index + 1;
+for schemes_iter = 1:length(calc_schemes)
+    added_legend{schemes_iter} = cell2mat(legend_schemes(calc_schemes(schemes_iter)));
 end
 
 set(groot,'defaultAxesTickLabelInterpreter','latex'); 
 set(groot,'defaulttextinterpreter','latex');
 set(groot,'defaultLegendInterpreter','latex');
 
+%% Plot the avg. completion time over the max compratio
 file_name = 'var_compratio_max';
+
 base_path = fullfile("results", "vary_parameters", file_name);
 gen_output_folder(base_path)
 
-figure
-plot(range_power, avg_T_over_compratio_max(:, calc_schemes), 'LineWidth', 1)
+fig_T_over_kappa = figure();
+plot(range_compratio_max, avg_T_over_compratio_max(:, calc_schemes), 'LineWidth', 1)
+title("\textbf{The completion time over the maximum compressio ratio}", ...
+        "\textbf{for different baseline schemes}")
 legend(added_legend, 'Location', 'northeast')
 xlabel("max compression ratio $\beta^\mathrm{max}$")
 ylabel("max completion time")
@@ -65,4 +82,23 @@ saveas(gcf, fullfile(base_path, [file_name, '.png']))
 saveas(gcf, fullfile(base_path, file_name), 'epsc')
 savefig(fullfile(base_path, file_name))
 
+%% Plot the avg. compression ratio over the max compratio
+file_name_compratio = 'var_compratio_max_compratio';
+
+fig_compratio_over_kappa = figure();
+plot(range_compratio_max, avg_compratio_over_compratio_max(:, calc_schemes), 'LineWidth', 1)
+title("\textbf{The avg. compression ratio over the maximum}", ...
+        "\textbf{compression ratio for different baseline schemes}")
+legend(added_legend, 'Location', 'east')
+xlabel("max compression ratio $\beta^\mathrm{max}$")
+ylabel("compression ratio $\beta_k$")
+grid on
+ylim([0.9, ceil(max(avg_compratio_over_compratio_max(:)) * 10)/10])
+
+saveas(gcf, fullfile(base_path, [file_name_compratio, '.png']))
+saveas(gcf, fullfile(base_path, file_name_compratio), 'epsc')
+savefig(fullfile(base_path, file_name_compratio))
+
+
+%% Save the workspace 
 save(fullfile(base_path, [file_name, '.mat']))
