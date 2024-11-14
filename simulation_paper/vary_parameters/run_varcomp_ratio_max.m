@@ -99,6 +99,5 @@ saveas(gcf, fullfile(base_path, [file_name_compratio, '.png']))
 saveas(gcf, fullfile(base_path, file_name_compratio), 'epsc')
 savefig(fullfile(base_path, file_name_compratio))
 
-
 %% Save the workspace 
 save(fullfile(base_path, [file_name, '.mat']))

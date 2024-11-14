@@ -13,6 +13,8 @@ function res_out = mc_evaluation(sim_struct)
     T_comp_stackelberg = zeros(MC_max, sim_struct.K);
     T_trans_stackelberg = zeros(MC_max, sim_struct.K);
     T_proc_stackelberg = zeros(MC_max, sim_struct.K);
+    bandwidth_stackelberg = zeros(MC_max, sim_struct.K);
+    processing_stackelberg = zeros(MC_max, sim_struct.K);
     
     if sim_struct.sim_setting.plot_iter_result
         fig_mean_out = figure();
@@ -49,6 +51,9 @@ function res_out = mc_evaluation(sim_struct)
             T_comp_stackelberg(mc_iter, :) = res_out.result_leader_last.T_compression_k;
             T_trans_stackelberg(mc_iter, :) = res_out.result_leader_last.T_transmission_k;
             T_proc_stackelberg(mc_iter, :) = res_out.result_leader_last.T_processing_k;
+            
+            bandwidth_stackelberg(mc_iter, :) = res_out.result_leader_last.bandwidth_k;
+            processing_stackelberg(mc_iter, :) = res_out.result_leader_last.processing_freq_server_k;
 
             T_total_stackelberg(mc_iter) = res_out.T_opt;
             mean_T_total_stackelberg(mc_iter) = mean(T_total_stackelberg(1:mc_iter));
@@ -82,7 +87,9 @@ function res_out = mc_evaluation(sim_struct)
         'T_comp_stackelberg', T_comp_stackelberg, ...
         'T_trans_stackelberg', T_trans_stackelberg, ...
         'T_proc_stackelberg', T_proc_stackelberg, ...
-        'compression_ratio_stackelberg', compression_ratio_stackelberg ...
+        'compression_ratio_stackelberg', compression_ratio_stackelberg, ...
+        'bandwidth_stackelberg', bandwidth_stackelberg, ...
+        'processing_stackelberg', processing_stackelberg ...
         );
     
         if sim_struct.sim_setting.plot_iter_result
