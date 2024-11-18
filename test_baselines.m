@@ -45,6 +45,6 @@ sim_struct.baseline_mode = "wc";
 res_out_wc = stackelberg_algorithm(sim_struct);
 fprintf('wc:\tT_total = %f;\n', res_out_wc.T_opt);
 
-% %% centralized
-% res_out_centralized = centralized_problem_minmax(sim_struct);
-% fprintf('ce:\tT_total = %f;\n', res_out_centralized.T_opt);
+%% centralized
+res_out_centralized = centralized_problem_minmax(sim_struct);
+fprintf('ce:\tT_total = %f;\n', res_out_centralized.T_opt);

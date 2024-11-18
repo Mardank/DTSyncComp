@@ -54,6 +54,8 @@ gen_output_folder(base_path)
 set(groot,'defaultAxesTickLabelInterpreter','latex'); 
 set(groot,'defaulttextinterpreter','latex');
 set(groot,'defaultLegendInterpreter','latex');
+
+[color_lines, marker_lines, style_lines] = load_line_setting();
 set(groot, 'DefaultAxesFontSize', 12)
 
 text_barplot = {'Default','$D_k$','$p_k$', '$f^S_k$'};

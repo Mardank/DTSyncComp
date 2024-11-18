@@ -55,6 +55,8 @@ set(groot,'defaultAxesTickLabelInterpreter','latex');
 set(groot,'defaulttextinterpreter','latex');
 set(groot,'defaultLegendInterpreter','latex');
 
+[color_lines, marker_lines, style_lines] = load_line_setting();
+
 %% Plot the avg. completion time over the max compratio
 file_name = 'var_compratio_max_powers';
 
@@ -62,13 +64,19 @@ base_path = fullfile("results", "vary_parameters", file_name);
 gen_output_folder(base_path)
 
 fig_T_over_comp_ratio_max = figure();
-plot(range_compratio, avg_T_over_compratio_max, 'LineWidth', 1)
+lines_T = plot(range_compratio, avg_T_over_compratio_max, 'LineWidth', 1);
 title("\textbf{The completion time over the maximum copression ratio}", ...
         "\textbf{for different transmit powers}")
 legend(added_legend, 'Location', 'northeast')
 xlabel("max compression ratio $\beta^\mathrm{max}$")
 ylabel("max completion time")
 grid on
+
+for lines_iter = 1:length(lines_T)
+    lines_T(lines_iter).Color = color_lines(calc_schemes(lines_iter));
+    lines_T(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
+    lines_T(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
+end 
 
 saveas(gcf, fullfile(base_path, [file_name, '.png']))
 saveas(gcf, fullfile(base_path, file_name), 'epsc')
@@ -78,7 +86,7 @@ savefig(fullfile(base_path, file_name))
 file_name_compratio = 'var_compratio_max_powers_compratio';
 
 fig_compratio_over_kappa = figure();
-plot(range_compratio, mean(avg_compratio_over_compratio_max, 3), 'LineWidth', 1)
+lines_compratio = plot(range_compratio, mean(avg_compratio_over_compratio_max, 3), 'LineWidth', 1);
 title("\textbf{The avg. compression ratio over the maximum }", ...
         "\textbf{compression ratiofor different transmit powers}")
 legend(added_legend, 'Location', 'southeast')
@@ -86,6 +94,12 @@ xlabel("max compression ratio $\beta^\mathrm{max}$")
 ylabel("compression ratio $\beta_k$")
 grid on
 ylim([0.9, ceil(max(avg_compratio_over_compratio_max(:)) * 10)/10])
+
+for lines_iter = 1:length(lines_compratio)
+    lines_compratio(lines_iter).Color = color_lines(calc_schemes(lines_iter));
+    lines_compratio(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
+    lines_compratio(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
+end 
 
 saveas(gcf, fullfile(base_path, [file_name_compratio, '.png']))
 saveas(gcf, fullfile(base_path, file_name_compratio), 'epsc')

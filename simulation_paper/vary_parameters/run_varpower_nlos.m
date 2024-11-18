@@ -83,6 +83,7 @@ set(groot,'defaultAxesTickLabelInterpreter','latex');
 set(groot,'defaulttextinterpreter','latex');
 set(groot,'defaultLegendInterpreter','latex');
 
+[color_lines, marker_lines, style_lines] = load_line_setting();
 %% Plot the avg. completion time over the transmit power 
 file_name = 'var_power_nlos';
 
@@ -91,8 +92,14 @@ gen_output_folder(base_path)
 
 fig_T_over_power = figure();
 for kappa_iter = 1:num_kappa
-    semilogy(range_power, avg_T_over_power_stackelberg(:, calc_schemes, kappa_iter), 'LineWidth', 1)
+    lines_T = semilogy(range_power, avg_T_over_power_stackelberg(:, calc_schemes, kappa_iter), 'LineWidth', 1);
     hold on
+    
+    for lines_iter = 1:length(lines_T)
+        lines_T(lines_iter).Color = color_lines(calc_schemes(lines_iter));
+        lines_T(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
+        lines_T(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
+    end 
 end
 
 title("\textbf{The completion time over the transmit power}", ...
@@ -101,6 +108,7 @@ legend(added_legend, 'Location', 'northeast')
 xlabel("transmit power $p_k$")
 ylabel("max completion time")
 grid on
+
 
 saveas(gcf, fullfile(base_path, [file_name, '.png']))
 saveas(gcf, fullfile(base_path, file_name), 'epsc')
@@ -111,8 +119,14 @@ file_name_compratio = 'var_power_nlos_compratio';
 
 fig_compratio_over_power = figure();
 for kappa_iter = 1:num_kappa
-    plot(range_power, avg_compratio_over_power(:, calc_schemes, kappa_iter), 'LineWidth', 1)
+    lines_compratio = plot(range_power, avg_compratio_over_power(:, calc_schemes, kappa_iter), 'LineWidth', 1);
     hold on
+
+    for lines_iter = 1:length(lines_compratio)
+        lines_compratio(lines_iter).Color = color_lines(calc_schemes(lines_iter));
+        lines_compratio(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
+        lines_compratio(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
+    end 
 end
 
 title("\textbf{The avg. compression ratio over the transmit power}", ...

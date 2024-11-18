@@ -11,7 +11,7 @@ sim_param = sim_struct.sim_param;
 
 cvx_begin
 	cvx_solver mosek
-	% cvx_precision medium
+	cvx_precision medium
 	cvx_quiet true
 
 	%% === Optimization Variables ===

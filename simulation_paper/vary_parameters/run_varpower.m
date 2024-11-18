@@ -5,13 +5,14 @@ clear
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 20;
+sim_struct.sim_setting.MC_max = 3;
 sim_struct.channel_h_k = load('test_channel.mat').sim_struct.channel_h_k;
 
-variation_max = 10;
+variation_max = 16;
 min_power = 2;
 max_power = 20;
-range_power = db2pow(linspace(min_power, max_power, variation_max)) * 1e-3;
+range_power_dBm = linspace(min_power, max_power, variation_max);
+range_power = db2pow(range_power_dBm) * 1e-3;
 
 default_P_kmax = sim_struct.sim_env.P_kmax;
 
@@ -27,33 +28,43 @@ legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', '
 added_legend = cell(1, length(calc_schemes));
 
 
-% iterate over the different scenario
-bs_index = 1;
-for bs_iter = calc_schemes
-    sim_struct.baseline_mode = list_schemes(bs_iter);
-    added_legend{bs_index} = cell2mat(legend_schemes(bs_iter));
+%% iterate over the parameter
+parfor var_iter = 1:variation_max
+    sim_struct_local = sim_struct;
+    fprintf('Started Variter: %d/%d;\n', var_iter, variation_max)
 
-    var_iter = 1;
-    while var_iter <= variation_max
-        fprintf('Variation: %d/%d;\n', var_iter, variation_max)
+    % Set the transmit power
+    sim_struct_local.sim_env.P_kmax = range_power(var_iter) * ones(K, 1);
+
+    % Vary over the baseline schemes
+    bs_index = 1;
+    for bs_iter = calc_schemes
+        sim_struct_local.status_string = sprintf('\tVarPower: iter = %.f/%.f, schemes = %.f/%.f', ...
+            var_iter, variation_max, bs_index, length(calc_schemes));
+
+        sim_struct_local.baseline_mode = list_schemes(bs_iter);
+
         
-        sim_struct.sim_env.P_kmax = range_power(var_iter) * ones(K, 1);
-        res_out = mc_evaluation(sim_struct);
+        res_out = mc_evaluation(sim_struct_local);
     
         avg_T_over_power_stackelberg(var_iter, bs_iter) = mean(res_out.T_total_stackelberg);
         avg_compratio_over_power(var_iter, bs_iter, :) = mean(res_out.compression_ratio_stackelberg, 1);
 
         close all
-        var_iter = var_iter + 1;
+        bs_index = bs_index + 1;
     end
 
-    bs_index = bs_index + 1;
+end
+
+for schemes_iter = 1:length(calc_schemes)
+    added_legend{schemes_iter} = cell2mat(legend_schemes(calc_schemes(schemes_iter)));
 end
 
 set(groot,'defaultAxesTickLabelInterpreter','latex'); 
 set(groot,'defaulttextinterpreter','latex');
 set(groot,'defaultLegendInterpreter','latex');
 
+[color_lines, marker_lines, style_lines] = load_line_setting();
 %% Plot the avg. completion time over the transmit power 
 file_name = 'var_power';
 
@@ -61,13 +72,20 @@ base_path = fullfile("results", "vary_parameters", file_name);
 gen_output_folder(base_path)
 
 fig_T_over_power = figure();
-semilogy(range_power, avg_T_over_power_stackelberg(:, calc_schemes), 'LineWidth', 1)
+lines_T = semilogy(range_power, avg_T_over_power_stackelberg(:, calc_schemes), ...
+    'LineWidth', 1.5);
 title("\textbf{The completion time over the transmit power}", ...
         "\textbf{for different baseline schemes}")
 legend(added_legend, 'Location', 'northeast')
-xlabel("transmit power $p_k$")
+xlabel("transmit power $p_k$ [W]")
 ylabel("max completion time")
 grid on
+
+for lines_iter = 1:length(lines_T)
+    lines_T(lines_iter).Color = color_lines(calc_schemes(lines_iter));
+    lines_T(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
+    lines_T(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
+end 
 
 saveas(gcf, fullfile(base_path, [file_name, '.png']))
 saveas(gcf, fullfile(base_path, file_name), 'epsc')
@@ -77,7 +95,8 @@ savefig(fullfile(base_path, file_name))
 file_name_compratio = 'var_power_compratio';
 
 fig_compratio_over_power = figure();
-plot(range_power, avg_compratio_over_power(:, calc_schemes), 'LineWidth', 1)
+lines_compratio = plot(range_power_dBm, avg_compratio_over_power(:, calc_schemes), ...
+    'LineWidth', 1);
 title("\textbf{The avg. compression ratio over the transmit power}", ...
         "\textbf{for different baseline schemes}")
 legend(added_legend, 'Location', 'northeast')
@@ -85,6 +104,12 @@ xlabel("transmit power $p_k$")
 ylabel("compression ratio $\beta_k$")
 grid on
 ylim([0.9, ceil(max(avg_compratio_over_power(:)) * 10)/10])
+
+for lines_iter = 1:length(lines_compratio)
+    lines_compratio(lines_iter).Color = color_lines(calc_schemes(lines_iter));
+    lines_compratio(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
+    lines_compratio(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
+end 
 
 saveas(gcf, fullfile(base_path, [file_name_compratio, '.png']))
 saveas(gcf, fullfile(base_path, file_name_compratio), 'epsc')

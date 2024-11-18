@@ -75,18 +75,26 @@ set(groot,'defaultAxesTickLabelInterpreter','latex');
 set(groot,'defaulttextinterpreter','latex');
 set(groot,'defaultLegendInterpreter','latex');
 
+[color_lines, marker_lines, style_lines] = load_line_setting();
+
 %% Plot the avg. completion time over the number of sensors
 file_name = 'var_sensor';
 base_path = fullfile("results", "vary_parameters", file_name);
 gen_output_folder(base_path)
 
 figure
-plot(range_sensor, avg_T_over_sensors(:, calc_schemes), 'LineWidth', 1)
+lines_T = plot(range_sensor, avg_T_over_sensors(:, calc_schemes), 'LineWidth', 1);
 title("\textbf{The completion time over the number of sensors}")
 legend(added_legend, 'Location', 'northeast')
 xlabel("number of sensors $K$")
 ylabel("max completion time")
 grid on
+
+for lines_iter = 1:length(lines_T)
+    lines_T(lines_iter).Color = color_lines(calc_schemes(lines_iter));
+    lines_T(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
+    lines_T(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
+end 
 
 saveas(gcf, fullfile(base_path, [file_name, '.png']))
 saveas(gcf, fullfile(base_path, file_name), 'epsc')
@@ -96,7 +104,7 @@ savefig(fullfile(base_path, file_name))
 file_name_compratio = 'var_sensor_max_compratio';
 
 fig_compratio_over_kappa = figure();
-plot(range_sensor, avg_compratio_over_compratio_max(:, calc_schemes), 'LineWidth', 1)
+lines_compratio = plot(range_sensor, avg_compratio_over_compratio_max(:, calc_schemes), 'LineWidth', 1);
 title("\textbf{The avg. compression ratio over the number of sensors}")
 legend(added_legend, 'Location', 'east')
 xlabel("number of sensors $K$")
@@ -104,6 +112,12 @@ ylabel("compression ratio $\beta_k$")
 grid on
 % ylim([floor(max(avg_compratio_over_compratio_max(:)) * 10)/10, ...
 %     ceil(max(avg_compratio_over_compratio_max(:)) * 10)/10])
+
+for lines_iter = 1:length(lines_compratio)
+    lines_compratio(lines_iter).Color = color_lines(calc_schemes(lines_iter));
+    lines_compratio(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
+    lines_compratio(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
+end 
 
 saveas(gcf, fullfile(base_path, [file_name_compratio, '.png']))
 saveas(gcf, fullfile(base_path, file_name_compratio), 'epsc')
