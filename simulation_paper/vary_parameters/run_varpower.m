@@ -5,7 +5,7 @@ clear
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 3;
+sim_struct.sim_setting.MC_max = 5;
 sim_struct.channel_h_k = load('test_channel.mat').sim_struct.channel_h_k;
 
 variation_max = 16;
@@ -23,6 +23,11 @@ calc_schemes = [1, 2, 5];
 
 avg_T_over_power_stackelberg = zeros(variation_max, num_schemes);
 avg_compratio_over_power = zeros(variation_max, num_schemes, K);
+avg_procDT_over_power = zeros(variation_max, num_schemes, K);
+
+avg_T_comp_over_power = zeros(variation_max, num_schemes, K);
+avg_T_trans_over_power = zeros(variation_max, num_schemes, K);
+avg_T_proc_over_power = zeros(variation_max, num_schemes, K);
 
 legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', 'same ratio $(\beta = \beta_k)$', 'no compression $(\beta_k = 1)$'};
 added_legend = cell(1, length(calc_schemes));
@@ -49,6 +54,11 @@ parfor var_iter = 1:variation_max
     
         avg_T_over_power_stackelberg(var_iter, bs_iter) = mean(res_out.T_total_stackelberg);
         avg_compratio_over_power(var_iter, bs_iter, :) = mean(res_out.compression_ratio_stackelberg, 1);
+        avg_procDT_over_power(var_iter, bs_iter, :) = mean(res_out.processing_stackelberg, 1);
+
+        avg_T_comp_over_power(var_iter, bs_iter, :) = mean(res_out.T_comp_stackelberg, 1);
+        avg_T_trans_over_power(var_iter, bs_iter, :) = mean(res_out.T_trans_stackelberg, 1);
+        avg_T_proc_over_power(var_iter, bs_iter, :) = mean(res_out.T_proc_stackelberg, 1);
 
         close all
         bs_index = bs_index + 1;
@@ -95,7 +105,7 @@ savefig(fullfile(base_path, file_name))
 file_name_compratio = 'var_power_compratio';
 
 fig_compratio_over_power = figure();
-lines_compratio = plot(range_power_dBm, avg_compratio_over_power(:, calc_schemes), ...
+lines_compratio = plot(range_power, mean(avg_compratio_over_power(:, calc_schemes, :), 3), ...
     'LineWidth', 1);
 title("\textbf{The avg. compression ratio over the transmit power}", ...
         "\textbf{for different baseline schemes}")
@@ -115,5 +125,31 @@ saveas(gcf, fullfile(base_path, [file_name_compratio, '.png']))
 saveas(gcf, fullfile(base_path, file_name_compratio), 'epsc')
 savefig(fullfile(base_path, file_name_compratio))
 
+%% Plot each phase of the completion time over the transmit power 
+file_name_time_area = 'var_power_time_area';
+
+fig_time_area = figure();
+
+subplot(2, 1, 1)
+scheme_plot = 1;
+avg_time_over_power = [mean(avg_T_comp_over_power(:, scheme_plot, :), 3), ...
+    mean(avg_T_trans_over_power(:, scheme_plot, :), 3), ...
+    mean(avg_T_proc_over_power(:, scheme_plot, :), 3)];
+
+area(range_power_dBm, avg_time_over_power)
+legend({"$T_k^\mathrm{comp}$", "$T_k^\mathrm{tr}$", "$T_k^\mathrm{DT}$"})
+xlabel("transmit power $p_k$ [dBm]")
+
+subplot(2, 1, 2)
+scheme_plot = 2;
+avg_time_over_power = [mean(avg_T_comp_over_power(:, scheme_plot, :), 3), ...
+    mean(avg_T_trans_over_power(:, scheme_plot, :), 3), ...
+    mean(avg_T_proc_over_power(:, scheme_plot, :), 3)];
+
+area(range_power_dBm, avg_time_over_power)
+legend({"$T_k^\mathrm{comp}$", "$T_k^\mathrm{tr}$", "$T_k^\mathrm{DT}$"})
+xlabel("transmit power $p_k$ [dBm]")
+
+
 %% Save the workspace
-save(fullfile(base_path, [file_name, '.mat']))
+% save(fullfile(base_path, [file_name, '.mat']))

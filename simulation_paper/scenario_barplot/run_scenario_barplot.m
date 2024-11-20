@@ -21,7 +21,7 @@ ratios_k = [0.2; 0.8; 1.2; 1.8];
 % Iterate over the scenarios
 parfor var_iter = 1:num_scenarios
     sim_struct_local = sim_struct;
-    sim_struct_local.status_string = sprintf('Barplot: chemes = %.f/%.f', ...
+    sim_struct_local.status_string = sprintf('Barplot: schemes = %.f/%.f', ...
                 var_iter, num_scenarios);
     
     if var_iter == 2

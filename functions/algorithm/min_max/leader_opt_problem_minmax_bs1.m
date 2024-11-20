@@ -9,7 +9,7 @@ sim_param = sim_struct.sim_param;
 
 %% === Compression time ===
 compression_ratio_k = compression_ratio_follower_vec(lambda_k, sim_struct);
-% mu_transmission_k = mu_transmission_follower_vec(lambda_k, rate_k, sim_env, sim_param, sim_setting);
+% mu_transmission_k = mu_transmission_follower_vec(lambda_k, rate_k, sim_struct);
 
 T_compression_k = sim_env.Data_k ./ sim_env.compression_freq_k ...
     .* func_compression_complexity(compression_ratio_k, sim_struct);
@@ -79,6 +79,9 @@ end
 %     rate_tmp(k) = (-1) * rel_entr(bandwidth_k(k), bandwidth_k(k) + c_k(k)) ./ log(2);
 % end
 
+T_compression_k = func_T_compression(compression_ratio_k, sim_struct);
+T_transmission_k = func_T_transmission(compression_ratio_k, bandwidth_k, sim_struct);
+T_processing_k = func_T_processing(processing_freq_server_k, sim_struct);
 
 T_out = max(T_compression_k + T_transmission_k + T_processing_k);
 

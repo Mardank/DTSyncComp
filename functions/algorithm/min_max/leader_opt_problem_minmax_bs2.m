@@ -24,8 +24,8 @@ cvx_begin
 	% variable bandwidth_k(K);
 	bandwidth_k = ones(K, 1) * sim_param.B/K;
 
-    % variable processing_freq_server_k(K);
-	processing_freq_server_k = ones(K, 1) * sim_param.C_DT/K;
+    variable processing_freq_server_k(K);
+	% processing_freq_server_k = ones(K, 1) * sim_param.C_DT/K;
     
     % variable rate_k(K) nonnegative
 
@@ -79,6 +79,9 @@ end
 %     rate_tmp(k) = (-1) * rel_entr(bandwidth_k(k), bandwidth_k(k) + c_k(k)) ./ log(2);
 % end
 
+T_compression_k = func_T_compression(compression_ratio_k, sim_struct);
+T_transmission_k = func_T_transmission(compression_ratio_k, bandwidth_k, sim_struct);
+T_processing_k = func_T_processing(processing_freq_server_k, sim_struct);
 
 T_out = max(T_compression_k + T_transmission_k + T_processing_k);
 

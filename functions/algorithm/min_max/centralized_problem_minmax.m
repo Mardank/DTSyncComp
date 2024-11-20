@@ -19,6 +19,7 @@ cvx_begin
     variable rate_k(K);
 	variable compression_ratio_k(K);
 	variable processing_freq_server_k(K) nonnegative;
+	% processing_freq_server_k = ones(K, 1) * sim_param.C_DT/K;
 
 	variable T_total nonnegative;
 	variable T_compression_k(K);
@@ -71,6 +72,10 @@ cvx_end
 if cvx_status ~= "Solved"
     fprintf('CVX status is "%s"\n', cvx_status)
 end
+
+T_compression_k = func_T_compression(compression_ratio_k, sim_struct);
+T_transmission_k = func_T_transmission(compression_ratio_k, bandwidth_k, sim_struct);
+T_processing_k = func_T_processing(processing_freq_server_k, sim_struct);
 
 T_out = max(T_compression_k + T_transmission_k + T_processing_k);
 
