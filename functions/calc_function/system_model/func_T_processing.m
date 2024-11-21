@@ -1,6 +1,10 @@
 function T_processing_out  = func_T_processing(processing_freq_server, sim_struct)
 %FUNC_T_PROCESSING Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
 
     sim_env = sim_struct.sim_env;
 

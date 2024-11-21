@@ -1,6 +1,10 @@
 function lambda_next_out = update_lambda_all_followers(lambda_k, rate_k, beta_opt_func, mu_opt_func, sim_struct)
 %UPDATE_LAMBDA_ALL_FOLLOWERS Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
     
     K = sim_struct.K;
 
@@ -16,7 +20,7 @@ function lambda_next_out = update_lambda_all_followers(lambda_k, rate_k, beta_op
             rate, x, k_iter, sim_struct);
         
         lambda_k_next = follower_gradient_update(lagrange_follower_func, subgradient_follower_func, ...
-            lambda_k_init, k_iter, sim_struct);
+            lambda_k_init, sim_struct);
         
         lambda_next_out(k_iter, :) = lambda_k_next;
     end

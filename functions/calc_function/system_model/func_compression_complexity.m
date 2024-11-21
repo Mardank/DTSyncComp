@@ -1,6 +1,10 @@
 function eta_out = func_compression_complexity(compression_ratio, sim_struct)
 %FUNC_COMPRESSION_COMPLEXITY Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
         
     sim_param = sim_struct.sim_param;
 

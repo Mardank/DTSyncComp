@@ -1,6 +1,10 @@
 function sim_struct_out = add_sensor(sim_struct)
 %ADD_SENSOR Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
 
     sim_param = sim_struct.sim_param;
     sim_setting = sim_struct.sim_setting;

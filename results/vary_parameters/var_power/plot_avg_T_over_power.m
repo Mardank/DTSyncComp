@@ -1,6 +1,10 @@
-function fig_T_over_power = genplot_avg_T_over_power(range_power, avg_T_over_power_stackelberg)
+function fig_T_over_power = plot_avg_T_over_power(range_power, avg_T_over_power_stackelberg)
 %LOAD_LINE_SETTING Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
     
     [color_lines, marker_lines, style_lines] = load_line_setting();
 

@@ -1,6 +1,10 @@
 function sim_complete_out = get_complete_struct(K)
 %GET_SIM_STRUCT Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
     
     sim_param = get_param_struct();
     sim_env = get_env_struct(K, sim_param);

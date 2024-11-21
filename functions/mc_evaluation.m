@@ -1,6 +1,10 @@
 function res_out = mc_evaluation(sim_struct)
 %MC_EVALUATION Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
     
     MC_max = sim_struct.sim_setting.MC_max;
 

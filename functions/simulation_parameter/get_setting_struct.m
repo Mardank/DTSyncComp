@@ -1,6 +1,10 @@
 function sim_setting_out = get_setting_struct()
 %GET_SETTING_STRUCT Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
 
 sim_setting_out = struct( ...
     't_step_min', {1e-4}, ... 

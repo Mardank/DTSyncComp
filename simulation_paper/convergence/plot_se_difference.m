@@ -1,6 +1,10 @@
 function fig_out= plot_se_difference(T_total_over_l, bandwidth_k_over_l, lambda_k_over_l, l_iter, fug_num)
 %PLOT_SE_DIFFERENCE Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
 
     set(groot,'defaultAxesTickLabelInterpreter','latex'); 
     set(groot,'defaulttextinterpreter','latex');

@@ -1,6 +1,10 @@
 function fig_out = plot_setting(sim_struct)
 %PLOT_TRAJECTORY Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
 
     sim_env = sim_struct.sim_env;
         

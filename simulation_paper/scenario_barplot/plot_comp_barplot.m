@@ -1,6 +1,10 @@
 function fig_beta_plot = plot_comp_barplot(X, Y_beta, base_path)
 %PLOT_COMP_BARPLOT Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
     
     fig_beta_plot = figure(1);
     

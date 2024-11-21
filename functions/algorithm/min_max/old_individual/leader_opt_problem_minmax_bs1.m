@@ -1,6 +1,10 @@
 function result_leader = leader_opt_problem_minmax_bs1(lambda_k, sim_struct)
 %LEADER_OPT_PROBLEM Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
 
 K = sim_struct.K;
 

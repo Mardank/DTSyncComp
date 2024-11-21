@@ -1,6 +1,10 @@
 function T_compression_out = func_T_compression(compression_ratio, sim_struct)
 %FUNC_T_COMPRESSION Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
 
     sim_env = sim_struct.sim_env;
 

@@ -1,6 +1,11 @@
 function figure_time_plot = plot_time_barplot(X, Y_time, base_path)
 %PLOT_TIME_BARPLOT Summary of this function goes here
 %   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
     figure_time_plot = figure(2);
     
     bar(X,Y_time)

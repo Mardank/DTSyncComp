@@ -1,6 +1,10 @@
 function figure_individual_plot = plot_individual_time_barplot(text_barplot, T_stacked, base_path, K)
 %PLOT_INDIVIDUAL_TIME Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
 
     figure_individual_plot = figure(3);
     

@@ -1,6 +1,10 @@
 function H_k_out = calc_channel_gain(sim_struct, h_k_in)
 %CALC_CHANNEL_GAIN Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
     
     sim_param = sim_struct.sim_param;
 

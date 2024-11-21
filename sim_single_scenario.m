@@ -20,10 +20,6 @@ fig_num = 1;
 fig_out = plot_se_results(res_out.T_total_over_l, res_out.bandwidth_k_over_l, ...
     res_out.lambda_k_over_l, res_out.num_iteration, fig_num);
 
-if sim_struct.sim_setting.minmax_objective
-    res_alg_centralized = centralized_problem_minmax(sim_struct);
-else 
-    res_alg_centralized = centralized_problem_minsum(sim_struct);
-end
+res_alg_centralized = centralized_problem_minmax(sim_struct);
 
 fprintf('Centralized:\n\tT_total = %f;\n', res_alg_centralized.T_opt/K);

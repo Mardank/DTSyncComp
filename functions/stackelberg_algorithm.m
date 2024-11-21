@@ -1,6 +1,10 @@
 function res_out = stackelberg_algorithm(sim_struct)
 %MU_TRANSMISSION_FOLLOWER Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
     
     K = sim_struct.K;
     L = sim_struct.sim_setting.L_max;

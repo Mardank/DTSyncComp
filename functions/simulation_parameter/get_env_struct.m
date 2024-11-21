@@ -4,11 +4,11 @@ function sim_envoirment_out = get_env_struct(K, sim_param)
 %   parameters
 % 
 % INPUT: 
-%	K - Number of ground users
-%	sim_parameter - Struct with the constant simulation parameters
+%	-> K = Number of ground users
+%	-> sim_parameter = Struct with the constant simulation parameters
 %
 % OUTPUT:
-%	sim_envoirment_out - Struct containing the different envoirment parameters
+%	-> sim_envoirment_out = Struct containing the different envoirment parameters
 %		- 'GU_pos', Position of the ground users (GU) [m]
 %		- 'BS_pos', Position of the base-station (BS) [m]
 %		- 'P_kmax', Maximum power for each ground user [dB]

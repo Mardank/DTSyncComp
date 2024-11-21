@@ -1,11 +1,11 @@
 function sim_param_out = get_param_struct()
-%GET_PARAM_STRUCT Return struct with the constant parameters used in thesimulation
+%GET_PARAM_STRUCT Return struct with the constant parameters used in the simulation
 %   This function constructs a struct containing different constant 
 %	parameters and returns it to the user
 %	- does not depend on any external parameters
 %
 % OUTPUT:
-%	sim_envoirment_out - Struct containing the different constant parameters
+%	-> sim_envoirment_out - Struct containing the different constant parameters
 %    	- 'A_0', Channel power at reference distance 1m [dB]
 %    	- 'N_0', square root of the power spectral density of the channel noise
 %    	- 'kappa_m', Energy ratio between the NLOS and LOS components

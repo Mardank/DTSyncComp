@@ -1,6 +1,10 @@
 function [color_lines, marker_lines, style_lines] = load_line_setting()
 %LOAD_LINE_SETTING Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
     
     color_lines = ["#CC0033", "#00629B", "#78BE20", "#00B5E2", "#FFCC33"];
     marker_lines = ["o", "x", "+", "^", "|"];

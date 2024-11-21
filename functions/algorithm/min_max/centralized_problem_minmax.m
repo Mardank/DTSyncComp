@@ -1,6 +1,10 @@
 function result_leader = centralized_problem_minmax(sim_struct)
 %CENTRALIZED_PROBLEM Summary of this function goes here
-%   Detailed explanation goes here
+%   INPUT:
+%   -> 
+%
+%	OUTPUT:
+%   ->
 
 K = sim_struct.K;
 
