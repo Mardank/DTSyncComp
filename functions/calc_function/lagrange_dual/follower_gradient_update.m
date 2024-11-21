@@ -1,5 +1,5 @@
 function x_next = follower_gradient_update(L_func, grad_L, x_init, k, sim_struct)
-%FOLLOWER_GRADIENT_ASCENT Summary of this function goes here
+%FOLLOWER_GRADIENT_UPDATE Summary of this function goes here
 %   Detailed explanation goes here
     
     sim_setting = sim_struct.sim_setting;

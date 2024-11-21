@@ -15,9 +15,6 @@ function lambda_next_out = update_lambda_all_followers(lambda_k, rate_k, beta_op
         lagrange_follower_func = @(x) lagrange_follower(beta_opt_func(x, k_iter), mu_opt_func(x, k_iter), ...
             rate, x, k_iter, sim_struct);
         
-        % result_gradient_acsent = follower_gradient_ascent(lagrange_follower_func, subgradient_follower_func, ...
-        %     lambda_init, k_iter, sim_env, sim_param, sim_setting);
-        
         lambda_k_next = follower_gradient_update(lagrange_follower_func, subgradient_follower_func, ...
             lambda_k_init, k_iter, sim_struct);
         
