@@ -16,7 +16,7 @@ range_power = db2pow(range_power_dBm) * 1e-3;
 
 default_P_kmax = sim_struct.sim_env.P_kmax;
 
-list_schemes = ["ps", "bs1", "bs2", "bs3", "wc"];
+list_schemes = ["ps", "bs1", "bs2", "1comp", "wc"];
 num_schemes = length(list_schemes);
 
 calc_schemes = [1, 2, 5];

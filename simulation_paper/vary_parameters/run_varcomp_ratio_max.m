@@ -16,7 +16,7 @@ range_compratio_max = linspace(min_compratio, max_compratio, variation_max);
 default_compratio_max_k = sim_struct.sim_env.compression_ratio_max_k;
 
 % baseline schemes range
-list_schemes = ["ps", "bs1", "bs2", "bs3", "wc"];
+list_schemes = ["ps", "bs1", "bs2", "1comp", "wc"];
 num_schemes = length(list_schemes);
 
 calc_schemes = [1, 2, 5];

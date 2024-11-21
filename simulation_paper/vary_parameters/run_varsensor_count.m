@@ -18,7 +18,7 @@ variation_max = 8 * 4;
 range_sensor = round(linspace(min_sensor, max_sensor, variation_max));
 variation_max = length(range_sensor);
 
-list_schemes = ["ps", "bs1", "bs2", "bs3", "wc"];
+list_schemes = ["ps", "bs1", "bs2", "1comp", "wc"];
 num_schemes = length(list_schemes);
 
 calc_schemes = [1];

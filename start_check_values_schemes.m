@@ -39,8 +39,8 @@ fprintf('bs1:\tT_total(l = %d) = %f;\n', res_out_bs1.num_iteration, res_out_bs1.
 
 %% Baseline scheme 3
 % sim_struct.baseline_mode = "bs2";
-% res_out_bs3 = stackelberg_algorithm(sim_struct);
-% fprintf('bs3:\tT_total = %f;\n', res_out_bs3.T_opt);
+% res_out_1comp = stackelberg_algorithm(sim_struct);
+% fprintf('1comp:\tT_total = %f;\n', res_out_1comp.T_opt);
 
 %% worst case scheme
 sim_struct.baseline_mode = "wc";

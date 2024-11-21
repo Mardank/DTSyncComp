@@ -2,12 +2,12 @@
 % close all
 clear
 
-% rng(7,"twister")
+rng(7,"twister")
 
 K = 4;
 sim_struct = get_complete_struct(K);
 
-sim_struct.sim_param.B = sim_struct.sim_param.B/1e3;
+sim_struct.sim_param.B = sim_struct.sim_param.B;
 
 sim_struct.sim_setting.plot_iter_result = false;
 sim_struct.sim_setting.MC_max = 1;
@@ -25,7 +25,7 @@ range_power = db2pow(range_power_dBm) * 1e-3;
 
 default_P_kmax = sim_struct.sim_env.P_kmax;
 
-list_schemes = ["ps", "bs1", "bs2", "bs3", "bs4", "wc"];
+list_schemes = ["ps", "bs1", "bs2", "1comp", "bs3", "wc"];
 num_schemes = length(list_schemes);
 
 calc_schemes = [1, 2, 3, 5];
@@ -64,8 +64,8 @@ for var_iter = 1:length(calc_schemes)
     mean_comp_ratio_default = mean(res_out.compression_ratio_stackelberg, 1);
     Y_beta(var_iter, :) = mean_comp_ratio_default;
     Y_time(var_iter) = mean(res_out.T_total_stackelberg);
-    Y_bandwidth (var_iter, :) = mean(res_out.bandwidth_stackelberg, 1);
-    Y_proc (var_iter, :) = mean(res_out.processing_stackelberg, 1);
+    Y_bandwidth(var_iter, :) = mean(res_out.bandwidth_stackelberg, 1);
+    Y_proc(var_iter, :) = mean(res_out.processing_stackelberg, 1);
 
     T_comp(var_iter, :) = mean(res_out.T_comp_stackelberg, 1);
     T_trans(var_iter, :) = mean(res_out.T_trans_stackelberg, 1);

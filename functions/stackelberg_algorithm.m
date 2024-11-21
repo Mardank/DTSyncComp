@@ -22,22 +22,34 @@ function res_out = stackelberg_algorithm(sim_struct)
     for l_iter = 1:L
         %% Leader optimization problem
         if sim_struct.baseline_mode == "bs1"
-            result_leader = leader_opt_problem_minmax_bs1(lambda_k, sim_struct);
+            sim_struct.sim_setting.fixed_bandwidth_k = false;
+            sim_struct.sim_setting.fixed_processing_freq_server_k = true;
+
+            result_leader = leader_opt_problem_minmax_base(lambda_k, sim_struct);
         elseif sim_struct.baseline_mode == "bs2"
-            result_leader = leader_opt_problem_minmax_bs2(lambda_k, sim_struct);
+            sim_struct.sim_setting.fixed_bandwidth_k = true;
+            sim_struct.sim_setting.fixed_processing_freq_server_k = false;
+
+            result_leader = leader_opt_problem_minmax_base(lambda_k, sim_struct);
         elseif sim_struct.baseline_mode == "bs3"
-            result_leader = leader_opt_problem_minmax_bs3(lambda_k, sim_struct);
+            sim_struct.sim_setting.fixed_bandwidth_k = true;
+            sim_struct.sim_setting.fixed_processing_freq_server_k = true;
+            
+            result_leader = leader_opt_problem_minmax_base(lambda_k, sim_struct);
+        elseif sim_struct.baseline_mode == "1comp"
+            result_leader = leader_opt_problem_minmax_1comp(lambda_k, sim_struct);
 
             break
-        elseif sim_struct.baseline_mode == "bs4"
-            result_leader = leader_opt_problem_minmax_bs4(lambda_k, sim_struct);
         elseif sim_struct.baseline_mode == "wc"
             compression_ratio_fixed = ones(K, 1);
             result_leader = leader_opt_problem_minmax_wc(compression_ratio_fixed, sim_struct);
 
             break
         else
-            result_leader = leader_opt_problem_minmax(lambda_k, sim_struct);
+            sim_struct.sim_setting.fixed_bandwidth_k = false;
+            sim_struct.sim_setting.fixed_processing_freq_server_k = false;
+
+            result_leader = leader_opt_problem_minmax_base(lambda_k, sim_struct);
         end
         
         if sim_struct.sim_setting.print_iter_result
@@ -65,7 +77,7 @@ function res_out = stackelberg_algorithm(sim_struct)
         end
     end
     
-    if sim_struct.baseline_mode == "wc" || sim_struct.baseline_mode == "bs3"
+    if sim_struct.baseline_mode == "wc" || sim_struct.baseline_mode == "1comp"
         res_out = struct( ...
             'result_leader_last', result_leader, ...
             'T_opt', result_leader.T_opt ...

@@ -1,4 +1,4 @@
-function result_leader = leader_opt_problem_minmax_bs3(compression_ratio_fixed, sim_struct)
+function result_leader = leader_opt_problem_minmax_1comp(compression_ratio_fixed, sim_struct)
 %LEADER_OPT_PROBLEM Summary of this function goes here
 %   Detailed explanation goes here
 
