@@ -2,15 +2,18 @@
 % close all
 clear
 
-rng(2,"twister")
+% rng(7,"twister")
 
 K = 4;
 sim_struct = get_complete_struct(K);
+
+sim_struct.sim_param.B = sim_struct.sim_param.B/1e3;
+
 sim_struct.sim_setting.plot_iter_result = false;
 sim_struct.sim_setting.MC_max = 1;
 % sim_struct.channel_h_k = load('test_channel.mat').sim_struct.channel_h_k;
 % sim_struct.channel_h_k = ones(K, 1) * mean(sim_struct.channel_h_k)
-sim_struct.channel_h_k(:,1) = linspace(1 - 1e-2, 1 + 1e-3, 4).';
+% sim_struct.channel_h_k(:,1) = linspace(1 - 1e-2, 1 + 1e-3, 4).';
 
 abs(sim_struct.channel_h_k(:,1)).'
 
@@ -22,10 +25,10 @@ range_power = db2pow(range_power_dBm) * 1e-3;
 
 default_P_kmax = sim_struct.sim_env.P_kmax;
 
-list_schemes = ["ps", "bs1", "bs2", "bs3", "wc"];
+list_schemes = ["ps", "bs1", "bs2", "bs3", "bs4", "wc"];
 num_schemes = length(list_schemes);
 
-calc_schemes = [1, 2, 3];
+calc_schemes = [1, 2, 3, 5];
 
 num_scenarios = length(calc_schemes);
 Y_beta = zeros(num_scenarios, K);
@@ -38,7 +41,7 @@ T_trans = zeros(num_scenarios, K);
 T_proc = zeros(num_scenarios, K);
 T_stacked = zeros(K*num_scenarios, 3);
 
-legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', 'same ratio $(\beta = \beta_k)$', 'no compression $(\beta_k = 1)$'};
+legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', 'same ratio $(\beta = \beta_k)$', 'fixed $f_k^\mathrm{DT} and $b_k$', 'no compression $(\beta_k = 1)$'};
 added_legend = cell(1, length(calc_schemes));
 
 set(groot,'defaultAxesTickLabelInterpreter','latex'); 
@@ -53,8 +56,8 @@ fprintf('Started Variter: %d/%d;\n', var_iter, variation_max)
 sim_struct.sim_env.P_kmax = range_power(var_iter) * ones(K, 1);
 
 % Vary over the baseline schemes
-for var_iter = calc_schemes
-    sim_struct.baseline_mode = list_schemes(var_iter);
+for var_iter = 1:length(calc_schemes)
+    sim_struct.baseline_mode = list_schemes(calc_schemes(var_iter));
 
     res_out = mc_evaluation(sim_struct);
 
@@ -70,7 +73,7 @@ for var_iter = calc_schemes
 end
 
 for var_iter = 1:num_scenarios
-    T_stacked((var_iter-1)*4+1:var_iter*4, :) ...
+    T_stacked((var_iter-1)*K+1:var_iter*K, :) ...
         = [T_comp(var_iter, :); T_trans(var_iter, :); T_proc(var_iter, :)].';
 end
 
@@ -90,7 +93,7 @@ set(groot,'defaultLegendInterpreter','latex');
 [color_lines, marker_lines, style_lines] = load_line_setting();
 set(groot, 'DefaultAxesFontSize', 12)
 
-text_barplot = {'Scenario: default','Scenario: fixed $f^\mathrm{DT}_k$', 'Scenario: fixed $b_k$'};
+text_barplot = {'Scenario: default','Scenario: fixed $f^\mathrm{DT}_k$', 'Scenario: fixed $b_k$', 'Scenario: fixed $b_k$ and $f^\mathrm{DT}_k$'};
 X = categorical(text_barplot);
 X = reordercats(X, text_barplot);
 
@@ -102,7 +105,7 @@ b_beta = bar(X,Y_beta);
 
 for i = 1:K
     b_beta(i).Interpreter = "latex";
-    b_beta(i).Labels = repmat(sprintf('$k=%d$', i), 3, 1);
+    b_beta(i).Labels = repmat(sprintf('$k=%d$', i), num_scenarios, 1);
 end
 
 grid on
@@ -147,8 +150,8 @@ b_time(3).LabelLocation = "end-outside";
 ylabel('completion time [s]')
 lgd = legend('$T_k^\mathrm{comp}$', '$T_k^\mathrm{tr}$', '$T_k^\mathrm{DT}$');
 set(lgd, 'FontSize',12);
-lgd.Location = "east";
-lgd.Position(4) = 0.16;
+lgd.Location = "northwest";
+% lgd.Position(4) = 0.16;
 title('$\textbf{Time required in different scenarios}$')
 
 %
@@ -159,7 +162,7 @@ b_bandwidth = bar(X,Y_bandwidth);
 
 for i = 1:K
     b_bandwidth(i).Interpreter = "latex";
-    b_bandwidth(i).Labels = repmat(sprintf("$k=%d$", i), 3, 1);
+    b_bandwidth(i).Labels = repmat(sprintf("$k=%d$", i), num_scenarios, 1);
 end
 
 grid on
@@ -183,7 +186,7 @@ set(lgd, 'FontSize', 12);
 
 for i = 1:K
     b_proc(i).Interpreter = "latex";
-    b_proc(i).Labels = repmat(sprintf("$k=%d$", i), 3, 1);
+    b_proc(i).Labels = repmat(sprintf("$k=%d$", i), num_scenarios, 1);
 end
 
 ylabel('DT processing speed $f^\mathrm{DT}_k$ [Hz]')

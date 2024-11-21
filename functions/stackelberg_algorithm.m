@@ -29,6 +29,8 @@ function res_out = stackelberg_algorithm(sim_struct)
             result_leader = leader_opt_problem_minmax_bs3(lambda_k, sim_struct);
 
             break
+        elseif sim_struct.baseline_mode == "bs4"
+            result_leader = leader_opt_problem_minmax_bs4(lambda_k, sim_struct);
         elseif sim_struct.baseline_mode == "wc"
             compression_ratio_fixed = ones(K, 1);
             result_leader = leader_opt_problem_minmax_wc(compression_ratio_fixed, sim_struct);
