@@ -1,4 +1,5 @@
 clear
+close all
 
 K = 4;
 rng(2, 'twister')
@@ -6,7 +7,7 @@ rng(2, 'twister')
 % Load the system structures
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 50;
+sim_struct.sim_setting.MC_max = 15;
 
 num_scenarios = 4;
 Y_beta = zeros(num_scenarios, K);
@@ -66,6 +67,8 @@ fig_beta_plot = plot_comp_barplot(X, Y_beta, base_path);
 figure_time_plot = plot_time_barplot(X, Y_time, base_path);
 figure_individual_plot = plot_individual_time_barplot( ...
     text_barplot, T_stacked, base_path, K);
+plot_single_individual_time(T_stacked, X, Y_beta, fullfile(base_path, "slides_meeting"), K)
 
 % close all
-save(fullfile(base_path, 'variation_diversity.mat'))
+%% Save the workspace 
+save(fullfile(base_path, [file_name, '.mat']))

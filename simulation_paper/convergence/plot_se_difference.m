@@ -11,7 +11,7 @@ function fig_out= plot_se_difference(T_total_over_l, bandwidth_k_over_l, lambda_
     set(groot,'defaultLegendInterpreter','latex');
 
     fig_out = figure(fug_num);
-    fig_out.Position(3:4) = [600 800];
+    fig_out.Position = [100 100 600 700];
     
     %% Plot total time
     diff_T_total = abs(diff(T_total_over_l(1:l_iter)));

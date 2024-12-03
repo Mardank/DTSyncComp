@@ -2,33 +2,26 @@
 % close all
 clear
 
-rng(7,"twister")
+rng(5,"twister") 
 
 K = 4;
 sim_struct = get_complete_struct(K);
 
-sim_struct.sim_param.B = sim_struct.sim_param.B;
+% sim_struct.sim_param.B = 1e2;
 
 sim_struct.sim_setting.plot_iter_result = false;
 sim_struct.sim_setting.MC_max = 1;
+sim_struct.sim_param.B = 150;
 % sim_struct.channel_h_k = load('test_channel.mat').sim_struct.channel_h_k;
 % sim_struct.channel_h_k = ones(K, 1) * mean(sim_struct.channel_h_k)
 % sim_struct.channel_h_k(:,1) = linspace(1 - 1e-2, 1 + 1e-3, 4).';
 
 abs(sim_struct.channel_h_k(:,1)).'
 
-variation_max = 2;
-min_power = 18;
-max_power = 20;
-range_power_dBm = linspace(min_power, max_power, variation_max);
-range_power = db2pow(range_power_dBm) * 1e-3;
-
-default_P_kmax = sim_struct.sim_env.P_kmax;
-
-list_schemes = ["ps", "bs1", "bs2", "1comp", "bs3", "wc"];
+list_schemes = ["ps", "bs1", "bs2", "bs3", "1comp", "wc"];
 num_schemes = length(list_schemes);
 
-calc_schemes = [1, 2, 3, 5];
+calc_schemes = [1, 2, 3, 4];
 
 num_scenarios = length(calc_schemes);
 Y_beta = zeros(num_scenarios, K);
@@ -41,19 +34,10 @@ T_trans = zeros(num_scenarios, K);
 T_proc = zeros(num_scenarios, K);
 T_stacked = zeros(K*num_scenarios, 3);
 
-legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', 'same ratio $(\beta = \beta_k)$', 'fixed $f_k^\mathrm{DT} and $b_k$', 'no compression $(\beta_k = 1)$'};
-added_legend = cell(1, length(calc_schemes));
-
 set(groot,'defaultAxesTickLabelInterpreter','latex'); 
 set(groot,'defaulttextinterpreter','latex');
 set(groot,'defaultLegendInterpreter','latex');
 
-%% iterate over the parameter
-var_iter = 1;
-fprintf('Started Variter: %d/%d;\n', var_iter, variation_max)
-
-% Set the transmit power
-sim_struct.sim_env.P_kmax = range_power(var_iter) * ones(K, 1);
 
 % Vary over the baseline schemes
 for var_iter = 1:length(calc_schemes)
@@ -77,14 +61,12 @@ for var_iter = 1:num_scenarios
         = [T_comp(var_iter, :); T_trans(var_iter, :); T_proc(var_iter, :)].';
 end
 
-for schemes_iter = 1:length(calc_schemes)
-    added_legend{schemes_iter} = cell2mat(legend_schemes(calc_schemes(schemes_iter)));
-end
-
 
 %% Generate Plots
-base_path = fullfile("results", "scenario_test");
+base_path = fullfile("results", "compare_schemes");
 gen_output_folder(base_path)
+
+file_name = 'compare_schemes';
 
 set(groot,'defaultAxesTickLabelInterpreter','latex'); 
 set(groot,'defaulttextinterpreter','latex');
@@ -97,8 +79,9 @@ text_barplot = {'Scenario: default','Scenario: fixed $f^\mathrm{DT}_k$', 'Scenar
 X = categorical(text_barplot);
 X = reordercats(X, text_barplot);
 
-%
+
 fig_beta_plot = figure(1);
+% fig_beta_plot.Position = [100 100 2200 1100];
 
 subplot(2,2,1)
 b_beta = bar(X,Y_beta);
@@ -191,3 +174,11 @@ end
 
 ylabel('DT processing speed $f^\mathrm{DT}_k$ [Hz]')
 title('$\textbf{DT processing speed $\mathbf{f^\mathrm{DT}_k}$ in different scenarios}$')
+
+
+saveas(gcf, fullfile(base_path, [file_name, '.png']))
+saveas(gcf, fullfile(base_path, file_name), 'epsc')
+savefig(fullfile(base_path, file_name))
+
+%% Save the workspace
+save(fullfile(base_path, [file_name, '.mat']))

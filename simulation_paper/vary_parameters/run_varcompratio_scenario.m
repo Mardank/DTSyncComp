@@ -5,7 +5,7 @@ clear
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 25;
+sim_struct.sim_setting.MC_max = 5;
 
 variation_max = 32;
 min_compratio = 1;
@@ -63,7 +63,7 @@ file_name = 'var_compratio_max_powers';
 base_path = fullfile("results", "vary_parameters", file_name);
 gen_output_folder(base_path)
 
-fig_T_over_comp_ratio_max = figure();
+fig_T_over_comp_ratio_max = figure(1);
 lines_T = plot(range_compratio, avg_T_over_compratio_max, 'LineWidth', 1);
 title("\textbf{The completion time over the maximum copression ratio}", ...
         "\textbf{for different transmit powers}")
@@ -73,9 +73,8 @@ ylabel("max completion time")
 grid on
 
 for lines_iter = 1:length(lines_T)
-    lines_T(lines_iter).Color = color_lines(calc_schemes(lines_iter));
-    lines_T(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
-    lines_T(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
+    lines_T(lines_iter).Marker = marker_lines(1);
+    lines_T(lines_iter).LineStyle = style_lines(1);
 end 
 
 saveas(gcf, fullfile(base_path, [file_name, '.png']))
@@ -85,7 +84,7 @@ savefig(fullfile(base_path, file_name))
 %% Plot the avg. compression ratio over the max compratio
 file_name_compratio = 'var_compratio_max_powers_compratio';
 
-fig_compratio_over_kappa = figure();
+fig_compratio_over_kappa = figure(2);
 lines_compratio = plot(range_compratio, mean(avg_compratio_over_compratio_max, 3), 'LineWidth', 1);
 title("\textbf{The avg. compression ratio over the maximum }", ...
         "\textbf{compression ratiofor different transmit powers}")
@@ -96,9 +95,8 @@ grid on
 ylim([0.9, ceil(max(avg_compratio_over_compratio_max(:)) * 10)/10])
 
 for lines_iter = 1:length(lines_compratio)
-    lines_compratio(lines_iter).Color = color_lines(calc_schemes(lines_iter));
-    lines_compratio(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
-    lines_compratio(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
+    lines_compratio(lines_iter).Marker = marker_lines(1);
+    lines_compratio(lines_iter).LineStyle = style_lines(1);
 end 
 
 saveas(gcf, fullfile(base_path, [file_name_compratio, '.png']))

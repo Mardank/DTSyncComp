@@ -1,4 +1,4 @@
-function result_leader = leader_opt_problem_minmax_test(lambda_k, sim_struct)
+function result_leader = leader_opt_problem_minmax_base(lambda_k, sim_struct)
 %LEADER_OPT_PROBLEM Summary of this function goes here
 %   INPUT:
 %   -> 
@@ -40,6 +40,8 @@ cvx_begin
     if not(sim_struct.sim_setting.fixed_bandwidth_k)
 	    variable bandwidth_k(K);
         variable T_transmission_k(K);
+        
+        rate_k = (-1) * rel_entr(bandwidth_k, bandwidth_k + c_k) ./ log(2);
     end 
 
     if not(sim_struct.sim_setting.fixed_processing_freq_server_k)
@@ -62,6 +64,7 @@ cvx_begin
 		% C1 - Constraint bandwidth
         if not(sim_struct.sim_setting.fixed_bandwidth_k)
 		    sum(bandwidth_k) <= sim_param.B;
+            
         end
         
 		% C2 - Constraint processing frequency
@@ -71,9 +74,9 @@ cvx_begin
         
         % = Transmission time =
         if not(sim_struct.sim_setting.fixed_bandwidth_k) && sim_struct.sim_setting.fixed_processing_freq_server_k
+            % T_transmission_k >= sqrt(lambda_k(:, 2) .* sim_env.Data_k) .* pow_p(rate_k, -1/2);
             for k = 1:K
-			    (-1) * rel_entr(bandwidth_k(k), bandwidth_k(k) + c_k(k)) ./ log(2) / 1e3...
-			    >= sim_env.Data_k(k) .* prod_inv([T_transmission_k(k), compression_ratio_k(k)])  / 1e3;
+			    rate_k >= sim_env.Data_k(k) .* prod_inv([T_transmission_k(k), compression_ratio_k(k)]);
             end
         elseif not(sim_struct.sim_setting.fixed_bandwidth_k) && not(sim_struct.sim_setting.fixed_processing_freq_server_k)
             T_transmission_k >= sqrt(lambda_k(:, 2) .* sim_env.Data_k) .* pow_p(rate_k, -1/2);

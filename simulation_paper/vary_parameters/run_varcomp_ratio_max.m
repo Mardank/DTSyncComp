@@ -5,7 +5,7 @@ clear
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 50;
+sim_struct.sim_setting.MC_max = 5;
 
 % max compression ratio range 
 variation_max = 32;
@@ -16,18 +16,17 @@ range_compratio_max = linspace(min_compratio, max_compratio, variation_max);
 default_compratio_max_k = sim_struct.sim_env.compression_ratio_max_k;
 
 % baseline schemes range
-list_schemes = ["ps", "bs1", "bs2", "1comp", "wc"];
+list_schemes = ["ps", "bs1", "bs2", "bs3", "1comp", "wc"];
 num_schemes = length(list_schemes);
 
-calc_schemes = [1, 2, 5];
+calc_schemes = [1, 2, 3, 4, 6];
 
 % Create result range over variation and schemes
 avg_T_over_compratio_max = zeros(variation_max, num_schemes);
 avg_compratio_over_compratio_max = zeros(variation_max, num_schemes, K);
 
-legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', 'same ratio $(\beta = \beta_k)$', 'no compression $(\beta_k = 1)$'};
+legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', 'fixed $f_k^\mathrm{DT}$ and $b_k$', 'same ratio $(\beta = \beta_k)$', 'no compression $(\beta_k = 1)$'};
 added_legend = cell(1, length(calc_schemes));
-
 
 %% iterate over the parameter
 parfor var_iter = 1:variation_max

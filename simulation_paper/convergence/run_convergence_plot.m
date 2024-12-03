@@ -18,7 +18,22 @@ fig_num = 1;
 fig_out = plot_se_results(res_out.T_total_over_l, res_out.bandwidth_k_over_l, ...
     res_out.lambda_k_over_l, res_out.num_iteration, fig_num);
 
+file_name = 'convergence_stackelberg';
+base_path = fullfile("results", "convergence");
+gen_output_folder(base_path)
+
+saveas(gcf, fullfile(base_path, [file_name, '.pn']))
+saveas(gcf, fullfile(base_path, file_name), 'epsc')
+savefig(fullfile(base_path, file_name))
+
 
 fig_num = 2;
 fig_out_2 = plot_se_difference(res_out.T_total_over_l, res_out.bandwidth_k_over_l, ...
     res_out.lambda_k_over_l, res_out.num_iteration, fig_num);
+
+
+file_name = 'difference_stackelberg';
+
+saveas(gcf, fullfile(base_path, [file_name, '.png']))
+saveas(gcf, fullfile(base_path, file_name), 'epsc')
+savefig(fullfile(base_path, file_name))

@@ -98,7 +98,6 @@ function res_out = mc_evaluation(sim_struct)
     
         if sim_struct.sim_setting.plot_iter_result
             res_out.figu_mean_over_tmp = fig_mean_out;
-        end
-            
+        end 
 end  
 

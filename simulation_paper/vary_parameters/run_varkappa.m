@@ -7,7 +7,7 @@ rng(2, 'twister')
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 30;
+sim_struct.sim_setting.MC_max = 10;
 
 % Generate the noise and phase of (N)LoS
 [theta_k, noise_k] = get_h_k_phase_noise(sim_struct);
@@ -17,7 +17,7 @@ sim_struct.channel_h_k = get_channelgain_phase_noise(theta_k, noise_k, sim_struc
 [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_channel_mc(sim_struct, 1);
 
 % energy ratio (kappa) range 
-variation_max = 48;
+variation_max = 32;
 min_kappa = 0.01;
 max_kappa = 10;
 range_kappa = logspace(log10(min_kappa), log10(max_kappa), variation_max);
@@ -25,16 +25,16 @@ range_kappa = logspace(log10(min_kappa), log10(max_kappa), variation_max);
 default_kapppa = sim_struct.sim_param.kappa_m;
 
 % baseline schemes range
-list_schemes = ["ps", "bs1", "bs2", "1comp", "wc"];
+list_schemes = ["ps", "bs1", "bs2", "bs3", "1comp", "wc"];
 num_schemes = length(list_schemes);
 
-calc_schemes = [1, 2, 5];
+calc_schemes = [1, 2, 6];
 
 % Create result range over variation and schemes
 avg_T_over_kappa_stackelberg = zeros(variation_max, num_schemes);
 avg_compratio_over_kappa = zeros(variation_max, num_schemes, K);
 
-legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', 'same ratio $(\beta = \beta_k)$', 'no compression $(\beta_k = 1)$'};
+legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', 'fixed $f_k^\mathrm{DT}$ and $b_k$', 'same ratio $(\beta = \beta_k)$', 'no compression $(\beta_k = 1)$'};
 added_legend = cell(1, length(calc_schemes));
 
 %% iterate over the parameter
@@ -83,8 +83,8 @@ file_name = 'var_kappa';
 base_path = fullfile("results", "vary_parameters", file_name);
 gen_output_folder(base_path)
 
-fig_T_over_kappa = figure();
-lines_T = semilogy(range_kappa, avg_T_over_kappa_stackelberg(:, calc_schemes), 'LineWidth', 1);
+fig_T_over_kappa = figure(1);
+lines_T = semilogx(range_kappa, avg_T_over_kappa_stackelberg(:, calc_schemes), 'LineWidth', 1);
 title("\textbf{The completion time over the energy ratio}", ...
         "\textbf{for different baseline schemes}")
 legend(added_legend, 'Location', 'northeast')
@@ -105,8 +105,8 @@ savefig(fullfile(base_path, file_name))
 %% Plot the avg. compression ratio over the energy ratio 
 file_name_compratio = 'var_kappa_compratio';
 
-fig_compratio_over_kappa = figure();
-lines_compratio = plot(range_kappa, avg_compratio_over_kappa(:, calc_schemes), 'LineWidth', 1);
+fig_compratio_over_kappa = figure(2);
+lines_compratio = semilogx(range_kappa, avg_compratio_over_kappa(:, calc_schemes), 'LineWidth', 1);
 title("\textbf{The avg. compression ratio over the energy ratio}", ...
         "\textbf{for different baseline schemes}")
 legend(added_legend, 'Location', 'northeast')

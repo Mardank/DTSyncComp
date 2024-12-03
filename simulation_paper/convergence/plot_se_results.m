@@ -16,7 +16,7 @@ function fig_out = plot_se_results(T_total_over_l, bandwidth_k_over_l, lambda_k_
     set(groot,'defaultLegendInterpreter','latex');
 
     fig_out = figure(fug_num);
-    fig_out.Position(3:4) = [600 800];
+    fig_out.Position = [100 100 600 700];
     
     %% Plot total time
     subplot(3,1,1)
