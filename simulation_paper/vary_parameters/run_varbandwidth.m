@@ -77,6 +77,7 @@ set(groot,'defaulttextinterpreter','latex');
 set(groot,'defaultLegendInterpreter','latex');
 
 [color_lines, marker_lines, style_lines] = load_line_setting();
+
 %% Plot the avg. completion time over the bandwidth
 file_name = 'var_bandwidth';
 
@@ -86,12 +87,14 @@ gen_output_folder(base_path)
 fig_T_over_bandwidth = figure(1);
 lines_T = semilogx(range_bandwidth, avg_T_over_bandwidth_stackelberg(:, calc_schemes), ...
     'LineWidth', 1.5);
-title("\textbf{The completion time over available bandwidth}", ...
-        "\textbf{for different baseline schemes}")
+% title("\textbf{The completion time over the bandwidth}", ...
+%         "\textbf{for different baseline schemes}")
 legend(added_legend, 'Location', 'northeast')
 xlabel("bandwidth $B$ [Hz]")
 ylabel("max completion time")
 grid on
+
+fontsize(fig_T_over_bandwidth, scale=1.2)
 
 for lines_iter = 1:length(lines_T)
     lines_T(lines_iter).Color = color_lines(calc_schemes(lines_iter));
@@ -109,13 +112,15 @@ file_name_compratio = 'var_bandwidth_compratio';
 fig_compratio_over_bandwidth = figure(2);
 lines_compratio = semilogx(range_bandwidth, mean(avg_compratio_over_bandwidth(:, calc_schemes, :), 3), ...
     'LineWidth', 1);
-title("\textbf{The avg. compression ratio over the available bandwidth}", ...
-        "\textbf{for different baseline schemes}")
-legend(added_legend, 'Location', 'northeast')
-xlabel("available bandwidth $b_k$")
+% title("\textbf{The avg. compression ratio over the bandwidth}", ...
+%         "\textbf{for different baseline schemes}")
+legend(added_legend, 'Location', 'best')
+xlabel("bandwidth $B$ [Hz]")
 ylabel("compression ratio $\beta_k$")
 grid on
 ylim([0.9, ceil(max(avg_compratio_over_bandwidth(:)) * 10)/10])
+
+fontsize(fig_compratio_over_bandwidth, scale=1.2)
 
 for lines_iter = 1:length(lines_compratio)
     lines_compratio(lines_iter).Color = color_lines(calc_schemes(lines_iter));

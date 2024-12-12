@@ -71,4 +71,4 @@ plot_single_individual_time(T_stacked, X, Y_beta, fullfile(base_path, "slides_me
 
 % close all
 %% Save the workspace 
-save(fullfile(base_path, [file_name, '.mat']))
+save(fullfile(base_path, ['scenario_barplot', '.mat']))

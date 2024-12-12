@@ -70,10 +70,10 @@ file_name = 'var_compratio_max';
 base_path = fullfile("results", "vary_parameters", file_name);
 gen_output_folder(base_path)
 
-fig_T_over_kappa = figure();
+fig_T_over_compratio_max = figure();
 lines_T = plot(range_compratio_max, avg_T_over_compratio_max(:, calc_schemes), 'LineWidth', 1);
-title("\textbf{The completion time over the maximum compressio ratio}", ...
-        "\textbf{for different baseline schemes}")
+% title("\textbf{The completion time over the maximum compressio ratio}", ...
+%         "\textbf{for different baseline schemes}")
 legend(added_legend, 'Location', 'northeast')
 xlabel("max compression ratio $\beta^\mathrm{max}$")
 ylabel("max completion time")
@@ -85,6 +85,8 @@ for lines_iter = 1:length(lines_T)
     lines_T(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
 end 
 
+fontsize(fig_T_over_compratio_max, scale=1.2)
+
 saveas(gcf, fullfile(base_path, [file_name, '.png']))
 saveas(gcf, fullfile(base_path, file_name), 'epsc')
 savefig(fullfile(base_path, file_name))
@@ -92,10 +94,10 @@ savefig(fullfile(base_path, file_name))
 %% Plot the avg. compression ratio over the max compratio
 file_name_compratio = 'var_compratio_max_compratio';
 
-fig_compratio_over_kappa = figure();
+fig_compratio_over_compratio_max = figure();
 lines_compratio = plot(range_compratio_max, avg_compratio_over_compratio_max(:, calc_schemes), 'LineWidth', 1);
-title("\textbf{The avg. compression ratio over the maximum}", ...
-        "\textbf{compression ratio for different baseline schemes}")
+% title("\textbf{The avg. compression ratio over the maximum}", ...
+%         "\textbf{compression ratio for different baseline schemes}")
 legend(added_legend, 'Location', 'east')
 xlabel("max compression ratio $\beta^\mathrm{max}$")
 ylabel("compression ratio $\beta_k$")
@@ -107,6 +109,8 @@ for lines_iter = 1:length(lines_compratio)
     lines_compratio(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
     lines_compratio(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
 end 
+
+fontsize(fig_compratio_over_compratio_max, scale=1.2)
 
 saveas(gcf, fullfile(base_path, [file_name_compratio, '.png']))
 saveas(gcf, fullfile(base_path, file_name_compratio), 'epsc')

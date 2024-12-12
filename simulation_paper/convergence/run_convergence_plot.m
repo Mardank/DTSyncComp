@@ -2,7 +2,7 @@ clear
 
 K = 4;
 
-rng(2, "twister")
+rng(12, "twister")
 
 % Load the system structures
 sim_struct = get_complete_struct(K);

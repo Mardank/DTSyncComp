@@ -7,7 +7,7 @@ rng(2, 'twister')
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 5;
+sim_struct.sim_setting.MC_max = 40;
 sim_struct.channel_h_k = load('test_channel.mat').sim_struct.channel_h_k;
 
 variation_max = 16;
@@ -86,12 +86,14 @@ gen_output_folder(base_path)
 fig_T_over_power = figure(1);
 lines_T = semilogy(range_power, avg_T_over_power_stackelberg(:, calc_schemes), ...
     'LineWidth', 1.5);
-title("\textbf{The completion time over the transmit power}", ...
-        "\textbf{for different baseline schemes}")
+% title("\textbf{The completion time over the transmit power}", ...
+%         "\textbf{for different baseline schemes}")
 legend(added_legend, 'Location', 'northeast')
 xlabel("transmit power $p_k$ [W]")
 ylabel("max completion time")
 grid on
+
+fontsize(fig_T_over_power, scale=1.2)
 
 for lines_iter = 1:length(lines_T)
     lines_T(lines_iter).Color = color_lines(calc_schemes(lines_iter));
@@ -106,16 +108,18 @@ savefig(fullfile(base_path, file_name))
 %% Plot the avg. compression ratio over the transmit power 
 file_name_compratio = 'var_power_compratio';
 
-fig_compratio_over_power = figure(1);
+fig_compratio_over_power = figure(2);
 lines_compratio = plot(range_power, mean(avg_compratio_over_power(:, calc_schemes, :), 3), ...
     'LineWidth', 1);
-title("\textbf{The avg. compression ratio over the transmit power}", ...
-        "\textbf{for different baseline schemes}")
+% title("\textbf{The avg. compression ratio over the transmit power}", ...
+%         "\textbf{for different baseline schemes}")
 legend(added_legend, 'Location', 'northeast')
-xlabel("transmit power $p_k$")
+xlabel("transmit power $p_k$ [W]")
 ylabel("compression ratio $\beta_k$")
 grid on
 ylim([0.9, ceil(max(avg_compratio_over_power(:)) * 10)/10])
+
+fontsize(fig_compratio_over_power, scale=1.2)
 
 for lines_iter = 1:length(lines_compratio)
     lines_compratio(lines_iter).Color = color_lines(calc_schemes(lines_iter));

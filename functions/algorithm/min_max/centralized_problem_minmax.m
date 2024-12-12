@@ -22,8 +22,8 @@ cvx_begin
 	variable bandwidth_k(K) nonnegative;
     variable rate_k(K);
 	variable compression_ratio_k(K);
-	variable processing_freq_server_k(K) nonnegative;
-	% processing_freq_server_k = ones(K, 1) * sim_param.C_DT/K;
+	% variable processing_freq_server_k(K) nonnegative;
+	processing_freq_server_k = ones(K, 1) * sim_param.C_DT/K;
 
 	variable T_total nonnegative;
 	variable T_compression_k(K);

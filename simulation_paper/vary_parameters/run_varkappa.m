@@ -7,7 +7,8 @@ rng(2, 'twister')
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 10;
+sim_struct.sim_setting.MC_max = 100;
+sim_struct.sim_setting.t_step_min = 1e-12;
 
 % Generate the noise and phase of (N)LoS
 [theta_k, noise_k] = get_h_k_phase_noise(sim_struct);
@@ -17,7 +18,7 @@ sim_struct.channel_h_k = get_channelgain_phase_noise(theta_k, noise_k, sim_struc
 [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_channel_mc(sim_struct, 1);
 
 % energy ratio (kappa) range 
-variation_max = 32;
+variation_max = 24;
 min_kappa = 0.01;
 max_kappa = 10;
 range_kappa = logspace(log10(min_kappa), log10(max_kappa), variation_max);
@@ -28,7 +29,8 @@ default_kapppa = sim_struct.sim_param.kappa_m;
 list_schemes = ["ps", "bs1", "bs2", "bs3", "1comp", "wc"];
 num_schemes = length(list_schemes);
 
-calc_schemes = [1, 2, 6];
+calc_schemes = [1, 2, 3, 4, 6];
+% calc_schemes = [1];
 
 % Create result range over variation and schemes
 avg_T_over_kappa_stackelberg = zeros(variation_max, num_schemes);
@@ -126,4 +128,4 @@ saveas(gcf, fullfile(base_path, file_name_compratio), 'epsc')
 savefig(fullfile(base_path, file_name_compratio))
 
 %% Save the workspace
-save(fullfile(base_path, [file_name, '.mat']))
+% save(fullfile(base_path, [file_name, '.mat']))
