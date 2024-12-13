@@ -5,7 +5,7 @@ clear
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 5;
+sim_struct.sim_setting.MC_max = 200;
 
 % max compression ratio range 
 variation_max = 32;
@@ -38,7 +38,7 @@ parfor var_iter = 1:variation_max
 
     bs_index = 1;
     for bs_iter = calc_schemes
-        sim_struct_local.status_string = sprintf('\tVarKappa: velo = %.f/%.f, schemes = %.f/%.f', ...
+        sim_struct_local.status_string = sprintf('\tVarBeta: iter = %.f/%.f, schemes = %.f/%.f', ...
             var_iter, variation_max, bs_index, length(calc_schemes));
         
         sim_struct_local.baseline_mode = list_schemes(bs_iter);

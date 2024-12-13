@@ -7,7 +7,7 @@ rng(2, 'twister')
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 40;
+sim_struct.sim_setting.MC_max = 200;
 sim_struct.channel_h_k = load('test_channel.mat').sim_struct.channel_h_k;
 
 variation_max = 16;
