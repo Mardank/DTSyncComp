@@ -5,7 +5,7 @@ clear
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 200;
+sim_struct.sim_setting.MC_max = 20;
 
 % max compression ratio range 
 variation_max = 32;
