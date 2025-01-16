@@ -7,7 +7,7 @@ rng(2, 'twister')
 % Load the system structures
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 20;
+sim_struct.sim_setting.MC_max = 200;
 
 num_scenarios = 4;
 Y_beta = zeros(num_scenarios, K);
@@ -17,7 +17,7 @@ T_trans = zeros(num_scenarios, K);
 T_proc = zeros(num_scenarios, K);
 T_stacked = zeros(K*num_scenarios, 3);
 
-ratios_k = [0.2; 0.8; 1.2; 1.8];
+ratios_k = [0.4; 0.8; 1.2; 1.6];
 
 % Iterate over the scenarios
 parfor var_iter = 1:num_scenarios

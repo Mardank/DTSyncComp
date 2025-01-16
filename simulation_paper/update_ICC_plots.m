@@ -44,7 +44,7 @@ lines_compratio = plot(range_power, mean(avg_compratio_over_power(:, calc_scheme
     'LineWidth', 1);
 legend(added_legend, 'Location', 'northeast')
 xlabel("transmit power $p_k$ [W]")
-ylabel("compression ratio $\beta_k$")
+ylabel("average compression ratio")
 grid on
 ylim([0.9, ceil(max(avg_compratio_over_power(:)) * 10)/10])
 
@@ -100,7 +100,7 @@ fig_compratio_over_compratio_max = figure(2);
 lines_compratio = plot(range_compratio_max, avg_compratio_over_compratio_max(:, calc_schemes), 'LineWidth', 1);
 legend(added_legend, 'Location', 'east')
 xlabel("max compression ratio $\beta^\mathrm{max}$")
-ylabel("compression ratio $\beta_k$")
+ylabel("average compression ratio")
 grid on
 ylim([0.9, ceil(max(avg_compratio_over_compratio_max(:)) * 10)/10])
 
@@ -158,7 +158,7 @@ lines_compratio = semilogx(range_bandwidth, mean(avg_compratio_over_bandwidth(:,
 %         "\textbf{for different baseline schemes}")
 legend(added_legend, 'Location', 'best')
 xlabel("bandwidth $B$ [Hz]")
-ylabel("compression ratio $\beta_k$")
+ylabel("average compression ratio")
 grid on
 ylim([0.9, ceil(max(avg_compratio_over_bandwidth(:)) * 10)/10])
 
@@ -202,7 +202,7 @@ X = reordercats(X,text_barplot);
 
 fig_bar_plot = figure();
 
-subplot(2,1,1)
+subplot(2,1,2)
     
     b_beta = bar(X,Y_beta);
     hold on
@@ -234,7 +234,7 @@ subplot(2,1,1)
 
     ylabel('compression ratio $\beta_k$')
 
-subplot(2,1,2)
+subplot(2,1,1)
 
     bars_color = color_bars();
     
