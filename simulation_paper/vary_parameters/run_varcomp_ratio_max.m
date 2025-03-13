@@ -5,7 +5,7 @@ clear
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 20;
+sim_struct.sim_setting.MC_max = 200;
 
 % max compression ratio range 
 variation_max = 32;
@@ -19,7 +19,7 @@ default_compratio_max_k = sim_struct.sim_env.compression_ratio_max_k;
 list_schemes = ["ps", "bs1", "bs2", "bs3", "1comp", "wc"];
 num_schemes = length(list_schemes);
 
-calc_schemes = [1, 2, 3, 4, 6];
+calc_schemes = [1];
 
 % Create result range over variation and schemes
 avg_T_over_compratio_max = zeros(variation_max, num_schemes);
@@ -43,7 +43,7 @@ parfor var_iter = 1:variation_max
         
         sim_struct_local.baseline_mode = list_schemes(bs_iter);
 
-        res_out = mc_evaluation(sim_struct_local);
+        res_out = mc_evaluation_centr(sim_struct_local);
     
         avg_T_over_compratio_max(var_iter, bs_iter) = mean(res_out.T_total_stackelberg);
         avg_compratio_over_compratio_max(var_iter, bs_iter, :) = mean(res_out.compression_ratio_stackelberg, 1);
@@ -67,7 +67,7 @@ set(groot,'defaultLegendInterpreter','latex');
 %% Plot the avg. completion time over the max compratio
 file_name = 'var_compratio_max';
 
-base_path = fullfile("results", "vary_parameters", file_name);
+base_path = fullfile("results_centr", "vary_parameters", file_name);
 gen_output_folder(base_path)
 
 fig_T_over_compratio_max = figure();

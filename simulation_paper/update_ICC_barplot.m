@@ -120,7 +120,7 @@ saveas(gcf, fullfile(base_path_out, 'scenario_barplot_time'), 'epsc')
 
 fig_bar_plot = figure();
 
-subplot(2,1,1)
+subplot(2,1,2)
     
     b_beta = bar(X,Y_beta);
     hold on
@@ -152,7 +152,7 @@ subplot(2,1,1)
 
     ylabel('compression ratio $\beta_k$')
 
-subplot(2,1,2)
+subplot(2,1,1)
 
     bars_color = color_bars();
     

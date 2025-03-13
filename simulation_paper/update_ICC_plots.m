@@ -5,32 +5,45 @@ set(groot,'defaultAxesTickLabelInterpreter','latex');
 set(groot,'defaulttextinterpreter','latex');
 set(groot,'defaultLegendInterpreter','latex');
 
-[color_lines, marker_lines, style_lines] = load_line_setting();
 %% Plot the avg. completion time over the transmit power 
 file_name_power = 'var_power';
+
 base_path = fullfile("results", "vary_parameters", file_name_power);
 base_path_out = fullfile("results", "plots_ICC", file_name_power);
 
 load(fullfile(base_path, [file_name_power, '.mat']))
 close all
 
+avg_T_over_power_centr = load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results_centr\vary_parameters\var_power\var_power.mat', 'avg_T_over_power_stackelberg').avg_T_over_power_stackelberg;
+
 fig_T_over_power = figure(1);
-lines_T = semilogy(range_power, avg_T_over_power_stackelberg(:, calc_schemes), ...
-    'LineWidth', 1.5);
-% title("\textbf{The completion time over the transmit power}", ...
-%         "\textbf{for different baseline schemes}")
-legend(added_legend, 'Location', 'northeast')
-xlabel("transmit power $p_k$ [W]")
-ylabel("max completion time [s]")
+added_legend(6) = {'centralized solution'};
+
+times_plot = [avg_T_over_power_stackelberg(:, calc_schemes), avg_T_over_power_centr(1:end, 1)];
+
+hold on
 grid on
+box on
+
+h = gobjects(6, 1);
+map_plotting = [1 2 3 4 6 5];
+
+[color_lines, marker_lines, style_lines] = load_line_setting();
+for lines_iter = [2 4 5 6 1 3]
+    h(lines_iter) = semilogy(range_power, times_plot(:, lines_iter), 'Color', color_lines(map_plotting(lines_iter)), ...
+        "Marker", marker_lines(map_plotting(lines_iter)),'LineWidth', 1.5, "LineStyle", style_lines(map_plotting(lines_iter)), ...
+        'DisplayName', string(added_legend(lines_iter)));
+end
 
 fontsize(fig_T_over_power, scale=1.5)
 
-for lines_iter = 1:length(lines_T)
-    lines_T(lines_iter).Color = color_lines(calc_schemes(lines_iter));
-    lines_T(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
-    lines_T(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
-end
+legend(h, 'Location', 'northeast', 'FontSize', 14)
+
+xlabel("transmit power $p_k$ [W]")
+ylabel("max completion time [s]")
+yscale log 
+
+% xlim([0 32])
 
 % saveas(gcf, fullfile(base_path_out, [file_name_power, '.png']))
 saveas(gcf, fullfile(base_path_out, file_name_power), 'epsc')
@@ -40,21 +53,30 @@ saveas(gcf, fullfile(base_path_out, file_name_power), 'epsc')
 file_name_compratio = 'var_power_compratio';
 
 fig_compratio_over_power = figure(2);
-lines_compratio = plot(range_power, mean(avg_compratio_over_power(:, calc_schemes, :), 3), ...
-    'LineWidth', 1);
-legend(added_legend, 'Location', 'northeast')
+
+avg_compratio_over_power_centr = load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results_centr\vary_parameters\var_power\var_power.mat', 'avg_compratio_over_power').avg_compratio_over_power;
+compratio_plot = [mean(avg_compratio_over_power(:, calc_schemes, :), 3), avg_compratio_over_power_centr(1:16, 1)];
+
 xlabel("transmit power $p_k$ [W]")
 ylabel("average compression ratio")
+
 grid on
+hold on
+box on
+
 ylim([0.9, ceil(max(avg_compratio_over_power(:)) * 10)/10])
+
+h = gobjects(6, 1);
 
 fontsize(fig_compratio_over_power, scale=1.5)
 
-for lines_iter = 1:length(lines_compratio)
-    lines_compratio(lines_iter).Color = color_lines(calc_schemes(lines_iter));
-    lines_compratio(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
-    lines_compratio(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
-end 
+for lines_iter = [2  4 5 6 1 3]
+    h(lines_iter) = plot(range_power, compratio_plot(:, lines_iter), 'Color', color_lines(map_plotting(lines_iter)), ...
+        "Marker", marker_lines(map_plotting(lines_iter)),'LineWidth', 1.5, "LineStyle", style_lines(map_plotting(lines_iter)), ...
+        'DisplayName', string(added_legend(lines_iter)));
+end
+
+legend(h, 'Location', 'northeast', 'FontSize', 14)
 
 % saveas(gcf, fullfile(base_path_out, [file_name_compratio, '.png']))
 saveas(gcf, fullfile(base_path_out, file_name_compratio), 'epsc')
@@ -73,20 +95,35 @@ base_path_out = fullfile("results", "plots_ICC", "var_max_compratio");
 load(fullfile(base_path, [file_name_compratio_max, '.mat']))
 close all
 
+avg_T_over_compratio_max_centr = load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results_centr\vary_parameters\var_compratio_max\var_compratio_max.mat', 'avg_T_over_compratio_max').avg_T_over_compratio_max;
+times_plot = [avg_T_over_compratio_max(:, calc_schemes), avg_T_over_compratio_max_centr(1:end, 1)];
+
+
 fig_T_over_compratio_max = figure();
-lines_T = plot(range_compratio_max, avg_T_over_compratio_max(:, calc_schemes), 'LineWidth', 1);
-legend(added_legend, 'Location', 'northeast')
+added_legend(6) = {'centralized solution'};
+
 xlabel("max compression ratio $\beta^\mathrm{max}$")
 ylabel("max completion time [s]")
-grid on
 
-for lines_iter = 1:length(lines_T)
-    lines_T(lines_iter).Color = color_lines(calc_schemes(lines_iter));
-    lines_T(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
-    lines_T(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
-end 
+grid on
+hold on
+box on
+
+h = gobjects(6, 1);
+
+map_plotting = [1 2 3 4 6 5];
+
+[color_lines, marker_lines, style_lines] = load_line_setting();
+for lines_iter = [2 4 5 6 1 3]
+    h(lines_iter) = plot(range_compratio_max, times_plot(:, lines_iter), 'Color', color_lines(map_plotting(lines_iter)), ...
+        "Marker", marker_lines(map_plotting(lines_iter)),'LineWidth', 1.5, "LineStyle", style_lines(map_plotting(lines_iter)), ...
+        'DisplayName', string(added_legend(lines_iter)));
+end
 
 fontsize(fig_T_over_compratio_max, scale=1.5)
+
+lgd = legend(h, 'Location', 'east', 'FontSize', 14);
+lgd.Position(2) = 0.375;
 
 % saveas(gcf, fullfile(base_path_out, [file_name_compratio_max, '.png']))
 saveas(gcf, fullfile(base_path_out, file_name_compratio_max), 'epsc')
@@ -97,20 +134,29 @@ saveas(gcf, fullfile(base_path_out, file_name_compratio_max), 'epsc')
 file_name_compratio = 'var_compratio_max_compratio';
 
 fig_compratio_over_compratio_max = figure(2);
-lines_compratio = plot(range_compratio_max, avg_compratio_over_compratio_max(:, calc_schemes), 'LineWidth', 1);
-legend(added_legend, 'Location', 'east')
+
+avg_compratio_over_compratio_max_centr = load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results_centr\vary_parameters\var_compratio_max\var_compratio_max.mat', 'avg_compratio_over_compratio_max').avg_compratio_over_compratio_max;
+compratio_plot = [mean(avg_compratio_over_compratio_max(:, calc_schemes, :), 3), avg_compratio_over_compratio_max_centr(1:end, 1)];
+
 xlabel("max compression ratio $\beta^\mathrm{max}$")
 ylabel("average compression ratio")
+
 grid on
+hold on
+box on
+
 ylim([0.9, ceil(max(avg_compratio_over_compratio_max(:)) * 10)/10])
 
-for lines_iter = 1:length(lines_compratio)
-    lines_compratio(lines_iter).Color = color_lines(calc_schemes(lines_iter));
-    lines_compratio(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
-    lines_compratio(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
-end 
+for lines_iter = [2  4 5 6 1 3]
+    h(lines_iter) = plot(range_compratio_max, compratio_plot(:, lines_iter), 'Color', color_lines(map_plotting(lines_iter)), ...
+        "Marker", marker_lines(map_plotting(lines_iter)),'LineWidth', 1.5, "LineStyle", style_lines(map_plotting(lines_iter)), ...
+        'DisplayName', string(added_legend(lines_iter)));
+end
 
 fontsize(fig_compratio_over_compratio_max, scale=1.5)
+
+lgd = legend(h, 'Location', 'east', 'FontSize', 14);
+lgd.Position(2) = lgd.Position(2) - 0.05;
 
 % saveas(gcf, fullfile(base_path_out, [file_name_compratio, '.png']))
 saveas(gcf, fullfile(base_path_out, file_name_compratio), 'epsc')
@@ -129,20 +175,35 @@ base_path_out = fullfile("results", "plots_ICC", file_name_barplot);
 load(fullfile(base_path, [file_name_barplot, '.mat']))
 close all
 
+avg_T_over_bandwidth_centr = load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results_centr\vary_parameters\var_bandwidth\var_bandwidth.mat', 'avg_T_over_bandwidth_stackelberg').avg_T_over_bandwidth_stackelberg;
+
 fig_T_over_bandwidth = figure(1);
-lines_T = semilogx(range_bandwidth, avg_T_over_bandwidth_stackelberg(:, calc_schemes), 'LineWidth', 1.5);
-legend(added_legend, 'Location', 'northeast')
-xlabel("bandwidth $B$ [Hz]")
-ylabel("max completion time [s]")
+added_legend(6) = {'centralized solution'};
+
+times_plot = [avg_T_over_bandwidth_stackelberg(:, calc_schemes), avg_T_over_bandwidth_centr(1:end, 1)];
+
+hold on
 grid on
+box on
+
+h = gobjects(6, 1);
+map_plotting = [1 2 3 4 6 5];
+
+[color_lines, marker_lines, style_lines] = load_line_setting();
+for lines_iter = [2 4 5 6 1 3]
+    h(lines_iter) = semilogy(range_bandwidth, times_plot(:, lines_iter), 'Color', color_lines(map_plotting(lines_iter)), ...
+        "Marker", marker_lines(map_plotting(lines_iter)),'LineWidth', 1.5, "LineStyle", style_lines(map_plotting(lines_iter)), ...
+        'DisplayName', string(added_legend(lines_iter)));
+end
 
 fontsize(fig_T_over_bandwidth, scale=1.5)
 
-for lines_iter = 1:length(lines_T)
-    lines_T(lines_iter).Color = color_lines(calc_schemes(lines_iter));
-    lines_T(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
-    lines_T(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
-end 
+legend(h, 'Location', 'northeast', 'FontSize', 14)
+
+xlabel("bandwidth $B$ [Hz]")
+ylabel("max completion time [s]")
+xscale log
+
 
 % saveas(gcf, fullfile(base_path_out, [file_name_bandwidth, '.png']))
 saveas(gcf, fullfile(base_path_out, file_name_barplot), 'epsc')
@@ -152,29 +213,39 @@ saveas(gcf, fullfile(base_path_out, file_name_barplot), 'epsc')
 file_name_compratio = 'var_bandwidth_compratio';
 
 fig_compratio_over_bandwidth = figure(2);
-lines_compratio = semilogx(range_bandwidth, mean(avg_compratio_over_bandwidth(:, calc_schemes, :), 3), ...
-    'LineWidth', 1);
-% title("\textbf{The avg. compression ratio over the bandwidth}", ...
-%         "\textbf{for different baseline schemes}")
-legend(added_legend, 'Location', 'best')
+
+avg_compratio_over_bandwidth_centr = load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results_centr\vary_parameters\var_bandwidth\var_bandwidth.mat', 'avg_compratio_over_bandwidth').avg_compratio_over_bandwidth;
+compratio_plot = [mean(avg_compratio_over_bandwidth(:, calc_schemes, :), 3), avg_compratio_over_bandwidth_centr(1:end, 1)];
+
 xlabel("bandwidth $B$ [Hz]")
 ylabel("average compression ratio")
+
 grid on
+hold on
+box on
+
 ylim([0.9, ceil(max(avg_compratio_over_bandwidth(:)) * 10)/10])
+
+h = gobjects(6, 1);
 
 fontsize(fig_compratio_over_bandwidth, scale=1.5)
 
-for lines_iter = 1:length(lines_compratio)
-    lines_compratio(lines_iter).Color = color_lines(calc_schemes(lines_iter));
-    lines_compratio(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
-    lines_compratio(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
-end 
+for lines_iter = [2  4 5 6 1 3]
+    h(lines_iter) = plot(range_bandwidth, compratio_plot(:, lines_iter), 'Color', color_lines(map_plotting(lines_iter)), ...
+        "Marker", marker_lines(map_plotting(lines_iter)),'LineWidth', 1.5, "LineStyle", style_lines(map_plotting(lines_iter)), ...
+        'DisplayName', string(added_legend(lines_iter)));
+end
+
+lgd = legend(h, 'Location', 'best', 'FontSize', 14);
+lgd.Position(2) = lgd.Position(2) + 0.08;
+xscale log
 
 % saveas(gcf, fullfile(base_path_out, [file_name_compratio, '.png']))
 saveas(gcf, fullfile(base_path_out, file_name_compratio), 'epsc')
 % savefig(fullfile(base_path_out, file_name_compratio))
 
 
+%% clear results
 clear
 close all
 

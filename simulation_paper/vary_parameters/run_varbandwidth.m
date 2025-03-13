@@ -8,7 +8,7 @@ clear
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 20;
+sim_struct.sim_setting.MC_max = 200;
 sim_struct.sim_setting.t_step_min = 1e-8;
 
 variation_max = 16;
@@ -22,7 +22,7 @@ default_P_kmax = sim_struct.sim_env.P_kmax;
 list_schemes = ["ps", "bs1", "bs2", "bs3", "1comp", "wc"];
 num_schemes = length(list_schemes);
 
-calc_schemes = [1, 2, 3, 4, 6];
+calc_schemes = [1];
 
 avg_T_over_bandwidth_stackelberg = zeros(variation_max, num_schemes);
 avg_compratio_over_bandwidth = zeros(variation_max, num_schemes, K);
@@ -52,7 +52,7 @@ parfor var_iter = 1:variation_max
 
         sim_struct_local.baseline_mode = list_schemes(bs_iter);
 
-        res_out = mc_evaluation(sim_struct_local);
+        res_out = mc_evaluation_centr(sim_struct_local);
     
         avg_T_over_bandwidth_stackelberg(var_iter, bs_iter) = mean(res_out.T_total_stackelberg);
         avg_compratio_over_bandwidth(var_iter, bs_iter, :) = mean(res_out.compression_ratio_stackelberg, 1);
@@ -81,7 +81,7 @@ set(groot,'defaultLegendInterpreter','latex');
 %% Plot the avg. completion time over the bandwidth
 file_name = 'var_bandwidth';
 
-base_path = fullfile("results", "vary_parameters", file_name);
+base_path = fullfile("results_centr", "vary_parameters", file_name);
 gen_output_folder(base_path)
 
 fig_T_over_bandwidth = figure(1);

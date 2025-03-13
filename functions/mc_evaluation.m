@@ -33,7 +33,7 @@ function res_out = mc_evaluation(sim_struct)
         % try 
             %% Call stackelberg algorithm
             res_out = stackelberg_algorithm(sim_struct);
-            
+
             if sim_struct.sim_setting.print_final_result
                 % fprintf('\tT_total(l = %d) = %f;\n', res_out.num_iteration, res_out.T_opt);
                 if ismember(sim_struct.baseline_mode, ["1comp", "wc"])
