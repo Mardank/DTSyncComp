@@ -102,9 +102,6 @@ times_plot = [avg_T_over_compratio_max(:, calc_schemes), avg_T_over_compratio_ma
 fig_T_over_compratio_max = figure();
 added_legend(6) = {'centralized solution'};
 
-xlabel("max compression ratio $\beta^\mathrm{max}$")
-ylabel("max completion time [s]")
-
 grid on
 hold on
 box on

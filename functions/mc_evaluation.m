@@ -36,7 +36,7 @@ function res_out = mc_evaluation(sim_struct)
 
             if sim_struct.sim_setting.print_final_result
                 % fprintf('\tT_total(l = %d) = %f;\n', res_out.num_iteration, res_out.T_opt);
-                if ismember(sim_struct.baseline_mode, ["1comp", "wc"])
+                if ismember(sim_struct.baseline_mode, ["centr", "wc"])
                     % fprintf('\tMC: %d/%d - T_total = %f;\n', mc_iter, MC_max, res_out.T_opt);
                     tmp = sprintf(', trials %d/%d - T_total = %.2f;\n', mc_iter, MC_max, res_out.T_opt);
                     fprintf([sim_struct.status_string, tmp])
@@ -47,7 +47,7 @@ function res_out = mc_evaluation(sim_struct)
                 end
             end
             
-            if ~ismember(sim_struct.baseline_mode, ["1comp", "wc"])
+            if ~ismember(sim_struct.baseline_mode, ["centr", "wc"])
                 iteration_stackelberg(mc_iter) = res_out.num_iteration;
             end
                 

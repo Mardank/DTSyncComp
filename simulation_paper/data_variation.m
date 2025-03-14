@@ -13,7 +13,7 @@ max_p = 0.75;
 range_p = linspace(0, max_p, variation_max);
 
 % baseline schemes range
-list_schemes = ["ps", "bs1", "bs2", "1comp", "wc"];
+list_schemes = ["ps", "bs1", "bs2", "centr", "wc"];
 num_schemes = length(list_schemes);
 
 calc_schemes = [1, 2, 4, 5];

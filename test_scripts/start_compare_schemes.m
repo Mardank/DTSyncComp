@@ -18,7 +18,7 @@ sim_struct.sim_param.B = 150;
 
 abs(sim_struct.channel_h_k(:,1)).'
 
-list_schemes = ["ps", "bs1", "bs2", "bs3", "1comp", "wc"];
+list_schemes = ["ps", "bs1", "bs2", "bs3", "centr", "wc"];
 num_schemes = length(list_schemes);
 
 calc_schemes = [1, 2, 3, 4];

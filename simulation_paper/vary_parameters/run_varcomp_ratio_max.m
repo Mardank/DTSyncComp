@@ -2,6 +2,8 @@
 close all
 clear
 
+% rng(2, 'twister')
+
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
@@ -16,16 +18,22 @@ range_compratio_max = linspace(min_compratio, max_compratio, variation_max);
 default_compratio_max_k = sim_struct.sim_env.compression_ratio_max_k;
 
 % baseline schemes range
-list_schemes = ["ps", "bs1", "bs2", "bs3", "1comp", "wc"];
+list_schemes = ["ps", "bs1", "bs2", "bs3", "wc", "centr"];
 num_schemes = length(list_schemes);
 
-calc_schemes = [1];
+calc_schemes = [1, 2, 3, 4, 5, 6];
 
 % Create result range over variation and schemes
 avg_T_over_compratio_max = zeros(variation_max, num_schemes);
 avg_compratio_over_compratio_max = zeros(variation_max, num_schemes, K);
+avg_procDT_over_compratio_max = zeros(variation_max, num_schemes, K);
 
-legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', 'fixed $f_k^\mathrm{DT}$ and $b_k$', 'same ratio $(\beta = \beta_k)$', 'no compression $(\beta_k = 1)$'};
+avg_T_comp_over_compratio_max = zeros(variation_max, num_schemes, K);
+avg_T_trans_over_compratio_max = zeros(variation_max, num_schemes, K);
+avg_T_proc_over_compratio_max = zeros(variation_max, num_schemes, K);
+
+legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', ...
+                  'fixed $f_k^\mathrm{DT}$ and $b_k$', 'no compression $(\beta_k = 1)$', 'centralized solution'};
 added_legend = cell(1, length(calc_schemes));
 
 %% iterate over the parameter
@@ -36,6 +44,7 @@ parfor var_iter = 1:variation_max
     % Set the maximum compression ratio
     sim_struct_local.sim_env.compression_ratio_max_k = range_compratio_max(var_iter) * ones(K, 1);
 
+    % Vary over the baseline schemes
     bs_index = 1;
     for bs_iter = calc_schemes
         sim_struct_local.status_string = sprintf('\tVarBeta: iter = %.f/%.f, schemes = %.f/%.f', ...
@@ -43,11 +52,15 @@ parfor var_iter = 1:variation_max
         
         sim_struct_local.baseline_mode = list_schemes(bs_iter);
 
-        res_out = mc_evaluation_centr(sim_struct_local);
+        res_out = mc_evaluation(sim_struct_local);
     
         avg_T_over_compratio_max(var_iter, bs_iter) = mean(res_out.T_total_stackelberg);
         avg_compratio_over_compratio_max(var_iter, bs_iter, :) = mean(res_out.compression_ratio_stackelberg, 1);
+        avg_procDT_over_compratio_max(var_iter, bs_iter, :) = mean(res_out.processing_stackelberg, 1);
 
+        avg_T_comp_over_compratio_max(var_iter, bs_iter, :) = mean(res_out.T_comp_stackelberg, 1);
+        avg_T_trans_over_compratio_max(var_iter, bs_iter, :) = mean(res_out.T_trans_stackelberg, 1);
+        avg_T_proc_over_compratio_max(var_iter, bs_iter, :) = mean(res_out.T_proc_stackelberg, 1);
     
         close all
         bs_index = bs_index + 1;
@@ -67,25 +80,32 @@ set(groot,'defaultLegendInterpreter','latex');
 %% Plot the avg. completion time over the max compratio
 file_name = 'var_compratio_max';
 
-base_path = fullfile("results_centr", "vary_parameters", file_name);
+base_path = fullfile("results", "vary_parameters", file_name);
 gen_output_folder(base_path)
 
 fig_T_over_compratio_max = figure();
-lines_T = plot(range_compratio_max, avg_T_over_compratio_max(:, calc_schemes), 'LineWidth', 1);
-% title("\textbf{The completion time over the maximum compressio ratio}", ...
-%         "\textbf{for different baseline schemes}")
-legend(added_legend, 'Location', 'northeast')
-xlabel("max compression ratio $\beta^\mathrm{max}$")
-ylabel("max completion time")
+times_plot = avg_T_over_compratio_max(:, calc_schemes);
+
+hold on
 grid on
+box on
 
-for lines_iter = 1:length(lines_T)
-    lines_T(lines_iter).Color = color_lines(calc_schemes(lines_iter));
-    lines_T(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
-    lines_T(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
-end 
+h = gobjects(6, 1);
+map_plotting = [1 2 3 4 6 5];
 
-fontsize(fig_T_over_compratio_max, scale=1.2)
+for lines_iter = [2 4 5 6 1 3]
+    h(lines_iter) = plot(range_compratio_max, times_plot(:, lines_iter), 'Color', color_lines(map_plotting(lines_iter)), ...
+        "Marker", marker_lines(map_plotting(lines_iter)),'LineWidth', 1.5, "LineStyle", style_lines(map_plotting(lines_iter)), ...
+        'DisplayName', string(added_legend(lines_iter)));
+end
+
+fontsize(fig_T_over_compratio_max, scale=1.5)
+
+lgd = legend(h, 'Location', 'east', 'FontSize', 14);
+lgd.Position(2) = 0.375;
+
+xlabel("max compression ratio $\beta^\mathrm{max}$")
+ylabel("max completion time [s]")
 
 saveas(gcf, fullfile(base_path, [file_name, '.png']))
 saveas(gcf, fullfile(base_path, file_name), 'epsc')
@@ -94,23 +114,31 @@ savefig(fullfile(base_path, file_name))
 %% Plot the avg. compression ratio over the max compratio
 file_name_compratio = 'var_compratio_max_compratio';
 
-fig_compratio_over_compratio_max = figure();
-lines_compratio = plot(range_compratio_max, avg_compratio_over_compratio_max(:, calc_schemes), 'LineWidth', 1);
-% title("\textbf{The avg. compression ratio over the maximum}", ...
-%         "\textbf{compression ratio for different baseline schemes}")
-legend(added_legend, 'Location', 'east')
+fig_compratio_over_compratio_max = figure(2);
+compratio_plot = [mean(avg_compratio_over_compratio_max(:, calc_schemes, :), 3)];
+
 xlabel("max compression ratio $\beta^\mathrm{max}$")
-ylabel("compression ratio $\beta_k$")
+ylabel("average compression ratio")
+
 grid on
+hold on
+box on
+
 ylim([0.9, ceil(max(avg_compratio_over_compratio_max(:)) * 10)/10])
 
-for lines_iter = 1:length(lines_compratio)
-    lines_compratio(lines_iter).Color = color_lines(calc_schemes(lines_iter));
-    lines_compratio(lines_iter).Marker = marker_lines(calc_schemes(lines_iter));
-    lines_compratio(lines_iter).LineStyle = style_lines(calc_schemes(lines_iter));
-end 
+h = gobjects(6, 1);
+fontsize(fig_compratio_over_compratio_max, scale=1.5)
+
+for lines_iter = [2  4 5 6 1 3]
+    h(lines_iter) = plot(range_compratio_max, compratio_plot(:, lines_iter), 'Color', color_lines(map_plotting(lines_iter)), ...
+        "Marker", marker_lines(map_plotting(lines_iter)),'LineWidth', 1.5, "LineStyle", style_lines(map_plotting(lines_iter)), ...
+        'DisplayName', string(added_legend(lines_iter)));
+end
 
 fontsize(fig_compratio_over_compratio_max, scale=1.2)
+
+lgd = legend(h, 'Location', 'east', 'FontSize', 14);
+lgd.Position(2) = lgd.Position(2) - 0.05;
 
 saveas(gcf, fullfile(base_path, [file_name_compratio, '.png']))
 saveas(gcf, fullfile(base_path, file_name_compratio), 'epsc')

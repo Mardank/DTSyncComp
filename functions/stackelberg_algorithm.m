@@ -40,8 +40,8 @@ function res_out = stackelberg_algorithm(sim_struct)
             sim_struct.sim_setting.fixed_processing_freq_server_k = true;
             
             result_leader = leader_opt_problem_minmax_base(lambda_k, sim_struct);
-        elseif sim_struct.baseline_mode == "1comp"
-            result_leader = leader_opt_problem_minmax_1comp(lambda_k, sim_struct);
+        elseif sim_struct.baseline_mode == "centr"
+            result_leader = centralized_problem_minmax(sim_struct);
 
             break
         elseif sim_struct.baseline_mode == "wc"
@@ -81,7 +81,7 @@ function res_out = stackelberg_algorithm(sim_struct)
         end
     end
     
-    if sim_struct.baseline_mode == "wc" || sim_struct.baseline_mode == "1comp"
+    if sim_struct.baseline_mode == "wc" || sim_struct.baseline_mode == "centr"
         res_out = struct( ...
             'result_leader_last', result_leader, ...
             'T_opt', result_leader.T_opt ...

@@ -30,7 +30,7 @@ default_kapppa = sim_struct.sim_param.kappa_m;
 num_kappa = length(range_kappa);
 
 % baseline schemes range
-list_schemes = ["ps", "bs1", "bs2", "1comp", "wc"];
+list_schemes = ["ps", "bs1", "bs2", "centr", "wc"];
 num_schemes = length(list_schemes);
 
 calc_schemes = [1, 2, 5];
