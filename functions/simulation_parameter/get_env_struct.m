@@ -22,8 +22,8 @@ function sim_envoirment_out = get_env_struct(K, sim_param)
 P_kmax = ones(K, 1) * sim_param.P_kmax_equal; % Maximum power for each ground user [dB]
 
 % Position of the sensors (GU)
-GU_pos = [linspace(0.4, 0.6, K); 0.25 * ones(1, K); zeros(1, K)] * sim_param.length_flying_square;
-% % GU_pos = [rand(2, K) * sim_param.length_flying_square; zeros(1, K)];
+% GU_pos = [linspace(0.4, 0.6, K); 0.25 * ones(1, K); zeros(1, K)] * sim_param.length_flying_square;
+% GU_pos = [rand(2, K) * sim_param.length_flying_square; zeros(1, K)];
 ang_K = linspace(-pi/8, pi/8, K);
 GU_pos = [sim_param.length_flying_square/2 - sim_param.length_flying_square/4 * sin(ang_K); ...
         sim_param.length_flying_square/2 - sim_param.length_flying_square/4 * cos(ang_K);...
@@ -39,7 +39,10 @@ complexity_k = 1 * 1e4 * ones(K, 1);
 % Processing freq o the sensor
 compression_freq_k = 20 * 1e4 * ones(K, 1);
 
-Data_k = 4 * 1e3 * ones(K, 1);
+var_source_k = ones(K, 1) * 10;
+num_source_symbols_k = ones(K, 1) * 100;
+
+Data_k = get_data_k(K, var_source_k, num_source_symbols_k);
 
 % Calculate fading in access channel
 h_k = calc_h_channel(K, sim_param);    

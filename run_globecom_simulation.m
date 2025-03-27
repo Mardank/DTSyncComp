@@ -13,11 +13,3 @@ run("run_varbandwidth.m")
 % clear 
 % close all
 % run("run_scenario_barplot.m")
-
-% clear 
-% close all
-% run("update_ICC_plots.m")
-% 
-% clear 
-% close all
-% run("update_ICC_barplot.m")
