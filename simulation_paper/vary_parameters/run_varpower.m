@@ -21,7 +21,7 @@ default_P_kmax = sim_struct.sim_env.P_kmax;
 list_schemes = ["ps", "bs1", "bs2", "bs3", "wc", "centr"];
 num_schemes = length(list_schemes);
 
-calc_schemes = [1, 2, 3, 4];
+calc_schemes = [1, 2, 3, 4, 5];
 % calc_schemes = [1, 2, 3, 4, 5, 6];
 
 avg_T_over_power_stackelberg = zeros(variation_max, num_schemes);

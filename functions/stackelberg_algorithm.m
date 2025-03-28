@@ -50,6 +50,8 @@ function res_out = stackelberg_algorithm(sim_struct)
             compression_ratio_fixed = ones(K, 1);
             result_leader = leader_opt_problem_minmax_wc(compression_ratio_fixed, sim_struct);
 
+            distortion_measure_l(l_iter) = result_leader.distortion_measure;
+            utility_leader_l(l_iter) = result_leader.utility_leader;
             break
         else
             sim_struct.sim_setting.fixed_bandwidth_k = false;
@@ -88,6 +90,8 @@ function res_out = stackelberg_algorithm(sim_struct)
     
     if sim_struct.baseline_mode == "wc" || sim_struct.baseline_mode == "centr"
         res_out = struct( ...
+            'distortion_measure', distortion_measure_l(l_iter), ...
+            'utility_leader', utility_leader_l(l_iter), ...
             'result_leader_last', result_leader, ...
             'T_opt', result_leader.T_opt ...
             );

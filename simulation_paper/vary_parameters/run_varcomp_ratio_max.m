@@ -110,6 +110,7 @@ fontsize(fig_T_over_compratio_max, scale=1.5)
 
 lgd = legend(h, 'Location', 'east', 'FontSize', 14);
 lgd.Position(2) = 0.375;
+lgd.Position(2) = lgd.Position(2) + 0.1;
 
 xlabel("max compression ratio $\beta^\mathrm{max}$")
 ylabel("cost of the leader")
