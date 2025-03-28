@@ -39,10 +39,11 @@ complexity_k = 1 * 1e4 * ones(K, 1);
 % Processing freq o the sensor
 compression_freq_k = 20 * 1e4 * ones(K, 1);
 
-var_source_k = ones(K, 1) * 10;
-num_source_symbols_k = ones(K, 1) * 100;
+std_source_k = ones(K, 1) * 20;
+num_source_symbols_k = ones(K, 1) * 400;
 
-Data_k = get_data_k(K, var_source_k, num_source_symbols_k);
+% Data_k = 4 * 1e3 * ones(K, 1);
+Data_k = get_data_k(K, std_source_k, num_source_symbols_k);
 
 % Calculate fading in access channel
 h_k = calc_h_channel(K, sim_param);    
@@ -61,6 +62,8 @@ sim_envoirment_out = struct( ...
     'complexity_k', complexity_k, ... % Complexity of for progressing at the DT server
     'compression_freq_k', compression_freq_k, ... % Standard deviation of the channel
     'compression_ratio_max_k', compression_ratio_max_k, ...
+    'num_source_symbols_k', num_source_symbols_k, ...
+    'std_source_k', std_source_k, ...
 	'Data_k', Data_k, ... % Amount of data that is transmitted
 	'h_k', h_k, ... % Channel fading coefficients
 	'H_k', H_k ...

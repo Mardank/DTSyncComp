@@ -30,6 +30,10 @@ if sim_struct.sim_setting.fixed_bandwidth_k
     T_transmission_k = func_T_transmission(compression_ratio_k, bandwidth_k, sim_struct);
 end 
 
+rate_compratio_k = get_rate_compressionratio(compression_ratio_k, sim_struct);
+distortion_k = get_distortion_rate_func(rate_compratio_k, sim_struct);
+distortion_measure = func_distortion_measure(distortion_k, sim_struct);
+
 %% === Transmission time ===
 cvx_begin 
     cvx_solver mosek
@@ -55,7 +59,7 @@ cvx_begin
     variable T_total
 
 	% === Objective Function ===
-	minimize(T_total)
+	minimize(T_total + sim_param.scaling_time_distortion*distortion_measure)
 
 	% === Optimization Constraints ===
 	subject to
@@ -99,6 +103,7 @@ T_transmission_k = func_T_transmission(compression_ratio_k, bandwidth_k, sim_str
 T_processing_k = func_T_processing(processing_freq_server_k, sim_struct);
 
 T_out = max(T_compression_k + T_transmission_k + T_processing_k);
+utility_leader= T_out +  + sim_param.scaling_time_distortion*distortion_measure;
 
 result_leader = struct( ...
     'rate_k', rate_k, ...
@@ -108,7 +113,9 @@ result_leader = struct( ...
     'T_compression_k', T_compression_k, ...
     'T_transmission_k', T_transmission_k, ...
     'T_processing_k', T_processing_k, ...
-    'T_opt', T_out ...
+    'T_opt', T_out, ...
+    'distortion_measure', distortion_measure, ...
+    'utility_leader', utility_leader ...
     );
 end
 

@@ -12,6 +12,8 @@ function res_out = mc_evaluation(sim_struct)
 
     T_total_stackelberg = zeros(MC_max, 1);
     mean_T_total_stackelberg = zeros(MC_max, 1);
+    distortion_measure_stackelberg = zeros(MC_max, 1);
+    utility_leader_stackelberg = zeros(MC_max, 1);
     
     compression_ratio_stackelberg = zeros(MC_max, sim_struct.K);
     T_comp_stackelberg = zeros(MC_max, sim_struct.K);
@@ -20,6 +22,7 @@ function res_out = mc_evaluation(sim_struct)
     bandwidth_stackelberg = zeros(MC_max, sim_struct.K);
     processing_stackelberg = zeros(MC_max, sim_struct.K);
     
+
     if sim_struct.sim_setting.plot_iter_result
         fig_mean_out = figure();
         hold on
@@ -61,19 +64,10 @@ function res_out = mc_evaluation(sim_struct)
 
             T_total_stackelberg(mc_iter) = res_out.T_opt;
             mean_T_total_stackelberg(mc_iter) = mean(T_total_stackelberg(1:mc_iter));
-
-            if sim_struct.sim_setting.plot_iter_result
-                plot(mc_iter, mean_T_total_stackelberg(mc_iter), 'or')
-                drawnow;
-            end
-    
-            %% Plot the simulation results over the iterations
-            if sim_struct.sim_setting.plot_results
-                fig_num = 1;
-                fig_out = plot_se_results(res_out.T_total_over_l, res_out.bandwidth_k_over_l, ...
-                    res_out.lambda_k_over_l, res_out.num_iteration, fig_num);
-            end
             
+            distortion_measure_stackelberg(mc_iter) = res_out.distortion_measure;
+            utility_leader_stackelberg(mc_iter) = res_out.utility_leader;
+
             %% Update the channel
             mc_iter = mc_iter + 1;
             [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_channel_mc(sim_struct, mc_iter);
@@ -86,6 +80,8 @@ function res_out = mc_evaluation(sim_struct)
     
     res_out = struct( ...
         'T_total_stackelberg', T_total_stackelberg, ...
+        'distortion_measure_stackelberg', distortion_measure_stackelberg, ...
+        'utility_leader_stackelberg', utility_leader_stackelberg, ...
         'mean_T_total_stackelberg', mean_T_total_stackelberg, ...
         'iteration_stackelberg', iteration_stackelberg, ...
         'T_comp_stackelberg', T_comp_stackelberg, ...

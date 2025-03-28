@@ -17,6 +17,10 @@ compression_ratio_k = compression_ratio_fixed;
 T_compression_k = sim_env.Data_k ./ sim_env.compression_freq_k ...
     .* func_compression_complexity(compression_ratio_k, sim_struct);
 
+rate_compratio_k = get_rate_compressionratio(compression_ratio_k, sim_struct);
+distortion_k = get_distortion_rate_func(rate_compratio_k, sim_struct);
+distortion_measure = func_distortion_measure(distortion_k, sim_struct);
+
 %% === Transmission time ===
 cvx_begin 
     cvx_solver mosek
@@ -43,7 +47,7 @@ cvx_begin
     rate_k = (-1) * rel_entr(bandwidth_k, bandwidth_k + c_k) ./ log(2);
 
 	% === Objective Function ===
-	minimize(T_total)
+	minimize(T_total + sim_param.scaling_time_distortion*distortion_measure)
 
 	% === Optimization Constraints ===
 	subject to
@@ -62,7 +66,6 @@ cvx_begin
         % end
         % (-1) * rel_entr(bandwidth_k, bandwidth_k + c_k) ./ log(2) >= rate_k
 
-
         % = Transmission time =
         T_transmission_k >= sim_env.Data_k .* inv_pos(rate_k);
 
@@ -75,18 +78,14 @@ if cvx_status ~= "Solved"
     fprintf('\t\t\tCVX status is not "%s"\n', cvx_status)
 end
 
-% cvx_optval
-% rate_tmp = zeros(K, 1);
-% 
-% for k = 1:K
-%     rate_tmp(k) = (-1) * rel_entr(bandwidth_k(k), bandwidth_k(k) + c_k(k)) ./ log(2);
-% end
+rate_k = (-1) * rel_entr(bandwidth_k, bandwidth_k + c_k) ./ log(2);
 
 T_compression_k = func_T_compression(compression_ratio_k, sim_struct);
 T_transmission_k = func_T_transmission(compression_ratio_k, bandwidth_k, sim_struct);
 T_processing_k = func_T_processing(processing_freq_server_k, sim_struct);
 
 T_out = max(T_compression_k + T_transmission_k + T_processing_k);
+utility_leader= T_out +  + sim_param.scaling_time_distortion*distortion_measure;
 
 result_leader = struct( ...
     'rate_k', rate_k, ...
@@ -96,7 +95,9 @@ result_leader = struct( ...
     'T_compression_k', T_compression_k, ...
     'T_transmission_k', T_transmission_k, ...
     'T_processing_k', T_processing_k, ...
-    'T_opt', T_out ...
+    'T_opt', T_out, ...
+    'distortion_measure', distortion_measure, ...
+    'utility_leader', utility_leader ...
     );
 end
 

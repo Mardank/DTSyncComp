@@ -17,7 +17,9 @@ function res_out = stackelberg_algorithm(sim_struct)
     lambda_k_over_l(:, :, 1) = lambda_k;
     
     T_total_over_l = zeros(1, L);
-    
+    distortion_measure_l = zeros(1, L);
+    utility_leader_l = zeros(1, L);
+
     rate_k_over_l = zeros(K, L);
     bandwidth_k_over_l = zeros(K, L);
     processing_freq_server_k_over_l = zeros(K, L);
@@ -66,6 +68,9 @@ function res_out = stackelberg_algorithm(sim_struct)
         processing_freq_server_k_over_l(:, l_iter) = result_leader.processing_freq_server_k;
         T_total_over_l(l_iter) = result_leader.T_opt;
         
+        distortion_measure_l(l_iter) = result_leader.distortion_measure;
+        utility_leader_l(l_iter) = result_leader.utility_leader;
+
         %% Subgradient update
         beta_opt_func = @(x, k) compression_ratio_follower_single(x, k, sim_struct);
         mu_opt_func = @(x, k) mu_transmission_follower_single(x, rate_k(k), k, sim_struct);
@@ -95,6 +100,8 @@ function res_out = stackelberg_algorithm(sim_struct)
             'processing_freq_server_k_over_l', processing_freq_server_k_over_l(:, 1:l_iter), ...
             'T_total_over_l', T_total_over_l(:, 1:l_iter), ...
             'T_opt', T_total_over_l(l_iter), ...
+            'distortion_measure', distortion_measure_l(l_iter), ...
+            'utility_leader', utility_leader_l(l_iter), ...
             'num_iteration', l_iter ...
             );
     end
