@@ -7,8 +7,8 @@ clear
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 200;
-sim_struct.channel_h_k = load('test_channel.mat').sim_struct.channel_h_k;
+sim_struct.sim_setting.MC_max = 30;
+sim_struct.sim_setting.t_step_min = 1e-8;
 
 variation_max = 16;
 min_power = 2;
@@ -87,9 +87,12 @@ set(groot,'defaultLegendInterpreter','latex');
 
 %% Plot the avg. completion time over the transmit power 
 file_name_power = 'var_power';
+plot_schemes = [1, 2, 3, 4, 5];
 
 base_path = fullfile("results", "vary_parameters", file_name_power);
 gen_output_folder(base_path)
+base_path_two = fullfile("results", "plots_globecom", file_name_power);
+gen_output_folder(base_path_two)
 
 fig_T_over_power = figure(1);
 times_plot = [avg_utility_leader_over_power(:, calc_schemes)];
@@ -98,14 +101,20 @@ hold on
 grid on
 box on
 
-h = gobjects(length(calc_schemes), 1);
+h = gobjects(length(plot_schemes), 1);
 map_plotting = [1 2 3 4 6 5];
 
 for lines_iter = calc_schemes % [2 4 5 6 1 3]
-    h(lines_iter) = semilogy(range_power, times_plot(:, lines_iter), 'Color', color_lines(map_plotting(lines_iter)), ...
-        "Marker", marker_lines(map_plotting(lines_iter)),'LineWidth', 1.5, "LineStyle", style_lines(map_plotting(lines_iter)), ...
-        'DisplayName', string(added_legend(lines_iter)));
+    h(lines_iter) = semilogy(range_power, times_plot(:, lines_iter), ...
+        "Color", color_lines(map_plotting(lines_iter)), ...
+        "Marker", marker_lines(map_plotting(lines_iter)), ...
+        "LineWidth", 1.5, ...
+        "LineStyle", style_lines(map_plotting(lines_iter)), ...
+        "DisplayName", string(added_legend(lines_iter)));
 end
+
+% ylim([floor(min(min(avg_utility_leader_over_power(:, 1:4))-1)); ...
+%       ceil(max(max(avg_utility_leader_over_power(:, 1:4))))])
 
 fontsize(fig_T_over_power, scale=1.5)
 
@@ -117,10 +126,14 @@ yscale log
 
 saveas(gcf, fullfile(base_path, [file_name_power, '.png']))
 saveas(gcf, fullfile(base_path, file_name_power), 'epsc')
+exportgraphics(gcf, fullfile(base_path, [file_name_power, '.pdf']))
+exportgraphics(gcf, fullfile(base_path_two, [file_name_power, '.pdf']))
+
 savefig(fullfile(base_path, file_name_power))
 
 %% Plot the avg. compression ratio over the transmit power 
 file_name_compratio = 'var_power_compratio';
+plot_schemes = [1, 2, 3, 4, 5];
 
 fig_compratio_over_power = figure(2);
 compratio_plot = [mean(avg_compratio_over_power(:, calc_schemes, :), 3)];
@@ -132,23 +145,53 @@ grid on
 hold on
 box on
 
-ylim([0.9, ceil(max(avg_compratio_over_power(:)) * 10)/10])
+ylim([floor(min(min(avg_compratio_over_power(:, plot_schemes))-1)); ...
+      ceil(max(max(avg_compratio_over_power(:, plot_schemes))))])
 
-h = gobjects(length(calc_schemes), 1);
+h = gobjects(length(plot_schemes), 1);
 
 fontsize(fig_compratio_over_power, scale=1.5)
 
-for lines_iter = calc_schemes % [2 4 5 6 1 3]
-    h(lines_iter) = plot(range_power, compratio_plot(:, lines_iter), 'Color', color_lines(map_plotting(lines_iter)), ...
-        "Marker", marker_lines(map_plotting(lines_iter)),'LineWidth', 1.5, "LineStyle", style_lines(map_plotting(lines_iter)), ...
-        'DisplayName', string(added_legend(lines_iter)));
+for lines_iter = plot_schemes % [2 4 5 6 1 3]
+    h(lines_iter) = plot(range_power, compratio_plot(:, lines_iter), ...
+        "Color", color_lines(map_plotting(lines_iter)), ...
+        "Marker", marker_lines(map_plotting(lines_iter)), ...
+        "LineWidth", 1.5, ...
+        "LineStyle", style_lines(map_plotting(lines_iter)), ...
+        "DisplayName", string(added_legend(lines_iter)));
 end
 
 legend(h, 'Location', 'northeast', 'FontSize', 14)
 
 saveas(gcf, fullfile(base_path, [file_name_compratio, '.png']))
 saveas(gcf, fullfile(base_path, file_name_compratio), 'epsc')
+exportgraphics(gcf, fullfile(base_path, [file_name_compratio, '.pdf']))
+exportgraphics(gcf, fullfile(base_path_two, [file_name_compratio, '.pdf']))
+
 savefig(fullfile(base_path, file_name_compratio))
+
+%% Completion time versus distortion
+file_name_distortion = 'var_time_distortion_power';
+
+fig_time_distortion_power = figure(3);
+alpha = sim_struct.sim_param.scaling_time_distortion;
+
+fontsize(fig_time_distortion_power, scale=1.5)
+
+plot_id = 1;
+plot(range_power, ...
+    [alpha .* avg_distortion_over_power(:, plot_id), ...
+        avg_T_over_power_stackelberg(:, plot_id), ...
+        avg_T_over_power_stackelberg(:, plot_id) + alpha .* avg_distortion_over_power(:, plot_id)]);
+legend('distorion', 'completion time', 'time + distortion')
+
+fontsize(fig_time_distortion_power, scale=1.2)
+
+saveas(gcf, fullfile(base_path, [file_name_distortion, '.png']))
+saveas(gcf, fullfile(base_path, file_name_distortion), 'epsc')
+exportgraphics(gcf, fullfile(base_path, [file_name_distortion, '.pdf']))
+
+savefig(fullfile(base_path, file_name_distortion))
 
 %% Save the workspace
 save(fullfile(base_path, [file_name_power, '.mat']))

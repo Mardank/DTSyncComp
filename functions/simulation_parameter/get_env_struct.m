@@ -51,7 +51,7 @@ h_k = calc_h_channel(K, sim_param);
 distance_k = norms(GU_pos - BS_pos, 2).';
 H_k = sqrt(sim_param.A_0) * distance_k.^(-sim_param.pathloss_exp/2) .* h_k;
 
-compression_ratio_max_k = 3 * ones(K, 1);
+compression_ratio_max_k = sim_param.beta_max * ones(K, 1);
 
 
 % Struct with the previously defined envoirment

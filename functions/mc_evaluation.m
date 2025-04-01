@@ -33,7 +33,7 @@ function res_out = mc_evaluation(sim_struct)
     [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_channel_mc(sim_struct, mc_iter);
 
     while mc_iter <= MC_max
-        % try 
+        try 
             %% Call stackelberg algorithm
             res_out = stackelberg_algorithm(sim_struct);
 
@@ -72,10 +72,10 @@ function res_out = mc_evaluation(sim_struct)
             mc_iter = mc_iter + 1;
             [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_channel_mc(sim_struct, mc_iter);
     
-        % catch
+        catch
             % Update the channel
-            % [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_random_channel(sim_struct);
-        % end
+            [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_random_channel(sim_struct);
+        end
     end
     
     res_out = struct( ...
