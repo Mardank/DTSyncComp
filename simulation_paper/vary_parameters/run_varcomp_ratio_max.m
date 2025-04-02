@@ -2,13 +2,13 @@
 close all
 clear
 
-rng(2, 'twister')
+rng(46, 'twister')
 
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 2;
-sim_struct.sim_setting.t_step_min = 1e-15;
+sim_struct.sim_setting.MC_max = 25;
+sim_struct.sim_setting.t_step_min = 1e-8;
 sim_struct.sim_param.lambda_init_const = 0.5;
 
 % max compression ratio range 
@@ -95,6 +95,8 @@ base_path_two = fullfile("results", "plots_globecom", "var_max_compratio");
 gen_output_folder(base_path_two)
 
 fig_T_over_compratio_max = figure(1);
+clf
+
 times_plot = avg_utility_leader_over_compratio_max(:, calc_schemes);
 
 hold on
@@ -104,12 +106,12 @@ box on
 h = gobjects(length(calc_schemes), 1);
 map_plotting = [1 2 3 4 6 5];
 
-for lines_iter = calc_schemes % [2 4 5 6 1 3]
+for lines_iter = 1:length(calc_schemes) % [2 4 5 6 1 3]
     h(lines_iter) = plot(range_compratio_max, times_plot(:, lines_iter), ...
-        "Color", color_lines(map_plotting(lines_iter)), ...
-        "Marker", marker_lines(map_plotting(lines_iter)), ...
+        "Color", color_lines(map_plotting(calc_schemes(lines_iter))), ...
+        "Marker", marker_lines(map_plotting(calc_schemes(lines_iter))), ...
         "LineWidth", 1.5, ...
-        "LineStyle", style_lines(map_plotting(lines_iter)), ...
+        "LineStyle", style_lines(map_plotting(calc_schemes(lines_iter))), ...
         "DisplayName", string(added_legend(lines_iter)));
 end
 
@@ -117,7 +119,7 @@ fontsize(fig_T_over_compratio_max, scale=1.5)
 
 lgd = legend(h, 'Location', 'east', 'FontSize', 14);
 lgd.Position(2) = 0.375;
-lgd.Position(2) = lgd.Position(2) + 0.115;
+lgd.Position(2) = lgd.Position(2) + 0.05;
 
 xlabel("max compression ratio $\beta^\mathrm{max}$")
 ylabel("cost of the leader")
@@ -133,6 +135,8 @@ savefig(fullfile(base_path, file_name))
 file_name_compratio = 'var_compratio_max_compratio';
 
 fig_compratio_over_compratio_max = figure(2);
+clf
+
 compratio_plot = [mean(avg_compratio_over_compratio_max(:, calc_schemes, :), 3)];
 
 xlabel("max compression ratio $\beta^\mathrm{max}$")
@@ -147,12 +151,12 @@ ylim([0, ceil(max(avg_compratio_over_compratio_max(:)) * 10)/10])
 h = gobjects(length(calc_schemes), 1);
 fontsize(fig_compratio_over_compratio_max, scale=1.5)
 
-for lines_iter = calc_schemes % [2 4 5 6 1 3]
+for lines_iter = 1:length(calc_schemes)
     h(lines_iter) = plot(range_compratio_max, compratio_plot(:, lines_iter), ...
-        "Color", color_lines(map_plotting(lines_iter)), ...
-        "Marker", marker_lines(map_plotting(lines_iter)), ...
+        "Color", color_lines(map_plotting(calc_schemes(lines_iter))), ...
+        "Marker", marker_lines(map_plotting(calc_schemes(lines_iter))), ...
         "LineWidth", 1.5, ...
-        "LineStyle", style_lines(map_plotting(lines_iter)), ...
+        "LineStyle", style_lines(map_plotting(calc_schemes(lines_iter))), ...
         "DisplayName", string(added_legend(lines_iter)));
 end
 
@@ -172,14 +176,17 @@ savefig(fullfile(base_path, file_name_compratio))
 file_name_distortion = 'var_time_distortion_max_compratio';
 
 fig_time_distortion_max_compratio = figure(3);
+clf
+
 alpha = sim_struct.sim_param.scaling_time_distortion;
 
 fontsize(fig_time_distortion_max_compratio, scale=1.5)
 
+plot_id = 2;
 plot(range_compratio_max, ...
-    [alpha .* avg_distortion_over_compratio_max(:, 1), ...
-        avg_T_over_compratio_max(:, 1), ...
-        avg_T_over_compratio_max(:, 1) + alpha .* avg_distortion_over_compratio_max(:, 1)]);
+    [alpha .* avg_distortion_over_compratio_max(:, plot_id), ...
+        avg_T_over_compratio_max(:, plot_id), ...
+        avg_T_over_compratio_max(:, plot_id) + alpha .* avg_distortion_over_compratio_max(:, plot_id)]);
 legend('distorion', 'completion time', 'time + distortion')
 
 fontsize(fig_time_distortion_max_compratio, scale=1.2)

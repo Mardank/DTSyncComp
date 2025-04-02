@@ -1,11 +1,16 @@
 clear
 % close all 
 
-rng(5,"twister") 
+% rng(5,"twister") 
 
 K = 4;
 sim_struct = get_complete_struct(K);
-sim_struct.sim_param.B = 1000;
+sim_struct.sim_param.B = 150;
+
+sim_struct.sim_param.beta_max = 3;
+sim_struct.sim_env.compression_ratio_max_k = sim_struct.sim_param.beta_max * ones(K, 1);
+sim_struct.sim_param.compression_alg_const = 3;
+
 
 sim_env = sim_struct.sim_env;
 sim_param = sim_struct.sim_param;

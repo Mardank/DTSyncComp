@@ -7,8 +7,12 @@ clear
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 50;
+sim_struct.sim_setting.MC_max = 2;
 sim_struct.sim_setting.t_step_min = 1e-8;
+
+% sim_struct.sim_param.beta_max = 3;
+% sim_struct.sim_env.compression_ratio_max_k = sim_struct.sim_param.beta_max * ones(K, 1);
+% sim_struct.sim_param.compression_alg_const = 3;
 
 variation_max = 16;
 min_bandwidth = 100;
@@ -95,7 +99,9 @@ base_path_two = fullfile("results", "plots_globecom", file_name);
 gen_output_folder(base_path_two)
 
 fig_T_over_bandwidth = figure(1);
-times_plot = [avg_utility_leader_over_bandwidth(:, calc_schemes)];
+clf
+
+times_plot = avg_utility_leader_over_bandwidth(:, calc_schemes);
 
 hold on
 grid on
