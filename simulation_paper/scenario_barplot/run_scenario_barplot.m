@@ -1,5 +1,5 @@
 clear
-close all
+% close all
 
 K = 4;
 rng(2, 'twister')
@@ -7,7 +7,7 @@ rng(2, 'twister')
 % Load the system structures
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 500;
+sim_struct.sim_setting.MC_max = 50;
 
 num_scenarios = 4;
 Y_beta = zeros(num_scenarios, K);
@@ -26,7 +26,12 @@ parfor var_iter = 1:num_scenarios
                 var_iter, num_scenarios);
     
     if var_iter == 2
-        sim_struct_local.sim_env.Data_k = sim_struct_local.sim_env.Data_k .* ratios_k;
+        sim_struct_local.sim_env.num_source_symbols_k = ...
+            sim_struct_local.sim_env.num_source_symbols_k .* ratios_k;
+        sim_struct_local.sim_env.Data_k = get_data_k(K, sim_struct_local.sim_env.std_source_k, ...
+            sim_struct_local.sim_env.num_source_symbols_k);
+
+        % sim_struct_local.sim_env.Data_k = sim_struct_local.sim_env.Data_k .* ratios_k;
     elseif var_iter == 3
         sim_struct_local.sim_env.P_kmax = sim_struct_local.sim_env.P_kmax .*  ratios_k;
     elseif var_iter == 4
@@ -53,6 +58,8 @@ file_name_barplot = 'scenario_barplot';
 
 base_path = fullfile("results", "scenario_barplot");
 gen_output_folder(base_path)
+base_path_two = fullfile("results", "plots_globecom");
+gen_output_folder(base_path_two)
 
 set(groot,'defaultAxesTickLabelInterpreter','latex'); 
 set(groot,'defaulttextinterpreter','latex');
@@ -62,26 +69,29 @@ set(groot,'defaultLegendInterpreter','latex');
 set(groot, 'DefaultAxesFontSize', 12)
 
 text_barplot = {'$\begin{array}{c}\mathrm{Default} \\ \mathrm{scenario}\end{array}$', ...
-                '$\begin{array}{c}\mathrm{Scenario} \\ \mathrm{fixed}~f^\mathrm{DT}_k \end{array}$', ...
-                '$\begin{array}{c}\mathrm{Scenario} \\ \mathrm{fixed}~b_k\end{array}$', ...
-                '$\begin{array}{c}\mathrm{Scenario~fixed} \\ f^\mathrm{DT}_k~\mathrm{and}~b_k \end{array}$'};
+                '$\begin{array}{c}\mathrm{Scenario}\colon \\ \mathrm{varied}~ D_k \end{array}$', ...
+                '$\begin{array}{c}\mathrm{Scenario}\colon \\ \mathrm{varied}~ p_k \end{array}$', ...
+                '$\begin{array}{c}\mathrm{Scenario}\colon \\ \mathrm{varied}~ f^\mathrm{S}_k \end{array}$'};
 X = categorical(text_barplot);
 X = reordercats(X,text_barplot);
 
-fig_bar_plot = figure();
+fig_bar_plot = figure(1);
+clf
 
 subplot(2,1,2)
     
     b_beta = bar(X,Y_beta);
     hold on
 
-    base_y = 1.55;
+    ylim_beta = ceil(max(Y_beta(:))*1.35);
+    
+    base_y = max(Y_beta);
 
     offset_x_in = 0.08;
     offset_x_out = 0.075;
-    offset_y_in = 0.1;
-    offset_y_out = 0.025;
-    line_off_set_y = 0.02;
+    offset_y_in = ylim_beta * 0.1;
+    offset_y_out = ylim_beta * 0.025;
+    line_off_set_y = ylim_beta * 0.02;
     points_offset_x = [- offset_x_out, - offset_x_in, offset_x_in, offset_x_out];
     points_offset_y = [offset_y_out, offset_y_in, offset_y_in, offset_y_out];
 
@@ -95,7 +105,7 @@ subplot(2,1,2)
     end
 
     grid on
-    ylim([1 2])
+    ylim([1 ylim_beta])
     lgd_1 = legend('$\beta_1$', '$\beta_2$', '$\beta_3$', '$\beta_4$', 'Location', 'northwest');
     colororder('reef')
     set(lgd_1, 'FontSize', 12);
@@ -115,13 +125,14 @@ subplot(2,1,1)
     grid on
     hold on
     
-    bar_id = (1:4) + 5;
+    ylim_time = ceil(max(sum(T_stacked, 2))*1.25);
     
+    bar_id = (1:4) + 5;
     offset_x_in = 0.25;
     offset_x_out = 0.25;
-    offset_y_in = 7;
-    offset_y_out = 3;
-    line_off_set_y = 0.5;
+    offset_y_in = ylim_time * 0.14;
+    offset_y_out = ylim_time * 0.06;
+    line_off_set_y = ylim_time * 0.01;
 
     points_offset_x = [- offset_x_out, - offset_x_in, offset_x_in, offset_x_out];
     points_offset_y = [offset_y_out, offset_y_in, offset_y_in, offset_y_out];
@@ -146,13 +157,16 @@ subplot(2,1,1)
     lgd_2.Location = 'northwest';
     set(lgd_2, 'FontSize', 12);
     % lgd_2.Position(4) = 0.16;
-    ylim([0 50])
+    ylim([0 ylim_time])
 
 fontsize(fig_bar_plot, scale=1.2)
-fig_bar_plot.Position = [100 100 800 700];
+fig_bar_plot.Position(3:4) = [800 700];
 
 saveas(gcf, fullfile(base_path, [file_name_barplot, '.png']))
 saveas(gcf, fullfile(base_path, file_name_barplot), 'epsc')
+exportgraphics(gcf, fullfile(base_path, [file_name_barplot, '.pdf']))
+exportgraphics(gcf, fullfile(base_path_two, [file_name_barplot, '.pdf']))
+
 savefig(fullfile(base_path, file_name_barplot))
 
 %% Save the workspace 

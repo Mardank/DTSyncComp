@@ -59,7 +59,7 @@ cvx_begin
     variable T_total
 
 	% === Objective Function ===
-	minimize(T_total + sim_param.scaling_time_distortion*distortion_measure)
+	minimize(T_total + sim_param.scaling_time_distortion * distortion_measure)
 
 	% === Optimization Constraints ===
 	subject to

@@ -2,12 +2,12 @@
 close all
 clear
 
-% rng(2, 'twister')
+rng(2, 'twister')
 
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 2;
+sim_struct.sim_setting.MC_max = 25;
 sim_struct.sim_setting.t_step_min = 1e-8;
 
 % sim_struct.sim_param.beta_max = 3;

@@ -2,19 +2,19 @@
 close all
 clear
 
-rng(46, 'twister')
+rng(2, 'twister')
 
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 25;
+sim_struct.sim_setting.MC_max = 2;
 sim_struct.sim_setting.t_step_min = 1e-8;
-sim_struct.sim_param.lambda_init_const = 0.5;
+% sim_struct.sim_param.lambda_init_const = 0.5;
 
 % max compression ratio range 
-variation_max = 32;
+variation_max = 24;
 min_compratio = 1;
-max_compratio = 32;
+max_compratio = 24;
 range_compratio_max = linspace(min_compratio, max_compratio, variation_max);
 
 default_compratio_max_k = sim_struct.sim_env.compression_ratio_max_k;
@@ -146,7 +146,7 @@ grid on
 hold on
 box on
 
-ylim([0, ceil(max(avg_compratio_over_compratio_max(:)) * 10)/10])
+ylim([0, ceil(max(avg_compratio_over_compratio_max(:)))])
 
 h = gobjects(length(calc_schemes), 1);
 fontsize(fig_compratio_over_compratio_max, scale=1.5)

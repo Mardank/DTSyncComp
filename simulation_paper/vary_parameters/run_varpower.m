@@ -1,14 +1,16 @@
 
-close all
+% close all
 clear
 
-% rng(2, 'twister')
+rng(2, 'twister')
 
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 25;
+sim_struct.sim_setting.MC_max = 50;
 sim_struct.sim_setting.t_step_min = 1e-8;
+
+sim_struct.sim_param.B = sim_struct.sim_param.B/100;
 
 variation_max = 16;
 min_power = 2;
@@ -87,7 +89,7 @@ set(groot,'defaultLegendInterpreter','latex');
 
 %% Plot the avg. completion time over the transmit power 
 file_name_power = 'var_power';
-plot_schemes = [1, 2, 3, 4, 5];
+plot_schemes = [1, 2, 3, 4];
 
 base_path = fullfile("results", "vary_parameters", file_name_power);
 gen_output_folder(base_path)
@@ -95,6 +97,8 @@ base_path_two = fullfile("results", "plots_globecom", file_name_power);
 gen_output_folder(base_path_two)
 
 fig_T_over_power = figure(1);
+clf
+
 times_plot = [avg_utility_leader_over_power(:, calc_schemes)];
 
 hold on
@@ -104,7 +108,7 @@ box on
 h = gobjects(length(plot_schemes), 1);
 map_plotting = [1 2 3 4 6 5];
 
-for lines_iter = calc_schemes % [2 4 5 6 1 3]
+for lines_iter = plot_schemes % [2 4 5 6 1 3]
     h(lines_iter) = semilogy(range_power, times_plot(:, lines_iter), ...
         "Color", color_lines(map_plotting(lines_iter)), ...
         "Marker", marker_lines(map_plotting(lines_iter)), ...
@@ -133,9 +137,11 @@ savefig(fullfile(base_path, file_name_power))
 
 %% Plot the avg. compression ratio over the transmit power 
 file_name_compratio = 'var_power_compratio';
-plot_schemes = [1, 2, 3, 4, 5];
+plot_schemes = [1, 2, 3, 4];
 
 fig_compratio_over_power = figure(2);
+clf 
+
 compratio_plot = [mean(avg_compratio_over_power(:, calc_schemes, :), 3)];
 
 xlabel("transmit power $p_k$ [W]")
