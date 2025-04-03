@@ -11,6 +11,8 @@ sim_struct.sim_setting.MC_max = 2;
 sim_struct.sim_setting.t_step_min = 1e-8;
 % sim_struct.sim_param.lambda_init_const = 0.5;
 
+sim_struct.sim_param.B = sim_struct.sim_param.B/100;
+
 % max compression ratio range 
 variation_max = 24;
 min_compratio = 1;

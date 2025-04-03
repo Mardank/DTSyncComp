@@ -7,7 +7,7 @@ rng(2, 'twister')
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 25;
+sim_struct.sim_setting.MC_max = 250;
 sim_struct.sim_setting.t_step_min = 1e-8;
 
 % sim_struct.sim_param.beta_max = 3;
@@ -25,8 +25,7 @@ default_P_kmax = sim_struct.sim_env.P_kmax;
 list_schemes = ["ps", "bs1", "bs2", "bs3", "wc", "centr"];
 num_schemes = length(list_schemes);
 
-calc_schemes = [1, 2, 3, 4, 5];
-% calc_schemes = [1, 2, 3, 4, 5, 6];
+calc_schemes = [1, 2, 3, 4];
 
 avg_T_over_bandwidth_stackelberg = zeros(variation_max, num_schemes);
 avg_distortion_over_bandwidth = zeros(variation_max, num_schemes);
@@ -138,7 +137,7 @@ savefig(fullfile(base_path, file_name))
 
 %% Plot the avg. compression ratio over the bandwidth
 file_name_compratio = 'var_bandwidth_compratio';
-plot_schemes = [1, 2, 3, 4, 5];
+plot_schemes = [1, 2, 3, 4];
 
 fig_compratio_over_bandwidth = figure(2);
 compratio_plot = [mean(avg_compratio_over_bandwidth(:, calc_schemes, :), 3)];

@@ -1,15 +1,15 @@
-function [outputArg1,outputArg2] = get_GUpos(sim_param,BS_pos)
+function GU_pos_out = gen_GU_pos_mc(sim_param, BS_pos, K, N)
 %GET_GUPOS Summary of this function goes here
 %   Detailed explanation goes here
 
 % Parameters
 area_size = sim_param.length_flying_square;
-min_distance = 100;
-num_points = 3e5;
-center_point = [50, 50];
+min_distance = 300;
+num_points = K*N;
+center_point = BS_pos(1:2).';
 
 % Oversample: generate more points to ensure we get enough valid ones
-oversample_factor = 5; % Increase if not enough valid points
+oversample_factor = 2; % Increase if not enough valid points
 batch_size = num_points * oversample_factor;
 
 % Generate random points
@@ -27,7 +27,7 @@ if size(valid_points, 1) < num_points
 end
 
 % Take the first 1000 valid points
-points = valid_points(1:num_points, :);
+GU_pos_out = reshape(valid_points(1:num_points, :), [N, K, 2]);
 
 end
 

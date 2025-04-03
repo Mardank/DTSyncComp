@@ -1,5 +1,5 @@
 
-% close all
+close all
 clear
 
 rng(2, 'twister')
@@ -7,7 +7,7 @@ rng(2, 'twister')
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 50;
+sim_struct.sim_setting.MC_max = 250;
 sim_struct.sim_setting.t_step_min = 1e-8;
 
 sim_struct.sim_param.B = sim_struct.sim_param.B/100;
@@ -23,8 +23,7 @@ default_P_kmax = sim_struct.sim_env.P_kmax;
 list_schemes = ["ps", "bs1", "bs2", "bs3", "wc", "centr"];
 num_schemes = length(list_schemes);
 
-calc_schemes = [1, 2, 3, 4, 5];
-% calc_schemes = [1, 2, 3, 4, 5, 6];
+calc_schemes = [1, 2, 3, 4];
 
 avg_T_over_power_stackelberg = zeros(variation_max, num_schemes);
 avg_distortion_over_power = zeros(variation_max, num_schemes);

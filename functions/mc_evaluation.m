@@ -12,6 +12,7 @@ function res_out = mc_evaluation(sim_struct)
 
     T_total_stackelberg = zeros(MC_max, 1);
     mean_T_total_stackelberg = zeros(MC_max, 1);
+    
     distortion_measure_stackelberg = zeros(MC_max, 1);
     utility_leader_stackelberg = zeros(MC_max, 1);
     
@@ -29,7 +30,8 @@ function res_out = mc_evaluation(sim_struct)
     end 
 
     mc_iter = 1;
-    
+
+    sim_struct.sim_env.GU_pos = get_GU_pos_mc(sim_struct, mc_iter);
     [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_channel_mc(sim_struct, mc_iter);
 
     while mc_iter <= MC_max
