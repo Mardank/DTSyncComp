@@ -38,11 +38,6 @@ avg_T_comp_over_bandwidth = zeros(variation_max, num_schemes, K);
 avg_T_trans_over_bandwidth = zeros(variation_max, num_schemes, K);
 avg_T_proc_over_bandwidth = zeros(variation_max, num_schemes, K);
 
-legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', ...
-                  'fixed $f_k^\mathrm{DT}$ and $b_k$', 'no compression $(\beta_k = 1)$', 'centralized solution'};
-added_legend = cell(1, length(calc_schemes));
-
-
 %% iterate over the parameter
 parfor var_iter = 1:variation_max
     sim_struct_local = sim_struct;
@@ -78,6 +73,11 @@ parfor var_iter = 1:variation_max
 
 end
 
+%% iterate over the parameter
+legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', ...
+                  'fixed $f_k^\mathrm{DT}$ and $b_k$', 'no compression $(\beta_k = 1)$', 'centralized solution'};
+added_legend = cell(1, length(calc_schemes));
+
 for schemes_iter = 1:length(calc_schemes)
     added_legend{schemes_iter} = cell2mat(legend_schemes(calc_schemes(schemes_iter)));
 end
@@ -86,16 +86,18 @@ set(groot,'defaultAxesTickLabelInterpreter','latex');
 set(groot,'defaulttextinterpreter','latex');
 set(groot,'defaultLegendInterpreter','latex');
 
+base_folder_name = 'var_bandwidth';
+
+base_path = fullfile("results", "vary_parameters", base_folder_name);
+gen_output_folder(base_path)
+base_path_two = fullfile("results", "plots_globecom", base_folder_name);
+gen_output_folder(base_path_two)
+
 [color_lines, marker_lines, style_lines] = load_line_setting();
 
 %% Plot the avg. completion time over the bandwidth
 file_name = 'var_bandwidth';
 plot_schemes = [1, 2, 3, 4];
-
-base_path = fullfile("results", "vary_parameters", file_name);
-gen_output_folder(base_path)
-base_path_two = fullfile("results", "plots_globecom", file_name);
-gen_output_folder(base_path_two)
 
 fig_T_over_bandwidth = figure(1);
 clf
@@ -128,12 +130,10 @@ ylabel("cost of the leader")
 xscale log
 % yscale log 
 
-saveas(gcf, fullfile(base_path, [file_name, '.png']))
-saveas(gcf, fullfile(base_path, file_name), 'epsc')
-exportgraphics(gcf, fullfile(base_path, [file_name, '.pdf']))
-exportgraphics(gcf, fullfile(base_path_two, [file_name, '.pdf']))
-
-savefig(fullfile(base_path, file_name))
+save_figure(fig_T_over_bandwidth, ...
+    base_path, file_name)
+save_figure_globecom_folder(fig_T_over_bandwidth, ...
+    base_path_two, file_name)
 
 %% Plot the avg. compression ratio over the bandwidth
 file_name_compratio = 'var_bandwidth_compratio';
@@ -165,12 +165,10 @@ lgd = legend(h, 'Location', 'best', 'FontSize', 14);
 lgd.Position(2) = lgd.Position(2) + 0.08;
 xscale log
 
-saveas(gcf, fullfile(base_path, [file_name_compratio, '.png']))
-saveas(gcf, fullfile(base_path, file_name_compratio), 'epsc')
-exportgraphics(gcf, fullfile(base_path, [file_name_compratio, '.pdf']))
-exportgraphics(gcf, fullfile(base_path_two, [file_name_compratio, '.pdf']))
-
-savefig(fullfile(base_path, file_name_compratio))
+save_figure(fig_compratio_over_bandwidth, ...
+    base_path, file_name_compratio)
+save_figure_globecom_folder(fig_compratio_over_bandwidth, ...
+    base_path_two, file_name_compratio)
 
 %% Completion time versus distortion
 file_name_distortion = 'var_time_distortion_bandwidth';
@@ -188,11 +186,8 @@ legend('distorion', 'completion time', 'time + distortion')
 
 fontsize(fig_time_distortion_bandwidth, scale=1.2)
 
-saveas(gcf, fullfile(base_path, [file_name_distortion, '.png']))
-saveas(gcf, fullfile(base_path, file_name_distortion), 'epsc')
-exportgraphics(gcf, fullfile(base_path, [file_name_distortion, '.pdf']))
-
-savefig(fullfile(base_path, file_name_distortion))
+save_figure(fig_time_distortion_bandwidth, ...
+    base_path, file_name_distortion)
 
 %% Save the workspace
 save(fullfile(base_path, [file_name, '.mat']))

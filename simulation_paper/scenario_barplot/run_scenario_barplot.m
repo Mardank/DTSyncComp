@@ -164,12 +164,10 @@ subplot(2,1,1)
 fontsize(fig_bar_plot, scale=1.2)
 fig_bar_plot.Position(3:4) = [800 700];
 
-saveas(gcf, fullfile(base_path, [file_name_barplot, '.png']))
-saveas(gcf, fullfile(base_path, file_name_barplot), 'epsc')
-exportgraphics(gcf, fullfile(base_path, [file_name_barplot, '.pdf']))
-exportgraphics(gcf, fullfile(base_path_two, [file_name_barplot, '.pdf']))
-
-savefig(fullfile(base_path, file_name_barplot))
+save_figure(fig_bar_plot, ...
+    base_path, file_name_barplot)
+save_figure_globecom_folder(fig_bar_plot, ...
+    base_path_two, file_name_barplot)
 
 %% Save the workspace 
 save(fullfile(base_path, [file_name_barplot, '.mat']))

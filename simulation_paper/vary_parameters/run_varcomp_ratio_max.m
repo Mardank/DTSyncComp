@@ -7,7 +7,7 @@ rng(2, 'twister')
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 2;
+sim_struct.sim_setting.MC_max = 250;
 sim_struct.sim_setting.t_step_min = 1e-8;
 % sim_struct.sim_param.lambda_init_const = 0.5;
 
@@ -40,10 +40,6 @@ avg_T_comp_over_compratio_max = zeros(variation_max, num_schemes, K);
 avg_T_trans_over_compratio_max = zeros(variation_max, num_schemes, K);
 avg_T_proc_over_compratio_max = zeros(variation_max, num_schemes, K);
 
-legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', ...
-                  'fixed $f_k^\mathrm{DT}$ and $b_k$', 'no compression $(\beta_k = 1)$', 'centralized solution'};
-added_legend = cell(1, length(calc_schemes));
-
 %% iterate over the parameter
 parfor var_iter = 1:variation_max
     sim_struct_local = sim_struct;
@@ -52,7 +48,7 @@ parfor var_iter = 1:variation_max
     % Set the maximum compression ratio
     sim_struct_local.sim_env.compression_ratio_max_k = range_compratio_max(var_iter) * ones(K, 1);
 
-    % Vary over the baseline schemes
+    % Vary over the baeline schemes
     bs_index = 1;
     for bs_iter = calc_schemes
         sim_struct_local.status_string = sprintf('\tVarBeta: iter = %.f/%.f, schemes = %.f/%.f', ...
@@ -78,6 +74,11 @@ parfor var_iter = 1:variation_max
     end
 end
 
+%% Init plotting phase
+legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', ...
+                  'fixed $f_k^\mathrm{DT}$ and $b_k$', 'no compression $(\beta_k = 1)$', 'centralized solution'};
+added_legend = cell(1, length(calc_schemes));
+
 for schemes_iter = 1:length(calc_schemes)
     added_legend{schemes_iter} = cell2mat(legend_schemes(calc_schemes(schemes_iter)));
 end
@@ -88,13 +89,15 @@ set(groot,'defaultLegendInterpreter','latex');
 
 [color_lines, marker_lines, style_lines] = load_line_setting();
 
-%% Plot the avg. completion time over the max compratio
-file_name = 'var_compratio_max';
+base_folder_name = 'var_compratio_max';
 
-base_path = fullfile("results", "vary_parameters", file_name);
+base_path = fullfile("results", "vary_parameters", base_folder_name);
 gen_output_folder(base_path)
 base_path_two = fullfile("results", "plots_globecom", "var_max_compratio");
 gen_output_folder(base_path_two)
+
+%% Plot the avg. completion time over the max compratio
+file_name = 'var_compratio_max';
 
 fig_T_over_compratio_max = figure(1);
 clf
@@ -126,12 +129,10 @@ lgd.Position(2) = lgd.Position(2) + 0.05;
 xlabel("max compression ratio $\beta^\mathrm{max}$")
 ylabel("cost of the leader")
 
-saveas(gcf, fullfile(base_path, [file_name, '.png']))
-saveas(gcf, fullfile(base_path, file_name), 'epsc')
-exportgraphics(gcf, fullfile(base_path, [file_name, '.pdf']))
-exportgraphics(gcf, fullfile(base_path_two, [file_name, '.pdf']))
-
-savefig(fullfile(base_path, file_name))
+save_figure(fig_T_over_compratio_max, ...
+    base_path, file_name)
+save_figure_globecom_folder(fig_T_over_compratio_max, ...
+    base_path_two, file_name)
 
 %% Plot the avg. compression ratio over the max compratio
 file_name_compratio = 'var_compratio_max_compratio';
@@ -167,24 +168,63 @@ fontsize(fig_compratio_over_compratio_max, scale=1.2)
 lgd = legend(h, 'Location', 'southeast', 'FontSize', 14);
 lgd.Position(2) = lgd.Position(2) + 0.025;
 
-saveas(gcf, fullfile(base_path, [file_name_compratio, '.png']))
-saveas(gcf, fullfile(base_path, file_name_compratio), 'epsc')
-exportgraphics(gcf, fullfile(base_path, [file_name_compratio, '.pdf']))
-exportgraphics(gcf, fullfile(base_path_two, [file_name_compratio, '.pdf']))
+save_figure(fig_compratio_over_compratio_max, ...
+    base_path, file_name_compratio)
+save_figure_globecom_folder(fig_compratio_over_compratio_max, ...
+    base_path_two, file_name_compratio)
 
-savefig(fullfile(base_path, file_name_compratio))
+%% Completion time versus distortion two sided
+file_name_distortion_twosided = 'var_time_distortion_two_sided';
+
+fig_time_distortion_twosided = figure(3);
+clf
+
+grid on
+hold on
+box on
+
+plot_id = 1;
+h = gobjects(2, 1);
+
+xlabel("max compression ratio $\beta^\mathrm{max}$")
+
+yyaxis left
+h(1) = plot(range_compratio_max, avg_T_over_compratio_max(:, plot_id), ...
+    "Marker", marker_lines(map_plotting(calc_schemes(plot_id))), ...
+    "LineWidth", 1.25, ...
+    "LineStyle", style_lines(map_plotting(calc_schemes(plot_id))), ...
+    "DisplayName", "$T_k^\mathrm{total}$");
+ylabel("completion time")
+
+yyaxis right
+h(2) = plot(range_compratio_max, avg_distortion_over_compratio_max(:, plot_id), ...
+    "Marker", marker_lines(map_plotting(calc_schemes(plot_id))), ...
+    "LineWidth", 1.25, ...
+    "LineStyle", style_lines(map_plotting(calc_schemes(plot_id))), ...
+    "DisplayName", "$\max_{k} D_k(\beta_k)$");
+ylabel("distortion measure")
+
+fontsize(fig_time_distortion_twosided, scale=1.2)
+lgd = legend(h, 'Location', 'east', 'FontSize', 14);
+
+fig_time_distortion_twosided.Position(3:4) = [750 420];
+
+save_figure(fig_time_distortion_twosided, ...
+    base_path, file_name_distortion_twosided)
+save_figure_globecom_folder(fig_time_distortion_twosided, ...
+    base_path_two, file_name_distortion_twosided)
 
 %% Completion time versus distortion
 file_name_distortion = 'var_time_distortion_max_compratio';
 
-fig_time_distortion_max_compratio = figure(3);
+fig_time_distortion_max_compratio = figure(4);
 clf
 
 alpha = sim_struct.sim_param.scaling_time_distortion;
 
 fontsize(fig_time_distortion_max_compratio, scale=1.5)
 
-plot_id = 2;
+plot_id = 1;
 plot(range_compratio_max, ...
     [alpha .* avg_distortion_over_compratio_max(:, plot_id), ...
         avg_T_over_compratio_max(:, plot_id), ...
@@ -197,7 +237,8 @@ saveas(gcf, fullfile(base_path, [file_name_distortion, '.png']))
 saveas(gcf, fullfile(base_path, file_name_distortion), 'epsc')
 exportgraphics(gcf, fullfile(base_path, [file_name_distortion, '.pdf']))
 
-savefig(fullfile(base_path, file_name_distortion))
+save_figure(fig_time_distortion_max_compratio, ...
+    base_path, file_name_distortion)
 
 %% Save the workspace 
 save(fullfile(base_path, [file_name, '.mat']))
