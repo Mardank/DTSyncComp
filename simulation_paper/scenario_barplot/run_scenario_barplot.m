@@ -7,7 +7,7 @@ rng(2, 'twister')
 % Load the system structures
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 500;
+sim_struct.sim_setting.MC_max = 750;
 sim_struct.sim_setting.t_step_min = 1e-8;
 
 sim_struct.sim_param.B = sim_struct.sim_param.B/100;

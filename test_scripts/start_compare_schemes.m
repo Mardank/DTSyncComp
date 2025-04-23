@@ -11,7 +11,7 @@ sim_struct = get_complete_struct(K);
 
 sim_struct.sim_setting.plot_iter_result = false;
 sim_struct.sim_setting.MC_max = 1;
-sim_struct.sim_param.B = 150;
+sim_struct.sim_param.B = sim_struct.sim_param.B;
 % sim_struct.channel_h_k = load('test_channel.mat').sim_struct.channel_h_k;
 % sim_struct.channel_h_k = ones(K, 1) * mean(sim_struct.channel_h_k)
 % sim_struct.channel_h_k(:,1) = linspace(1 - 1e-2, 1 + 1e-3, 4).';

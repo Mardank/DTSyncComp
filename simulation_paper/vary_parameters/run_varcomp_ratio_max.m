@@ -7,8 +7,8 @@ rng(2, 'twister')
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 250;
-sim_struct.sim_setting.t_step_min = 1e-8;
+sim_struct.sim_setting.MC_max = 20;
+sim_struct.sim_setting.t_step_min = 1e-12;
 % sim_struct.sim_param.lambda_init_const = 0.5;
 
 sim_struct.sim_param.B = sim_struct.sim_param.B/100;
@@ -152,7 +152,6 @@ box on
 ylim([0, ceil(max(avg_compratio_over_compratio_max(:)))])
 
 h = gobjects(length(calc_schemes), 1);
-fontsize(fig_compratio_over_compratio_max, scale=1.5)
 
 for lines_iter = 1:length(calc_schemes)
     h(lines_iter) = plot(range_compratio_max, compratio_plot(:, lines_iter), ...
@@ -163,7 +162,7 @@ for lines_iter = 1:length(calc_schemes)
         "DisplayName", string(added_legend(lines_iter)));
 end
 
-fontsize(fig_compratio_over_compratio_max, scale=1.2)
+fontsize(fig_compratio_over_compratio_max, scale=1.5)
 
 lgd = legend(h, 'Location', 'southeast', 'FontSize', 14);
 lgd.Position(2) = lgd.Position(2) + 0.025;

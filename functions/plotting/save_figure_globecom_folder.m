@@ -5,6 +5,7 @@ function save_figure_globecom_folder(fig, base_path_two, file_name)
 figure(fig);
 
 exportgraphics(gcf, fullfile(base_path_two, [file_name, '.pdf']))
+% saveas(gcf, fullfile(base_path_two, file_name), 'epsc')
 
 end
 

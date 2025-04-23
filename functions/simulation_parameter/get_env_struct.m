@@ -18,8 +18,9 @@ function sim_envoirment_out = get_env_struct(K, sim_param)
 %		- 'h_k', Access channel fading coefficients
 %       - 'current_info_str', String for info about the current sim step
 
+div_scenario = 0.;
 % Maximum transmit power (equal distribution as default)
-P_kmax = ones(K, 1) * sim_param.P_kmax_equal; % Maximum power for each ground user [dB]
+P_kmax = sim_param.P_kmax_equal * linspace(1+div_scenario, 1-div_scenario, K).'; % Maximum power for each ground user [dB]
 
 % Position of the sensors (GU)
 GU_pos = [logspace(log10(0.2), log10(0.8), K); ...
@@ -28,21 +29,21 @@ GU_pos = [logspace(log10(0.2), log10(0.8), K); ...
 
 % GU_pos = [rand(2, K) * sim_param.length_flying_square; zeros(1, K)];
 % ang_K = linspace(-pi/8, pi/8, K);
-% GU_pos = [sim_param.length_flying_square/2 - sim_param.length_flying_square/4 * sin(ang_K); ...
-%         sim_param.length_flying_square/2 - sim_param.length_flying_square/4 * cos(ang_K);...
+% GU_pos = [sim_param.length_flying_square/2 + sim_param.length_flying_square/2 * sin(ang_K); ...
+%         sim_param.length_flying_square/2 + sim_param.length_flying_square/2 * cos(ang_K);...
 %         zeros(1, K)];
 
 % Position of the base-station (GU)
-BS_pos = [500 ; sim_param.length_flying_square/2; 50];
+BS_pos = [500; sim_param.length_flying_square/2; 50];
 % BS_pos = [rand(2, 1) * sim_param.length_flying_square; 0];
 
 % Complexity of for progressing at the DT server
-complexity_k = 1 * 1e4 * ones(K, 1);
+complexity_k = 1 * 1e4 * linspace(1+div_scenario, 1-div_scenario, K).'; %
 
 % Processing freq o the sensor
-compression_freq_k = 20 * 1e4 * ones(K, 1);
+compression_freq_k = 20 * 1e4 * linspace(1-div_scenario, 1+div_scenario, K).';
 
-std_source_k = ones(K, 1) * 20;
+std_source_k = ones(K, 1) * 16;
 num_source_symbols_k = ones(K, 1) * 400;
 
 % Data_k = 4 * 1e3 * ones(K, 1);

@@ -29,16 +29,16 @@ sim_param_out = struct( ...
     'N_0', {db2pow(-90) * 1e-3}, ... % square root of the power spectral density of the channel noise
     'kappa_m', {1e1}, ... % Energy ratio between the NLOS and LOS components
     'pathloss_exp', {2}, ... % Pathloss exponent for LOS communication
-	'B', {1e05}, ... % Total bandwidth for all channels [Hz]
-	'C_DT', {50 * 1e06}, ... % The computing frequency of the DT server
+    'B', {1e05}, ... % Total bandwidth for all channels [Hz]
+    'C_DT', {50 * 1e06}, ... % The computing frequency of the DT server
     'P_kmax_equal', {db2pow(15) * 1e-3}, ... % Maximum power for each user [dB]
-	'beta_max', {50}, ... % Maximum compression ratio
-	'compression_alg_const', {0.25}, ... % Compression constant
-	'length_flying_square', {1.5 * 1e3}, ... % Length of the flying square
+    'beta_max', {50}, ... % Maximum compression ratio
+    'compression_alg_const', {0.25}, ... % Compression constant
+    'length_flying_square', {0.75 * 1e3}, ... % Length of the flying square
     'std_fading', {1}, ... % Standard deviation of the channel
     'dim_lambda_k', {2}, ...
     'lambda_init_const', {0.5}, ...
-    'scaling_time_distortion', {0.25} ...
+    'scaling_time_distortion', {0.15} ...
     );
 
 end

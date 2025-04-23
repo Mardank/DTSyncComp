@@ -1,15 +1,11 @@
 clear
 % close all 
 
-% rng(5,"twister") 
+rng(5,"twister") 
 
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_param.B = 150;
-
-sim_struct.sim_param.beta_max = 3;
-sim_struct.sim_env.compression_ratio_max_k = sim_struct.sim_param.beta_max * ones(K, 1);
-sim_struct.sim_param.compression_alg_const = 3;
 
 
 sim_env = sim_struct.sim_env;
@@ -17,7 +13,7 @@ sim_param = sim_struct.sim_param;
 
 c_k = get_c_k(sim_struct);
 
-sim_struct.baseline_mode = "bs2";
+sim_struct.baseline_mode = "ps";
 res_out = stackelberg_algorithm(sim_struct);
 
 abs(sim_struct.channel_h_k(:,1)).'
@@ -61,7 +57,7 @@ title("Data rate over the bandwidth")
 subplot(2,3,2)
 
 hold off
-range_bandwidth = logspace(-2, log10(sim_struct.sim_param.B), 100);
+range_bandwidth = logspace(-1, log10(sim_struct.sim_param.B), 100);
 rate_k = range_bandwidth .* log2(1 + c_k./range_bandwidth);
 
 T_trans_over_bandwidth = zeros(K, 100);
@@ -97,7 +93,7 @@ b = bar(X_sensor, bandwidth_k);
 ylabel("bandwidth $b_k$")
 b.FaceColor = "#7E2F8E";
 grid on
-ylim([0 700])
+% ylim([0 70])
 title("Allocated bandwidth $b_k$ of sensor $k$")
 
 %% Plot the compression ratio

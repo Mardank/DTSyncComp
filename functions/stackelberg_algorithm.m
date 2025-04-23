@@ -10,6 +10,7 @@ function res_out = stackelberg_algorithm(sim_struct)
     L = sim_struct.sim_setting.L_max;
 
     lambda_init = ones(sim_struct.K, sim_struct.sim_param.dim_lambda_k) * sim_struct.sim_param.lambda_init_const;
+    lambda_init = lambda_init .* (rand(sim_struct.K, sim_struct.sim_param.dim_lambda_k) + 0.5);
     lambda_init(lambda_init == 0) = 1;
     lambda_k = lambda_init .* ones(K, 1);
     

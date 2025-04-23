@@ -5,7 +5,9 @@ function res_out = mc_evaluation(sim_struct)
 %
 %	OUTPUT:
 %   ->
-    
+
+    sim_struct.sim_setting.plot_iter_result = false;
+
     MC_max = sim_struct.sim_setting.MC_max;
 
     iteration_stackelberg = zeros(MC_max, 1);
@@ -27,6 +29,7 @@ function res_out = mc_evaluation(sim_struct)
     if sim_struct.sim_setting.plot_iter_result
         fig_mean_out = figure();
         hold on
+        xlim([0 MC_max])
     end 
 
     mc_iter = 1;
@@ -52,6 +55,11 @@ function res_out = mc_evaluation(sim_struct)
                 end
             end
             
+            if sim_struct.sim_setting.plot_iter_result
+                figure(1)
+                plot(mc_iter, res_out.T_opt, "o")
+            end 
+
             if ~ismember(sim_struct.baseline_mode, ["centr", "wc"])
                 iteration_stackelberg(mc_iter) = res_out.num_iteration;
             end
@@ -72,6 +80,8 @@ function res_out = mc_evaluation(sim_struct)
 
             %% Update the channel
             mc_iter = mc_iter + 1;
+            
+            sim_struct.sim_env.GU_pos = get_GU_pos_mc(sim_struct, mc_iter);
             [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_channel_mc(sim_struct, mc_iter);
     
         catch
