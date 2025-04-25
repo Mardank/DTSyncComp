@@ -5,13 +5,15 @@ clear
 rng(2, 'twister')
 
 K = 4;
-sim_struct = get_complete_struct(K);
+div_scenario = 0.6;
+
+sim_struct = get_complete_struct(K, div_scenario);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 20;
+sim_struct.sim_setting.MC_max = 5;
 sim_struct.sim_setting.t_step_min = 1e-12;
 % sim_struct.sim_param.lambda_init_const = 0.5;
 
-sim_struct.sim_param.B = sim_struct.sim_param.B/100;
+sim_struct.sim_param.B = sim_struct.sim_param.B;
 
 % max compression ratio range 
 variation_max = 24;
@@ -26,7 +28,6 @@ list_schemes = ["ps", "bs1", "bs2", "bs3", "wc", "centr"];
 num_schemes = length(list_schemes);
 
 calc_schemes = [1, 2, 3, 4, 5];
-% calc_schemes = [1, 2, 3, 4, 5, 6];
 
 % Create result range over variation and schemes
 avg_T_over_compratio_max = zeros(variation_max, num_schemes);
@@ -122,9 +123,9 @@ end
 
 fontsize(fig_T_over_compratio_max, scale=1.5)
 
-lgd = legend(h, 'Location', 'east', 'FontSize', 14);
-lgd.Position(2) = 0.375;
-lgd.Position(2) = lgd.Position(2) + 0.05;
+lgd = legend(h, 'Location', 'northeast', 'FontSize', 14);
+% lgd.Position(2) = 0.375;
+% lgd.Position(2) = lgd.Position(2) + 0.05;
 
 xlabel("max compression ratio $\beta^\mathrm{max}$")
 ylabel("cost of the leader")
@@ -165,7 +166,7 @@ end
 fontsize(fig_compratio_over_compratio_max, scale=1.5)
 
 lgd = legend(h, 'Location', 'southeast', 'FontSize', 14);
-lgd.Position(2) = lgd.Position(2) + 0.025;
+lgd.Position(2) = lgd.Position(2) + 0.05;
 
 save_figure(fig_compratio_over_compratio_max, ...
     base_path, file_name_compratio)

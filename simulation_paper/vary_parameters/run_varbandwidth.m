@@ -5,16 +5,18 @@ clear
 rng(2, 'twister')
 
 K = 4;
-sim_struct = get_complete_struct(K);
+div_scenario = 0.0;
+
+sim_struct = get_complete_struct(K, div_scenario);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 10;
+sim_struct.sim_setting.MC_max = 5;
 sim_struct.sim_setting.t_step_min = 1e-12;
 
 sim_struct.sim_param.scaling_time_distortion = 0.04;
 
-variation_max = 8;
+variation_max = 16;
 min_bandwidth = 100;
-max_bandwidth = sim_struct.sim_param.B;
+max_bandwidth = sim_struct.sim_param.B * 100;
 
 range_bandwidth = logspace(log10(min_bandwidth), log10(max_bandwidth), variation_max);
 

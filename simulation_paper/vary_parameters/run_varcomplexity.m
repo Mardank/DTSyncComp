@@ -5,18 +5,20 @@ clear
 rng(2, 'twister')
 
 K = 4;
-sim_struct = get_complete_struct(K);
+div_scenario = 0.0;
+
+sim_struct = get_complete_struct(K, div_scenario);
 sim_struct.sim_setting.plot_iter_result = false;
 sim_struct.sim_setting.MC_max = 10;
 sim_struct.sim_setting.t_step_min = 1e-12;
 
-sim_struct.sim_param.scaling_time_distortion = 0.04;
+sim_struct.sim_param.scaling_time_distortion = 0.03;
 
-sim_struct.sim_param.B = sim_struct.sim_param.B/100;
+sim_struct.sim_param.B = sim_struct.sim_param.B;
 
 variation_max = 16;
-min_complexity = 5 * 1e2;
-max_complexity = 2 * 1e4;
+min_complexity = 1 * 1e2;
+max_complexity = 1 * 1e4;
 range_complexity = logspace(log10(min_complexity), log10(max_complexity), variation_max);
 
 default_P_kmax = sim_struct.sim_env.P_kmax;

@@ -1,4 +1,4 @@
-function sim_complete_out = get_complete_struct(K)
+function sim_complete_out = get_complete_struct(K, div_scenario_in)
 %GET_SIM_STRUCT Summary of this function goes here
 %   INPUT:
 %   -> 
@@ -7,6 +7,8 @@ function sim_complete_out = get_complete_struct(K)
 %   ->
     
     sim_param = get_param_struct();
+    sim_param.div_scenario = div_scenario_in;
+
     sim_env = get_env_struct(K, sim_param);
     sim_setting = get_setting_struct();
 

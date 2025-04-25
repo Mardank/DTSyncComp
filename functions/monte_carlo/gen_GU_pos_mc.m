@@ -4,12 +4,12 @@ function GU_pos_out = gen_GU_pos_mc(sim_param, BS_pos, K, N)
 
 % Parameters
 area_size = sim_param.length_flying_square;
-min_distance = 300;
+min_distance = sim_param.min_distance;
 num_points = K*N;
 center_point = BS_pos(1:2).';
 
 % Oversample: generate more points to ensure we get enough valid ones
-oversample_factor = 2; % Increase if not enough valid points
+oversample_factor = 3; % Increase if not enough valid points
 batch_size = num_points * oversample_factor;
 
 % Generate random points
