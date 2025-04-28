@@ -1,6 +1,6 @@
 clear 
 close all
-run("run_varpower.m")
+run("run_varcomplexity")
 
 clear 
 close all
