@@ -2,7 +2,7 @@
 close all
 clear
 
-rng(2, 'twister')
+rng(4, 'twister')
 
 K = 4;
 div_scenario = 0.0;
@@ -10,8 +10,9 @@ div_scenario = 0.0;
 sim_struct = get_complete_struct(K, div_scenario);
 sim_struct.sim_setting.plot_iter_result = false;
 sim_struct.sim_setting.MC_max = 500;
-sim_struct.sim_setting.t_step_min = 1e-12;
+sim_struct.sim_setting.t_step_min = 1e-15;
 
+sim_struct.sim_param.lambda_init_const = 0.05;
 sim_struct.sim_param.scaling_time_distortion = 0.03;
 
 sim_struct.sim_param.B = sim_struct.sim_param.B;
