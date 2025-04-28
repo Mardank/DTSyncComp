@@ -9,7 +9,7 @@ div_scenario = 0.0;
 
 sim_struct = get_complete_struct(K, div_scenario);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 10;
+sim_struct.sim_setting.MC_max = 500;
 sim_struct.sim_setting.t_step_min = 1e-12;
 
 sim_struct.sim_param.scaling_time_distortion = 0.03;
@@ -122,8 +122,8 @@ for lines_iter = plot_schemes % [2 4 5 6 1 3]
         "DisplayName", string(added_legend(lines_iter)));
 end
 
-% ylim([floor(min(min(avg_utility_leader_over_complexity(:, 1:4))-1)); ...
-%       ceil(max(max(avg_utility_leader_over_complexity(:, 1:4)))  * 0.5)])
+ylim([floor(min(min(avg_utility_leader_over_complexity(:, 1:4)))); ...
+      ceil(max(max(avg_utility_leader_over_complexity(:, 1:4)))) - 2])
 
 fontsize(fig_T_over_complexity, scale=1.5)
 

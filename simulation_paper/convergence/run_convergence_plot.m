@@ -1,20 +1,22 @@
 clear
 
-K = 4;
+rng(5, "twister")
 
-rng(4, "twister")
+K = 4;
+div_scenario = 0.6;
 
 % Load the system structures
-sim_struct = get_complete_struct(K);
+sim_struct = get_complete_struct(K, div_scenario);
 sim_struct.sim_setting.MC_max = 1;
-sim_struct.sim_setting.t_step_min = 1e-9;
-sim_struct.sim_setting.L_max = 499;
-sim_struct.sim_param.lambda_init_const = 0.5;
+sim_struct.sim_setting.t_step_min = 1e-12;
+sim_struct.sim_setting.L_max = 70;
+sim_struct.sim_param.lambda_init_const = 5;
+
 [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_channel_mc(sim_struct, 1);
 
-sim_struct.baseline_mode = "ps";
-sim_struct.sim_env.complexity_k = 50 * ones(K, 1);
-sim_struct.sim_param.B = 1.5 * 1e3;
+sim_struct.baseline_mode = "bs1";
+% sim_struct.sim_env.complexity_k = 50 * ones(K, 1);
+% sim_struct.sim_param.B = 1.5 * 1e3;
 
 res_out = stackelberg_algorithm(sim_struct);
 

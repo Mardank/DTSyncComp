@@ -5,9 +5,9 @@ clear
 rng(5,"twister") 
 
 K = 4;
-sim_struct = get_complete_struct(K);
+div_scenario = 0.6;
 
-% sim_struct.sim_param.B = 1e2;
+sim_struct = get_complete_struct(K, div_scenario);
 
 sim_struct.sim_setting.plot_iter_result = false;
 sim_struct.sim_setting.MC_max = 1;
@@ -21,7 +21,7 @@ abs(sim_struct.channel_h_k(:,1)).'
 list_schemes = ["ps", "bs1", "bs2", "bs3", "centr", "wc"];
 num_schemes = length(list_schemes);
 
-calc_schemes = [1, 2, 3, 4];
+calc_schemes = [2, 3, 4];
 
 num_scenarios = length(calc_schemes);
 Y_beta = zeros(num_scenarios, K);

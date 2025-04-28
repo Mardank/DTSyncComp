@@ -8,8 +8,7 @@ K = 4;
 div_scenario = 0.6;
 
 sim_struct = get_complete_struct(K, div_scenario);
-sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 5;
+sim_struct.sim_setting.MC_max = 500;
 sim_struct.sim_setting.t_step_min = 1e-12;
 % sim_struct.sim_param.lambda_init_const = 0.5;
 
@@ -112,7 +111,7 @@ box on
 h = gobjects(length(calc_schemes), 1);
 map_plotting = [1 2 3 4 6 5];
 
-for lines_iter = 1:length(calc_schemes) % [2 4 5 6 1 3]
+for lines_iter = [2 4 5 1 3]
     h(lines_iter) = plot(range_compratio_max, times_plot(:, lines_iter), ...
         "Color", color_lines(map_plotting(calc_schemes(lines_iter))), ...
         "Marker", marker_lines(map_plotting(calc_schemes(lines_iter))), ...
@@ -195,6 +194,7 @@ h(1) = plot(range_compratio_max, avg_T_over_compratio_max(:, plot_id), ...
     "LineStyle", style_lines(map_plotting(calc_schemes(plot_id))), ...
     "DisplayName", "$T_k^\mathrm{total}$");
 ylabel("completion time")
+% ylim([0, ceil(max(avg_T_over_compratio_max(:, plot_id)))])
 
 yyaxis right
 h(2) = plot(range_compratio_max, avg_distortion_over_compratio_max(:, plot_id), ...
@@ -204,10 +204,11 @@ h(2) = plot(range_compratio_max, avg_distortion_over_compratio_max(:, plot_id), 
     "DisplayName", "$\max_{k} D_k(\beta_k)$");
 ylabel("distortion measure")
 
-fontsize(fig_time_distortion_twosided, scale=1.2)
-lgd = legend(h, 'Location', 'east', 'FontSize', 14);
+fontsize(fig_time_distortion_twosided, scale=1.5)
+lgd = legend(h, 'Location', 'east', 'FontSize', 15);
 
-fig_time_distortion_twosided.Position(3:4) = [750 420];
+
+fig_time_distortion_twosided.Position(3:4) = [560 280];
 
 save_figure(fig_time_distortion_twosided, ...
     base_path, file_name_distortion_twosided)

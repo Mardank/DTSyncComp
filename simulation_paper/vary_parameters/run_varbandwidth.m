@@ -9,10 +9,13 @@ div_scenario = 0.0;
 
 sim_struct = get_complete_struct(K, div_scenario);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 5;
+sim_struct.sim_setting.MC_max = 500;
 sim_struct.sim_setting.t_step_min = 1e-12;
 
-sim_struct.sim_param.scaling_time_distortion = 0.04;
+sim_struct.sim_param.complexity_k_equal = 0.15 * 1e4;
+sim_struct.sim_env = get_env_struct(K, sim_struct.sim_param);
+
+sim_struct.sim_param.scaling_time_distortion = 0.03;
 
 variation_max = 16;
 min_bandwidth = 100;
@@ -111,7 +114,7 @@ box on
 h = gobjects(length(plot_schemes), 1);
 map_plotting = [1 2 3 4 6 5];
 
-for lines_iter = plot_schemes % [2 4 5 6 1 3]
+for lines_iter = [2 4 3 1]
     h(lines_iter) = semilogy(range_bandwidth, times_plot(:, lines_iter), ...
         "Color", color_lines(map_plotting(lines_iter)), ...
         "Marker", marker_lines(map_plotting(lines_iter)), ...
@@ -140,6 +143,7 @@ file_name_compratio = 'var_bandwidth_compratio';
 plot_schemes = [1, 2, 3, 4];
 
 fig_compratio_over_bandwidth = figure(2);
+clf
 compratio_plot = [mean(avg_compratio_over_bandwidth(:, calc_schemes, :), 3)];
 
 xlabel("bandwidth $B$ [Hz]")
@@ -155,7 +159,7 @@ h = gobjects(length(plot_schemes), 1);
 
 fontsize(fig_compratio_over_bandwidth, scale=1.5)
 
-for lines_iter = plot_schemes % [2 4 5 6 1 3]
+for lines_iter = [2 4 3 1]
     h(lines_iter) = plot(range_bandwidth, compratio_plot(:, lines_iter), ...
         'Color', color_lines(map_plotting(lines_iter)), ...
         "Marker", marker_lines(map_plotting(lines_iter)), ...

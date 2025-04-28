@@ -6,12 +6,12 @@ rng(50, 'twister')
 K = 4;
 sim_struct = get_complete_struct(K);
 sim_struct.sim_setting.MC_max = 1;
-sim_struct.sim_setting.t_step_min = 1e-13;
+sim_struct.sim_setting.t_step_min = 1e-12;
 sim_struct.sim_param.lambda_init_const = 0.5;
 
-sim_struct.sim_param.beta_max = 3;
-sim_struct.sim_env.compression_ratio_max_k = sim_struct.sim_param.beta_max * ones(K, 1);
-sim_struct.sim_param.compression_alg_const = 3;
+% sim_struct.sim_param.beta_max = 3;
+% sim_struct.sim_env.compression_ratio_max_k = sim_struct.sim_param.beta_max * ones(K, 1);
+% sim_struct.sim_param.compression_alg_const = 3;
 
 sim_struct.sim_param.B = 150;
 % sim_struct_local.sim_param.B = sim_struct.sim_param.B;

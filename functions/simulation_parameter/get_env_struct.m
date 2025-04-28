@@ -19,7 +19,7 @@ function sim_envoirment_out = get_env_struct(K, sim_param)
 %       - 'current_info_str', String for info about the current sim step
 
 % Maximum transmit power (equal distribution as default)
-P_kmax = sim_param.P_kmax_equal * linspace(1+sim_param.div_scenario, 1-sim_param.div_scenario, K).'; % Maximum power for each ground user [dB]
+P_kmax = sim_param.P_kmax_equal * ones(1, K).'; % Maximum power for each ground user [dB]
 
 % Position of the sensors (GU)
 GU_pos = [logspace(log10(0.2), log10(0.8), K); ...
