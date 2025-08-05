@@ -30,8 +30,7 @@ if sim_struct.sim_setting.fixed_bandwidth_k
     T_transmission_k = func_T_transmission(compression_ratio_k, bandwidth_k, sim_struct);
 end 
 
-rate_compratio_k = get_rate_compressionratio(compression_ratio_k, sim_struct);
-distortion_k = get_distortion_rate_func(rate_compratio_k, sim_struct);
+distortion_k = get_distortion_rate_func(compression_ratio_k, sim_struct);
 distortion_measure = func_distortion_measure(distortion_k, sim_struct);
 
 %% === Transmission time ===

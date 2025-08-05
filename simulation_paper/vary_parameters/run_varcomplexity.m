@@ -13,7 +13,7 @@ sim_struct.sim_setting.MC_max = 500;
 sim_struct.sim_setting.t_step_min = 1e-15;
 
 sim_struct.sim_param.lambda_init_const = 0.05;
-sim_struct.sim_param.scaling_time_distortion = 0.03;
+% sim_struct.sim_param.scaling_time_distortion = 0.03;
 
 sim_struct.sim_param.B = sim_struct.sim_param.B;
 
@@ -123,8 +123,8 @@ for lines_iter = plot_schemes % [2 4 5 6 1 3]
         "DisplayName", string(added_legend(lines_iter)));
 end
 
-ylim([floor(min(min(avg_utility_leader_over_complexity(:, 1:4)))); ...
-      ceil(max(max(avg_utility_leader_over_complexity(:, 1:4)))) - 2])
+ylim([0.75; ...
+      ceil(max(max(avg_utility_leader_over_complexity(:, 1:4)))) - 1])
 
 fontsize(fig_T_over_complexity, scale=1.5)
 

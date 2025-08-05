@@ -19,6 +19,8 @@ variation_max = 24;
 min_compratio = 1;
 max_compratio = 24;
 range_compratio_max = linspace(min_compratio, max_compratio, variation_max);
+range_compratio_max = sort([range_compratio_max, 1.125, 1.25, 1.375, 1.5, 1.75, 2.5]);
+variation_max = length(range_compratio_max);
 
 default_compratio_max_k = sim_struct.sim_env.compression_ratio_max_k;
 

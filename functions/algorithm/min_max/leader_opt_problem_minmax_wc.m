@@ -17,8 +17,7 @@ compression_ratio_k = compression_ratio_fixed;
 T_compression_k = sim_env.Data_k ./ sim_env.compression_freq_k ...
     .* func_compression_complexity(compression_ratio_k, sim_struct);
 
-rate_compratio_k = get_rate_compressionratio(compression_ratio_k, sim_struct);
-distortion_k = get_distortion_rate_func(rate_compratio_k, sim_struct);
+distortion_k = get_distortion_rate_func(compression_ratio_k, sim_struct);
 distortion_measure = func_distortion_measure(distortion_k, sim_struct);
 
 %% === Transmission time ===
@@ -85,7 +84,7 @@ T_transmission_k = func_T_transmission(compression_ratio_k, bandwidth_k, sim_str
 T_processing_k = func_T_processing(processing_freq_server_k, sim_struct);
 
 T_out = max(T_compression_k + T_transmission_k + T_processing_k);
-utility_leader= T_out +  + sim_param.scaling_time_distortion*distortion_measure;
+utility_leader= T_out + sim_param.scaling_time_distortion*distortion_measure;
 
 result_leader = struct( ...
     'rate_k', rate_k, ...

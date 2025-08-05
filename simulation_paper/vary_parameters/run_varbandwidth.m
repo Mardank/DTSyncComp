@@ -15,7 +15,7 @@ sim_struct.sim_setting.t_step_min = 1e-12;
 sim_struct.sim_param.complexity_k_equal = 0.15 * 1e4;
 sim_struct.sim_env = get_env_struct(K, sim_struct.sim_param);
 
-sim_struct.sim_param.scaling_time_distortion = 0.03;
+sim_struct.sim_param.scaling_time_distortion = 2;
 
 variation_max = 16;
 min_bandwidth = 100;
