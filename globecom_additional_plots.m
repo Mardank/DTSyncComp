@@ -31,7 +31,7 @@ fig_T_over_complexity_bandwidth = figure(1);
 clf
 
 subplot(1,2,1)
-load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_parameters\var_complexity\var_complexity_50.mat', ...
+load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_parameters\var_complexity\var_complexity_500_new.mat', ...
     'avg_utility_leader_over_complexity', 'range_complexity')
 
 
@@ -67,7 +67,7 @@ xscale log
 %
 subplot(1,2,2)
 
-load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_parameters\var_bandwidth\var_bandwidth_50.mat', ...
+load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_parameters\var_bandwidth\var_bandwidth_500_new.mat', ...
     'avg_utility_leader_over_bandwidth', 'range_bandwidth')
 
 times_plot = avg_utility_leader_over_bandwidth(:, calc_schemes);
@@ -112,7 +112,7 @@ save_figure_globecom_folder(fig_T_over_complexity_bandwidth, ...
 
 %% Completion time versus distortion two sided
 
-load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_parameters\var_compratio_max\var_compratio_max_50.mat', ...
+load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_parameters\var_compratio_max\var_compratio_max_500_new.mat', ...
     'avg_T_over_compratio_max', 'avg_distortion_over_compratio_max','range_compratio_max')
 
 base_folder_name_complexity = 'var_compratio_max';
@@ -175,7 +175,7 @@ save_figure_globecom_folder(fig_time_distortion_twosided, ...
 
 %% Plot the avg. completion time over the max compratio
 
-load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_parameters\var_compratio_max\var_compratio_max_50.mat', ...
+load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_parameters\var_compratio_max\var_compratio_max_500_new.mat', ...
     'avg_utility_leader_over_compratio_max')
 
 base_path = fullfile("results", "vary_parameters", 'var_compratio_max');
@@ -213,7 +213,7 @@ for lines_iter = [5 2 3 4 1]
         "DisplayName", string(added_legend(lines_iter)));
 end
 
-ylim([8 20])
+ylim([8 22])
 fontsize(fig_T_over_compratio_max, scale=1.5)
 
 lgd = legend(h, 'Location', 'northeast', 'FontSize', 14);
@@ -230,7 +230,7 @@ save_figure_globecom_folder(fig_T_over_compratio_max, ...
 %% Plot the avg. compression ratio over the max compratio
 file_name_compratio = 'var_compratio_max_compratio';
 
-load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_parameters\var_compratio_max\var_compratio_max_50.mat', ...
+load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_parameters\var_compratio_max\var_compratio_max_500_new.mat', ...
     'avg_compratio_over_compratio_max')
 
 fig_compratio_over_compratio_max = figure(4);
