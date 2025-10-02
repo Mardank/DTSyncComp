@@ -56,12 +56,12 @@ end
 
 xlim([1.75*1e2 1 * 1e4])
 ylim([floor(min(min(avg_utility_leader_over_complexity(:, 1:4)*2)))/2; ...
-      ceil(max(max(avg_utility_leader_over_complexity(:, 1:4)))) - 2])
+      ceil(max(max(avg_utility_leader_over_complexity(:, 1:4)))) - 2.5])
 
 legend(h_complexity, 'Location', 'northwest', 'FontSize', 9)
 
 xlabel("complexity $c_k$ [cycles/bit]")
-ylabel("cost of the leader")
+ylabel("cost of the leader $U^\mathrm{l}$")
 xscale log 
 
 %
@@ -98,7 +98,7 @@ fontsize(fig_T_over_complexity_bandwidth, scale=1.5)
 
 
 xlabel("bandwidth $B$ [Hz]")
-ylabel("cost of the leader")
+ylabel("cost of the leader $U^\mathrm{l}$")
 
 fig_T_over_complexity_bandwidth.Position(3:4) = [530 340] * 1.4;
 
@@ -220,7 +220,7 @@ lgd = legend(h, 'Location', 'northeast', 'FontSize', 14);
 lgd.Position(2) = lgd.Position(2) - 0.07;
 
 xlabel("max compression ratio $\beta^\mathrm{max}$")
-ylabel("cost of the leader")
+ylabel("cost of the leader $U^\mathrm{l}$")
 
 save_figure(fig_T_over_compratio_max, ...
     base_path, file_name)
@@ -239,7 +239,7 @@ clf
 compratio_plot = [mean(avg_compratio_over_compratio_max(:, calc_schemes, :), 3)];
 
 xlabel("max compression ratio $\beta^\mathrm{max}$")
-ylabel("average compression ratio")
+ylabel("average compression ratio $\bar{\beta}$")
 
 grid on
 hold on

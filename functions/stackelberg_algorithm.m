@@ -46,6 +46,8 @@ function res_out = stackelberg_algorithm(sim_struct)
         elseif sim_struct.baseline_mode == "centr"
             result_leader = centralized_problem_minmax(sim_struct);
 
+            distortion_measure_l(l_iter) = result_leader.distortion_measure;
+            utility_leader_l(l_iter) = result_leader.utility_leader;
             break
         elseif sim_struct.baseline_mode == "wc"
             compression_ratio_fixed = ones(K, 1);

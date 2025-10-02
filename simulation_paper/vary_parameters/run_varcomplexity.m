@@ -4,12 +4,12 @@ clear
 
 rng(4, 'twister')
 
-K = 4;
+K = 16;
 div_scenario = 0.0;
 
 sim_struct = get_complete_struct(K, div_scenario);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 500;
+sim_struct.sim_setting.MC_max = 5;
 sim_struct.sim_setting.t_step_min = 1e-15;
 
 sim_struct.sim_param.lambda_init_const = 0.05;
@@ -27,7 +27,7 @@ default_P_kmax = sim_struct.sim_env.P_kmax;
 list_schemes = ["ps", "bs1", "bs2", "bs3", "wc", "centr"];
 num_schemes = length(list_schemes);
 
-calc_schemes = [1, 2, 3, 4];
+calc_schemes = [1, 2, 3, 4, 6];
 
 avg_T_over_complexity_stackelberg = zeros(variation_max, num_schemes);
 avg_distortion_over_complexity = zeros(variation_max, num_schemes);
@@ -81,15 +81,13 @@ legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', .
                   'fixed $f_k^\mathrm{DT}$ and $b_k$', 'no compression $(\beta_k = 1)$', 'centralized solution'};
 added_legend = cell(1, length(calc_schemes));
 
-for schemes_iter = 1:length(calc_schemes)
-    added_legend{schemes_iter} = cell2mat(legend_schemes(calc_schemes(schemes_iter)));
+for schemes_iter = 1:6
+    added_legend{schemes_iter} = cell2mat(legend_schemes(schemes_iter));
 end
 
 set(groot,'defaultAxesTickLabelInterpreter','latex'); 
 set(groot,'defaulttextinterpreter','latex');
 set(groot,'defaultLegendInterpreter','latex');
-
-[color_lines, marker_lines, style_lines] = load_line_setting();
 
 base_folder_name_complexity = 'var_complexity';
 
@@ -98,9 +96,11 @@ gen_output_folder(base_path)
 base_path_two = fullfile("results", "plots_globecom", base_folder_name_complexity);
 gen_output_folder(base_path_two)
 
+[color_lines, marker_lines, style_lines] = load_line_setting();
+
 %% Plot the avg. completion time over the transmit complexity 
 file_name_complexity = 'var_complexity';
-plot_schemes = [1, 2, 3, 4];
+plot_schemes = calc_schemes;
 
 fig_T_over_complexity = figure(1);
 clf
@@ -114,12 +114,12 @@ box on
 h = gobjects(length(plot_schemes), 1);
 map_plotting = [1 2 3 4 6 5];
 
-for lines_iter = plot_schemes % [2 4 5 6 1 3]
+for lines_iter = 1:length(plot_schemes) % [2 4 5 6 1 3]
     h(lines_iter) = plot(range_complexity, times_plot(:, lines_iter), ...
-        "Color", color_lines(map_plotting(lines_iter)), ...
-        "Marker", marker_lines(map_plotting(lines_iter)), ...
+        "Color", color_lines(lines_iter), ...
+        "Marker", marker_lines(lines_iter), ...
         "LineWidth", 1.5, ...
-        "LineStyle", style_lines(map_plotting(lines_iter)), ...
+        "LineStyle", style_lines(lines_iter), ...
         "DisplayName", string(added_legend(lines_iter)));
 end
 
@@ -141,7 +141,7 @@ save_figure_globecom_folder(fig_T_over_complexity, ...
 
 %% Plot the avg. compression ratio over the transmit complexity 
 file_name_compratio = 'var_complexity_compratio';
-plot_schemes = [1, 2, 3, 4];
+plot_schemes = calc_schemes;
 
 fig_compratio_over_complexity = figure(2);
 clf 
@@ -162,12 +162,12 @@ h = gobjects(length(plot_schemes), 1);
 
 fontsize(fig_compratio_over_complexity, scale=1.5)
 
-for lines_iter = plot_schemes
+for lines_iter = 1:length(plot_schemes)
     h(lines_iter) = plot(range_complexity, compratio_plot(:, lines_iter), ...
-        "Color", color_lines(map_plotting(lines_iter)), ...
-        "Marker", marker_lines(map_plotting(lines_iter)), ...
+        "Color", color_lines(lines_iter), ...
+        "Marker", marker_lines(lines_iter), ...
         "LineWidth", 1.5, ...
-        "LineStyle", style_lines(map_plotting(lines_iter)), ...
+        "LineStyle", style_lines(lines_iter), ...
         "DisplayName", string(added_legend(lines_iter)));
 end
 

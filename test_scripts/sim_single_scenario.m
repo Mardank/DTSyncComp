@@ -1,10 +1,12 @@
 clear
 
 K = 4;
-% rng(6)
-
+rng(15, 'twister')
 % Load the system structures
-sim_struct = get_complete_struct(K);
+div_scenario = 0.1;
+
+sim_struct = get_complete_struct(K, div_scenario);
+sim_struct.sim_setting.L_max = 30;
 
 sim_struct.sim_env.Data_k = sim_struct.sim_env.Data_k; % .* [0.2; 0.8; 1.2; 1.8];
 sim_struct.sim_env.P_kmax = sim_struct.sim_env.P_kmax; % .* [0.2; 0.8; 1.2; 1.8];
@@ -19,7 +21,3 @@ fprintf('Stackelberg Game:\n\tT_total(l = %d) = %f;\n', res_out.num_iteration, r
 fig_num = 1;
 fig_out = plot_se_results(res_out.T_total_over_l, res_out.bandwidth_k_over_l, ...
     res_out.lambda_k_over_l, res_out.num_iteration, fig_num);
-
-res_alg_centralized = centralized_problem_minmax(sim_struct);
-
-fprintf('Centralized:\n\tT_total = %f;\n', res_alg_centralized.T_opt/K);
