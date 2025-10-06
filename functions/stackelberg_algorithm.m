@@ -1,10 +1,13 @@
 function res_out = stackelberg_algorithm(sim_struct)
-%MU_TRANSMISSION_FOLLOWER Summary of this function goes here
-%   INPUT:
-%   -> 
+%STACKELBERG_ALGORITHM Leader–follower optimization with dual updates
+%   Runs the Stackelberg loop: leader optimizes allocations, followers
+%   induce subgradients via best-responses, duals updated by ascent.
 %
-%	OUTPUT:
-%   ->
+%   INPUT:
+%   -> sim_struct - Complete simulation struct (env, params, settings)
+%
+%   OUTPUT:
+%   -> res_out - Struct with final outcome and iteration traces
     
     K = sim_struct.K;
     L = sim_struct.sim_setting.L_max;
@@ -25,9 +28,9 @@ function res_out = stackelberg_algorithm(sim_struct)
     bandwidth_k_over_l = zeros(K, L);
     processing_freq_server_k_over_l = zeros(K, L);
     
-    % Iterative 
+    % ==== Outer Stackelberg loop ====
     for l_iter = 1:L
-        %% Leader optimization problem
+        %% Leader optimization problem (choose formulation/baseline)
         if sim_struct.baseline_mode == "bs1"
             sim_struct.sim_setting.fixed_bandwidth_k = false;
             sim_struct.sim_setting.fixed_processing_freq_server_k = true;
@@ -63,6 +66,7 @@ function res_out = stackelberg_algorithm(sim_struct)
             result_leader = leader_opt_problem_minmax_base(lambda_k, sim_struct);
         end
         
+        % Optional iteration printout
         if sim_struct.sim_setting.print_iter_result
             fprintf('(l = %d) T_total = %f;\n', l_iter, result_leader.T_opt);
         end
@@ -76,7 +80,7 @@ function res_out = stackelberg_algorithm(sim_struct)
         distortion_measure_l(l_iter) = result_leader.distortion_measure;
         utility_leader_l(l_iter) = result_leader.utility_leader;
 
-        %% Subgradient update
+        %% Followers' best-responses and dual update
         beta_opt_func = @(x, k) compression_ratio_follower_single(x, k, sim_struct);
         mu_opt_func = @(x, k) mu_transmission_follower_single(x, rate_k(k), k, sim_struct);
         
@@ -84,6 +88,7 @@ function res_out = stackelberg_algorithm(sim_struct)
         
         lambda_k = lambda_k_over_l(:,:,l_iter+1);
         
+        % Simple convergence check on T_total running values
         if l_iter >= 5
             if mean(abs(diff(T_total_over_l(l_iter-4:l_iter)))) <= sim_struct.sim_setting.stackelberg_conv_bound
                 break
@@ -91,25 +96,26 @@ function res_out = stackelberg_algorithm(sim_struct)
         end
     end
     
+    % ==== Output packaging (baseline vs full Stackelberg) ====
     if sim_struct.baseline_mode == "wc" || sim_struct.baseline_mode == "centr"
         res_out = struct( ...
-            'distortion_measure', distortion_measure_l(l_iter), ...
-            'utility_leader', utility_leader_l(l_iter), ...
-            'result_leader_last', result_leader, ...
-            'T_opt', result_leader.T_opt ...
+            'distortion_measure', distortion_measure_l(l_iter), ... % Final distortion metric
+            'utility_leader', utility_leader_l(l_iter), ... % Final utility
+            'result_leader_last', result_leader, ... % Optimization details
+            'T_opt', result_leader.T_opt ... % Final completion time
             );
     else
         res_out = struct( ...
-            'result_leader_last', result_leader, ...
-            'rate_k_over_l', rate_k_over_l(:, 1:l_iter), ...
-            'lambda_k_over_l', lambda_k_over_l(:, :, 1:l_iter + 1), ...
-            'bandwidth_k_over_l', bandwidth_k_over_l(:, 1:l_iter), ...
-            'processing_freq_server_k_over_l', processing_freq_server_k_over_l(:, 1:l_iter), ...
-            'T_total_over_l', T_total_over_l(:, 1:l_iter), ...
-            'T_opt', T_total_over_l(l_iter), ...
-            'distortion_measure', distortion_measure_l(l_iter), ...
-            'utility_leader', utility_leader_l(l_iter), ...
-            'num_iteration', l_iter ...
+            'result_leader_last', result_leader, ... % Last leader solution
+            'rate_k_over_l', rate_k_over_l(:, 1:l_iter), ... % Rates over iterations
+            'lambda_k_over_l', lambda_k_over_l(:, :, 1:l_iter + 1), ... % Duals over iterations
+            'bandwidth_k_over_l', bandwidth_k_over_l(:, 1:l_iter), ... % Bandwidths over iterations
+            'processing_freq_server_k_over_l', processing_freq_server_k_over_l(:, 1:l_iter), ... % Server freqs over iterations
+            'T_total_over_l', T_total_over_l(:, 1:l_iter), ... % Total time per iteration
+            'T_opt', T_total_over_l(l_iter), ... % Final total time
+            'distortion_measure', distortion_measure_l(l_iter), ... % Final distortion
+            'utility_leader', utility_leader_l(l_iter), ... % Final utility
+            'num_iteration', l_iter ... % Iterations performed
             );
     end
 end

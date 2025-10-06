@@ -1,15 +1,32 @@
 function res_out = mc_evaluation(sim_struct)
-%MC_EVALUATION Summary of this function goes here
-%   INPUT:
-%   -> 
+%MC_EVALUATION Monte Carlo evaluation of the Stackelberg pipeline
+%   Runs multiple trials with varying channels/positions and records key
+%   metrics (completion time, distortion, utility, per-user allocations).
 %
-%	OUTPUT:
-%   ->
+%   INPUT:
+%   -> sim_struct - Complete simulation struct (see get_complete_struct)
+%
+%   OUTPUT:
+%   -> res_out - Struct with MC trajectories and aggregates:
+%       - T_total_stackelberg: per-trial total completion time [MC×1]
+%       - distortion_measure_stackelberg: per-trial distortion metric [MC×1]
+%       - utility_leader_stackelberg: per-trial leader utility [MC×1]
+%       - mean_T_total_stackelberg: running mean of T_total [MC×1]
+%       - iteration_stackelberg: iterations used (non-baseline modes) [MC×1]
+%       - T_comp_stackelberg: compression times per user and trial [MC×K]
+%       - T_trans_stackelberg: transmission times per user and trial [MC×K]
+%       - T_proc_stackelberg: processing times per user and trial [MC×K]
+%       - compression_ratio_stackelberg: β per user and trial [MC×K]
+%       - bandwidth_stackelberg: bandwidth per user and trial [MC×K]
+%       - processing_stackelberg: server freq per user and trial [MC×K]
+%       - figu_mean_over_tmp: optional handle to running-mean figure
 
     sim_struct.sim_setting.plot_iter_result = false;
 
+    % ==== MC settings ====
     MC_max = sim_struct.sim_setting.MC_max;
 
+    % ==== Allocate result buffers (per-trial and per-user) ====
     iteration_stackelberg = zeros(MC_max, 1);
 
     T_total_stackelberg = zeros(MC_max, 1);
@@ -26,20 +43,22 @@ function res_out = mc_evaluation(sim_struct)
     processing_stackelberg = zeros(MC_max, sim_struct.K);
     
 
+    % ==== Optional live plot of T_total over MC trials ====
     if sim_struct.sim_setting.plot_iter_result
         fig_mean_out = figure();
         hold on
         xlim([0 MC_max])
     end 
 
+    % ==== Initialize first MC realization (positions, channels) ====
     mc_iter = 1;
-
     sim_struct.sim_env.GU_pos = get_GU_pos_mc(sim_struct, mc_iter);
     [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_channel_mc(sim_struct, mc_iter);
 
+    % ==== Main MC loop ====
     while mc_iter <= MC_max
         try 
-            %% Call stackelberg algorithm
+            %% Run Stackelberg (or baseline) algorithm for current realization
             res_out = stackelberg_algorithm(sim_struct);
 
             if sim_struct.sim_setting.print_final_result
@@ -55,6 +74,7 @@ function res_out = mc_evaluation(sim_struct)
                 end
             end
             
+            % Optional point update in running plot
             if sim_struct.sim_setting.plot_iter_result
                 figure(1)
                 plot(mc_iter, res_out.T_opt, "o")
@@ -78,30 +98,31 @@ function res_out = mc_evaluation(sim_struct)
             distortion_measure_stackelberg(mc_iter) = res_out.distortion_measure;
             utility_leader_stackelberg(mc_iter) = res_out.utility_leader;
 
-            %% Update the channel
+            %% Advance to next MC trial and refresh realization
             mc_iter = mc_iter + 1;
             
             sim_struct.sim_env.GU_pos = get_GU_pos_mc(sim_struct, mc_iter);
             [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_channel_mc(sim_struct, mc_iter);
     
         catch
-            % Update the channel
+            % In case of any runtime issue, refresh channels randomly and continue
             [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_random_channel(sim_struct);
         end
     end
     
+    % ==== Package results ====
     res_out = struct( ...
-        'T_total_stackelberg', T_total_stackelberg, ...
-        'distortion_measure_stackelberg', distortion_measure_stackelberg, ...
-        'utility_leader_stackelberg', utility_leader_stackelberg, ...
-        'mean_T_total_stackelberg', mean_T_total_stackelberg, ...
-        'iteration_stackelberg', iteration_stackelberg, ...
-        'T_comp_stackelberg', T_comp_stackelberg, ...
-        'T_trans_stackelberg', T_trans_stackelberg, ...
-        'T_proc_stackelberg', T_proc_stackelberg, ...
-        'compression_ratio_stackelberg', compression_ratio_stackelberg, ...
-        'bandwidth_stackelberg', bandwidth_stackelberg, ...
-        'processing_stackelberg', processing_stackelberg ...
+        'T_total_stackelberg', T_total_stackelberg, ... % Total completion time per trial
+        'distortion_measure_stackelberg', distortion_measure_stackelberg, ... % Distortion per trial
+        'utility_leader_stackelberg', utility_leader_stackelberg, ... % Utility per trial
+        'mean_T_total_stackelberg', mean_T_total_stackelberg, ... % Running mean of T_total
+        'iteration_stackelberg', iteration_stackelberg, ... % Iterations used (non-baseline)
+        'T_comp_stackelberg', T_comp_stackelberg, ... % Compression times per user/trial
+        'T_trans_stackelberg', T_trans_stackelberg, ... % Transmission times per user/trial
+        'T_proc_stackelberg', T_proc_stackelberg, ... % Processing times per user/trial
+        'compression_ratio_stackelberg', compression_ratio_stackelberg, ... % β per user/trial
+        'bandwidth_stackelberg', bandwidth_stackelberg, ... % Bandwidth per user/trial
+        'processing_stackelberg', processing_stackelberg ... % Server freq per user/trial
         );
     
         if sim_struct.sim_setting.plot_iter_result

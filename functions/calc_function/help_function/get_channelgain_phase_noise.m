@@ -8,6 +8,8 @@ function h_k_out = get_channelgain_phase_noise(theta_k, noise_k, sim_struct)
 %
 %	OUTPUT:
 %   -> h_k_out = complex channel fading based of the given phase and noise
+%
+%   NOTE: This documentation was enhanced using AI assistance.
     
     K = sim_struct.K;
     mc_iter_max = sim_struct.sim_setting.MC_max_bound+1;

@@ -1,17 +1,24 @@
+% Sweep maximum compression ratio beta^max and evaluate metrics across
+% baseline schemes. Produces result arrays and plotting figures.
 
 close all
 clear
 
+% Fix PRNG for reproducibility
 rng(2, 'twister')
 
+% Number of users/sensors and diversity scenario parameter
 K = 4;
 div_scenario = 0.6;
 
+% Build simulation structure and set simulation controls
 sim_struct = get_complete_struct(K, div_scenario);
-sim_struct.sim_setting.MC_max = 500;
-sim_struct.sim_setting.t_step_min = 1e-12;
+sim_struct.sim_setting.MC_max = 500; % Monte Carlo iterations
+sim_struct.sim_setting.t_step_min = 1e-12; % min time step for stability
+% Optional tuning: initial lambda for dual updates
 % sim_struct.sim_param.lambda_init_const = 0.5;
 
+% Keep default bandwidth
 sim_struct.sim_param.B = sim_struct.sim_param.B;
 
 % max compression ratio range 
@@ -19,6 +26,7 @@ variation_max = 24;
 min_compratio = 1;
 max_compratio = 24;
 range_compratio_max = linspace(min_compratio, max_compratio, variation_max);
+% include additional points of interest for better curve resolution
 range_compratio_max = sort([range_compratio_max, 1.125, 1.25, 1.375, 1.5, 1.75, 2.5]);
 variation_max = length(range_compratio_max);
 
@@ -43,6 +51,7 @@ avg_T_trans_over_compratio_max = zeros(variation_max, num_schemes, K);
 avg_T_proc_over_compratio_max = zeros(variation_max, num_schemes, K);
 
 %% iterate over the parameter
+% Parallel loop over beta^max values; for each value, run all baseline schemes.
 parfor var_iter = 1:variation_max
     sim_struct_local = sim_struct;
     fprintf('Started Variter: %d/%d;\n', var_iter, variation_max)
@@ -77,6 +86,7 @@ parfor var_iter = 1:variation_max
 end
 
 %% Init plotting phase
+% Prepare legend strings and defaults for plotting
 legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', ...
                   'fixed $f_k^\mathrm{DT}$ and $b_k$', 'no compression $(\beta_k = 1)$', 'centralized solution'};
 added_legend = cell(1, length(calc_schemes));
@@ -85,6 +95,7 @@ for schemes_iter = 1:length(calc_schemes)
     added_legend{schemes_iter} = cell2mat(legend_schemes(calc_schemes(schemes_iter)));
 end
 
+% Use LaTeX rendering for all plot elements
 set(groot,'defaultAxesTickLabelInterpreter','latex'); 
 set(groot,'defaulttextinterpreter','latex');
 set(groot,'defaultLegendInterpreter','latex');
@@ -101,9 +112,11 @@ gen_output_folder(base_path_two)
 %% Plot the avg. completion time over the max compratio
 file_name = 'var_compratio_max';
 
+% Figure: leader's cost vs. beta^max
 fig_T_over_compratio_max = figure(1);
 clf
 
+% times_plot: [numBetaMax x numSchemes]
 times_plot = avg_utility_leader_over_compratio_max(:, calc_schemes);
 
 hold on
@@ -124,7 +137,9 @@ end
 
 fontsize(fig_T_over_compratio_max, scale=1.5)
 
-lgd = legend(h, 'Location', 'northeast', 'FontSize', 14);
+legend(h, 'Location', 'northeast', 'FontSize', 14);
+% If needed, adjust legend position manually to avoid overlap
+% lgd = legend(h, 'Location', 'northeast', 'FontSize', 14);
 % lgd.Position(2) = 0.375;
 % lgd.Position(2) = lgd.Position(2) + 0.05;
 

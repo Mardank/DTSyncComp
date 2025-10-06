@@ -1,31 +1,37 @@
-# Windows default autosave extension
+# MATLAB temporary files only
 *.asv
-
-# OSX / *nix default autosave extension
 *.m~
-
-# Compiled MEX binaries (all platforms)
 *.mex*
-
-# Packaged app and toolbox files
-*.mlappinstall
-*.mltbx
-
-# Generated helpsearch folders
-helpsearch*/
-
-# Simulink code generation folders
-slprj/
-sccprj/
-
-# Matlab code generation folders
-codegen/
-
-# Simulink autosave extension
+*.p
+*.prj
+*.slxc
 *.autosave
 
-# Simulink cache files
-*.slxc
+# Large raw data files (but keep processed results)
+data/raw/
 
-# Octave session info
-octave-workspace
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Keep all MATLAB files, figures, and results
+!*.m
+!*.mlx
+!*.fig
+!*.eps
+!*.png
+!*.jpg
+!*.pdf
+!results/
