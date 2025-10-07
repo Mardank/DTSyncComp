@@ -13,9 +13,12 @@ div_scenario = 0.6;
 
 % Build simulation structure and set simulation controls
 sim_struct = get_complete_struct(K, div_scenario);
-sim_struct.sim_setting.MC_max = 500; % Monte Carlo iterations
+sim_struct.sim_setting.plot_iter_result = false;
+sim_struct.sim_setting.MC_max = 5; % Monte Carlo iterations
 sim_struct.sim_setting.t_step_min = 1e-12; % min time step for stability
-% Optional tuning: initial lambda for dual updates
+
+% Initialization for dual variable and optional scaling
+sim_struct.sim_param.lambda_init_const = 0.05;
 % sim_struct.sim_param.lambda_init_const = 0.5;
 
 % Keep default bandwidth
@@ -26,13 +29,14 @@ variation_max = 24;
 min_compratio = 1;
 max_compratio = 24;
 range_compratio_max = linspace(min_compratio, max_compratio, variation_max);
+
 % include additional points of interest for better curve resolution
 range_compratio_max = sort([range_compratio_max, 1.125, 1.25, 1.375, 1.5, 1.75, 2.5]);
 variation_max = length(range_compratio_max);
 
 default_compratio_max_k = sim_struct.sim_env.compression_ratio_max_k;
 
-% baseline schemes range
+% Baseline schemes and indices to compute/plot
 list_schemes = ["ps", "bs1", "bs2", "bs3", "wc", "centr"];
 num_schemes = length(list_schemes);
 
@@ -43,6 +47,7 @@ avg_T_over_compratio_max = zeros(variation_max, num_schemes);
 avg_distortion_over_compratio_max = zeros(variation_max, num_schemes);
 avg_utility_leader_over_compratio_max = zeros(variation_max, num_schemes);
 
+% Per-user averages for additional diagnostics
 avg_compratio_over_compratio_max = zeros(variation_max, num_schemes, K);
 avg_procDT_over_compratio_max = zeros(variation_max, num_schemes, K);
 
@@ -67,8 +72,10 @@ parfor var_iter = 1:variation_max
         
         sim_struct_local.baseline_mode = list_schemes(bs_iter);
 
+        % Run stochastic evaluation (Monte Carlo aggregate inside)
         res_out = mc_evaluation(sim_struct_local);
     
+        % Aggregate metrics for plotting
         avg_T_over_compratio_max(var_iter, bs_iter) = mean(res_out.T_total_stackelberg);
         avg_distortion_over_compratio_max(var_iter, bs_iter) = mean(res_out.distortion_measure_stackelberg);
         avg_utility_leader_over_compratio_max(var_iter, bs_iter) = mean(res_out.utility_leader_stackelberg);
@@ -80,6 +87,7 @@ parfor var_iter = 1:variation_max
         avg_T_trans_over_compratio_max(var_iter, bs_iter, :) = mean(res_out.T_trans_stackelberg, 1);
         avg_T_proc_over_compratio_max(var_iter, bs_iter, :) = mean(res_out.T_proc_stackelberg, 1);
     
+        % Prevent figure sprawl inside parallel workers
         close all
         bs_index = bs_index + 1;
     end
@@ -100,163 +108,97 @@ set(groot,'defaultAxesTickLabelInterpreter','latex');
 set(groot,'defaulttextinterpreter','latex');
 set(groot,'defaultLegendInterpreter','latex');
 
-[color_lines, marker_lines, style_lines] = load_line_setting();
+base_folder_name_compratio_max = 'var_compratio_max';
 
-base_folder_name = 'var_compratio_max';
-
-base_path = fullfile("results", "vary_parameters", base_folder_name);
+% Ensure output folders exist (raw results and publication plots)
+base_path = fullfile("results", "vary_parameters", base_folder_name_compratio_max);
 gen_output_folder(base_path)
 base_path_two = fullfile("results", "plots_globecom", "var_max_compratio");
 gen_output_folder(base_path_two)
 
-%% Plot the avg. completion time over the max compratio
-file_name = 'var_compratio_max';
+legend_labels = added_legend;
 
-% Figure: leader's cost vs. beta^max
+map_plotting = [1 2 3 4 6]; % style index mapping
+plot_order = [2 4 5 1 3]; % plotting order of series
+
+% Use generic plotting helpers (styles are handled internally)
+
+%% Plot the avg. completion time over the max compratio 
+file_name_compratio_max = 'var_compratio_max';
+
 fig_T_over_compratio_max = figure(1);
-clf
+fig_T_over_compratio_max = plot_metrics_vs_param( ...
+    range_compratio_max(:), ...
+    avg_utility_leader_over_compratio_max(:, calc_schemes), ...
+    legend_labels, ...
+    "max compression ratio $\beta^\mathrm{max}$", ...
+    "cost of the leader", ...
+    'XScale', 'linear', ...
+    'LegendLocation', 'east', ...
+    'LineStyleMap', map_plotting, ...
+    'PlotOrder', plot_order, ...
+    'FigureHandle', fig_T_over_compratio_max);
 
-% times_plot: [numBetaMax x numSchemes]
-times_plot = avg_utility_leader_over_compratio_max(:, calc_schemes);
+save_figure(fig_T_over_compratio_max, base_path, file_name_compratio_max)
+save_figure_globecom_folder(fig_T_over_compratio_max, base_path_two, file_name_compratio_max)
 
-hold on
-grid on
-box on
-
-h = gobjects(length(calc_schemes), 1);
-map_plotting = [1 2 3 4 6 5];
-
-for lines_iter = [2 4 5 1 3]
-    h(lines_iter) = plot(range_compratio_max, times_plot(:, lines_iter), ...
-        "Color", color_lines(map_plotting(calc_schemes(lines_iter))), ...
-        "Marker", marker_lines(map_plotting(calc_schemes(lines_iter))), ...
-        "LineWidth", 1.5, ...
-        "LineStyle", style_lines(map_plotting(calc_schemes(lines_iter))), ...
-        "DisplayName", string(added_legend(lines_iter)));
-end
-
-fontsize(fig_T_over_compratio_max, scale=1.5)
-
-legend(h, 'Location', 'northeast', 'FontSize', 14);
-% If needed, adjust legend position manually to avoid overlap
-% lgd = legend(h, 'Location', 'northeast', 'FontSize', 14);
-% lgd.Position(2) = 0.375;
-% lgd.Position(2) = lgd.Position(2) + 0.05;
-
-xlabel("max compression ratio $\beta^\mathrm{max}$")
-ylabel("cost of the leader")
-
-save_figure(fig_T_over_compratio_max, ...
-    base_path, file_name)
-save_figure_globecom_folder(fig_T_over_compratio_max, ...
-    base_path_two, file_name)
-
-%% Plot the avg. compression ratio over the max compratio
+%% Plot the avg. compression ratio over the max compratio 
 file_name_compratio = 'var_compratio_max_compratio';
 
+% Average across Monte Carlo runs (3rd dimension)
+compratio_plot = mean(avg_compratio_over_compratio_max(:, calc_schemes, :), 3);
+
 fig_compratio_over_compratio_max = figure(2);
-clf
+fig_compratio_over_compratio_max = plot_metrics_vs_param( ...
+    range_compratio_max(:), ...
+    compratio_plot, ...
+    legend_labels, ...
+    "max compression ratio $\beta^\mathrm{max}$", ...
+    "average compression ratio", ...
+    'XScale', 'linear', ...
+    'LegendLocation', 'east', ...
+    'LineStyleMap', map_plotting, ...
+    'PlotOrder', plot_order, ...
+    'FigureHandle', fig_compratio_over_compratio_max);
 
-compratio_plot = [mean(avg_compratio_over_compratio_max(:, calc_schemes, :), 3)];
-
-xlabel("max compression ratio $\beta^\mathrm{max}$")
-ylabel("average compression ratio")
-
-grid on
-hold on
-box on
-
-ylim([0, ceil(max(avg_compratio_over_compratio_max(:)))])
-
-h = gobjects(length(calc_schemes), 1);
-
-for lines_iter = 1:length(calc_schemes)
-    h(lines_iter) = plot(range_compratio_max, compratio_plot(:, lines_iter), ...
-        "Color", color_lines(map_plotting(calc_schemes(lines_iter))), ...
-        "Marker", marker_lines(map_plotting(calc_schemes(lines_iter))), ...
-        "LineWidth", 1.5, ...
-        "LineStyle", style_lines(map_plotting(calc_schemes(lines_iter))), ...
-        "DisplayName", string(added_legend(lines_iter)));
-end
-
-fontsize(fig_compratio_over_compratio_max, scale=1.5)
-
-lgd = legend(h, 'Location', 'southeast', 'FontSize', 14);
-lgd.Position(2) = lgd.Position(2) + 0.05;
-
-save_figure(fig_compratio_over_compratio_max, ...
-    base_path, file_name_compratio)
-save_figure_globecom_folder(fig_compratio_over_compratio_max, ...
-    base_path_two, file_name_compratio)
+save_figure(fig_compratio_over_compratio_max, base_path, file_name_compratio)
+save_figure_globecom_folder(fig_compratio_over_compratio_max, base_path_two, file_name_compratio)
 
 %% Completion time versus distortion two sided
 file_name_distortion_twosided = 'var_time_distortion_two_sided';
 
-fig_time_distortion_twosided = figure(3);
-clf
-
-grid on
-hold on
-box on
-
 plot_id = 1;
-h = gobjects(2, 1);
 
-xlabel("max compression ratio $\beta^\mathrm{max}$")
-
-yyaxis left
-h(1) = plot(range_compratio_max, avg_T_over_compratio_max(:, plot_id), ...
-    "Marker", marker_lines(map_plotting(calc_schemes(plot_id))), ...
-    "LineWidth", 1.25, ...
-    "LineStyle", style_lines(map_plotting(calc_schemes(plot_id))), ...
-    "DisplayName", "$T_k^\mathrm{total}$");
-ylabel("completion time")
-% ylim([0, ceil(max(avg_T_over_compratio_max(:, plot_id)))])
-
-yyaxis right
-h(2) = plot(range_compratio_max, avg_distortion_over_compratio_max(:, plot_id), ...
-    "Marker", marker_lines(map_plotting(calc_schemes(plot_id))), ...
-    "LineWidth", 1.25, ...
-    "LineStyle", style_lines(map_plotting(calc_schemes(plot_id))), ...
-    "DisplayName", "$\max_{k} D_k(\beta_k)$");
-ylabel("distortion measure")
-
-fontsize(fig_time_distortion_twosided, scale=1.5)
-lgd = legend(h, 'Location', 'east', 'FontSize', 15);
-
+fig_time_distortion_twosided = figure(3);
+fig_time_distortion_twosided = plot_time_distortion_dual_axis( ...
+    range_compratio_max(:), ...
+    avg_T_over_compratio_max(:, plot_id), ...
+    avg_distortion_over_compratio_max(:, plot_id), ...
+    "max compression ratio $\beta^\mathrm{max}$", ...
+    'FigureHandle', fig_time_distortion_twosided);
 
 fig_time_distortion_twosided.Position(3:4) = [560 280];
 
-save_figure(fig_time_distortion_twosided, ...
-    base_path, file_name_distortion_twosided)
-save_figure_globecom_folder(fig_time_distortion_twosided, ...
-    base_path_two, file_name_distortion_twosided)
+save_figure(fig_time_distortion_twosided, base_path, file_name_distortion_twosided)
+save_figure_globecom_folder(fig_time_distortion_twosided, base_path_two, file_name_distortion_twosided)
 
 %% Completion time versus distortion
 file_name_distortion = 'var_time_distortion_max_compratio';
 
-fig_time_distortion_max_compratio = figure(4);
-clf
-
 alpha = sim_struct.sim_param.scaling_time_distortion;
-
-fontsize(fig_time_distortion_max_compratio, scale=1.5)
-
 plot_id = 1;
-plot(range_compratio_max, ...
-    [alpha .* avg_distortion_over_compratio_max(:, plot_id), ...
-        avg_T_over_compratio_max(:, plot_id), ...
-        avg_T_over_compratio_max(:, plot_id) + alpha .* avg_distortion_over_compratio_max(:, plot_id)]);
-legend('distorion', 'completion time', 'time + distortion')
 
-fontsize(fig_time_distortion_max_compratio, scale=1.2)
+fig_time_distortion_max_compratio = figure(4);
+fig_time_distortion_max_compratio = plot_time_distortion_composite( ...
+    range_compratio_max(:), ...
+    avg_T_over_compratio_max(:, plot_id), ...
+    avg_distortion_over_compratio_max(:, plot_id), ...
+    alpha, ...
+    "max compression ratio $\beta^\mathrm{max}$", ...
+    'XScale', 'linear', ...
+    'FigureHandle', fig_time_distortion_max_compratio);
 
-saveas(gcf, fullfile(base_path, [file_name_distortion, '.png']))
-saveas(gcf, fullfile(base_path, file_name_distortion), 'epsc')
-exportgraphics(gcf, fullfile(base_path, [file_name_distortion, '.pdf']))
-
-save_figure(fig_time_distortion_max_compratio, ...
-    base_path, file_name_distortion)
+save_figure(fig_time_distortion_max_compratio, base_path, file_name_distortion)
 
 %% Save the workspace 
-save(fullfile(base_path, [file_name, '.mat']))
+save(fullfile(base_path, [file_name_compratio_max, '.mat']))

@@ -8,7 +8,7 @@ clear
 rng(2, 'twister')
 
 % Number of users/sensors and diversity scenario parameter
-K = 16;
+K = 4;
 div_scenario = 0.0;
 
 % Build simulation structure and set simulation controls
@@ -93,8 +93,8 @@ parfor var_iter = 1:variation_max
 
 end
 
-%% iterate over the parameter
-% Prepare legend strings and plotting defaults
+%% Init plotting phase
+% Prepare legend strings and defaults for plotting
 legend_schemes = {'proposed scheme', 'fixed $f_k^\mathrm{DT}$', 'fixed $b_k$', ...
                   'fixed $f_k^\mathrm{DT}$ and $b_k$', 'no compression $(\beta_k = 1)$', 'centralized solution'};
 added_legend = cell(1, length(calc_schemes));
@@ -108,115 +108,79 @@ set(groot,'defaultAxesTickLabelInterpreter','latex');
 set(groot,'defaulttextinterpreter','latex');
 set(groot,'defaultLegendInterpreter','latex');
 
-base_folder_name = 'var_bandwidth';
+base_folder_name_bandwidth = 'var_bandwidth';
 
 % Ensure output folders exist (raw results and publication plots)
-base_path = fullfile("results", "vary_parameters", base_folder_name);
+base_path = fullfile("results", "vary_parameters", base_folder_name_bandwidth);
 gen_output_folder(base_path)
-base_path_two = fullfile("results", "plots_globecom", base_folder_name);
+base_path_two = fullfile("results", "plots_globecom", base_folder_name_bandwidth);
 gen_output_folder(base_path_two)
 
-[color_lines, marker_lines, style_lines] = load_line_setting();
+legend_labels = added_legend(calc_schemes);
 
-%% Plot the avg. completion time over the bandwidth
-file_name = 'var_bandwidth';
-plot_schemes = calc_schemes;
+map_plotting = [1 2 3 4 5]; % style index mapping
+plot_order = [2 3 4 5 1]; % plotting order of series
 
-% Figure: leader's cost vs. bandwidth
+% Use generic plotting helpers (styles are handled internally)
+
+%% Plot the avg. completion time over the bandwidth 
+file_name_bandwidth = 'var_bandwidth';
+
 fig_T_over_bandwidth = figure(1);
-clf
+fig_T_over_bandwidth = plot_metrics_vs_param( ...
+    range_bandwidth(:), ...
+    avg_utility_leader_over_bandwidth(:, calc_schemes), ...
+    legend_labels, ...
+    "bandwidth $B$ [Hz]", ...
+    "cost of the leader", ...
+    'XScale', 'log', ...
+    'LegendLocation', 'northeast', ...
+    'LineStyleMap', map_plotting, ...
+    'PlotOrder', plot_order, ...
+    'FigureHandle', fig_T_over_bandwidth);
 
-% times_plot: [numBandwidths x numSchemes]
-times_plot = avg_utility_leader_over_bandwidth(:, calc_schemes);
+save_figure(fig_T_over_bandwidth, base_path, file_name_bandwidth)
+save_figure_globecom_folder(fig_T_over_bandwidth, base_path_two, file_name_bandwidth)
 
-hold on
-grid on
-box on
-
-h = gobjects(length(plot_schemes), 1);
-map_plotting = [1 2 3 4 6 5]; % style index mapping
-
-for lines_iter = 1:length(plot_schemes)
-    h(lines_iter) = semilogy(range_bandwidth, times_plot(:, lines_iter), ...
-        "Color", color_lines(lines_iter), ...
-        "Marker", marker_lines(lines_iter), ...
-        "LineWidth", 1.5, ...
-        "LineStyle", style_lines(lines_iter), ...
-        "DisplayName", string(added_legend(lines_iter)));
-end
-
-fontsize(fig_T_over_bandwidth, scale=1.5)
-
-legend(h, 'Location', 'northeast', 'FontSize', 14)
-
-xlabel("bandwidth $B$ [Hz]")
-ylabel("cost of the leader")
-
-% B spans orders of magnitude; log-scale on x improves readability
-xscale log
-% yscale log 
-
-% Optional export helpers
-% save_figure(fig_T_over_bandwidth, base_path, file_name)
-% save_figure_globecom_folder(fig_T_over_bandwidth, base_path_two, file_name)
-
-%% Plot the avg. compression ratio over the bandwidth
+%% Plot the avg. compression ratio over the bandwidth 
 file_name_compratio = 'var_bandwidth_compratio';
 
-% Figure: average compression ratio vs. bandwidth
+% Average across Monte Carlo runs (3rd dimension)
+compratio_plot = mean(avg_compratio_over_bandwidth(:, calc_schemes, :), 3);
+
 fig_compratio_over_bandwidth = figure(2);
-clf
-compratio_plot = [mean(avg_compratio_over_bandwidth(:, calc_schemes, :), 3)];
+fig_compratio_over_bandwidth = plot_metrics_vs_param( ...
+    range_bandwidth(:), ...
+    compratio_plot, ...
+    legend_labels, ...
+    "bandwidth $B$ [Hz]", ...
+    "average compression ratio", ...
+    'XScale', 'log', ...
+    'LegendLocation', 'best', ...
+    'LineStyleMap', map_plotting, ...
+    'PlotOrder', plot_order, ...
+    'FigureHandle', fig_compratio_over_bandwidth);
 
-xlabel("bandwidth $B$ [Hz]")
-ylabel("average compression ratio")
-
-grid on
-hold on
-box on
-
-% Suggested limits if you want consistent axes across runs
-% ylim([0, ceil(max(avg_compratio_over_bandwidth(:)) * 10)/10])
-
-h = gobjects(length(plot_schemes), 1);
-
-fontsize(fig_compratio_over_bandwidth, scale=1.5)
-
-for lines_iter = 1:length(plot_schemes)
-    h(lines_iter) = plot(range_bandwidth, compratio_plot(:, lines_iter), ...
-        'Color', color_lines(lines_iter), ...
-        "Marker", marker_lines(lines_iter), ...
-        'LineWidth', 1.5, ...
-        "LineStyle", style_lines(lines_iter), ...
-        'DisplayName', string(added_legend(lines_iter)));
-end
-
-lgd = legend(h, 'Location', 'best', 'FontSize', 14);
-xscale log
-
-% Optional export helpers
-% save_figure(fig_compratio_over_bandwidth, base_path, file_name_compratio)
-% save_figure_globecom_folder(fig_compratio_over_bandwidth, base_path_two, file_name_compratio)
+save_figure(fig_compratio_over_bandwidth, base_path, file_name_compratio)
+save_figure_globecom_folder(fig_compratio_over_bandwidth, base_path_two, file_name_compratio)
 
 %% Completion time versus distortion
 file_name_distortion = 'var_time_distortion_bandwidth';
 
-% Figure: combined metric components vs. bandwidth
-fig_time_distortion_bandwidth = figure(3);
 alpha = sim_struct.sim_param.scaling_time_distortion;
+plot_id = 1;
 
-fontsize(fig_time_distortion_bandwidth, scale=1.5)
+fig_time_distortion_bandwidth = figure(3);
+fig_time_distortion_bandwidth = plot_time_distortion_composite( ...
+    range_bandwidth(:), ...
+    avg_T_over_bandwidth_stackelberg(:, plot_id), ...
+    avg_distortion_over_bandwidth(:, plot_id), ...
+    alpha, ...
+    "bandwidth $B$ [Hz]", ...
+    'XScale', 'log', ...
+    'FigureHandle', fig_time_distortion_bandwidth);
 
-plot(range_bandwidth, ...
-    [alpha .* avg_distortion_over_bandwidth(:, 1), ...
-        avg_T_over_bandwidth_stackelberg(:, 1), ...
-        avg_T_over_bandwidth_stackelberg(:, 1) + alpha .* avg_distortion_over_bandwidth(:, 1)]);
-legend('distorion', 'completion time', 'time + distortion')
-
-fontsize(fig_time_distortion_bandwidth, scale=1.2)
-
-% Optional export helpers
-% save_figure(fig_time_distortion_bandwidth, base_path, file_name_distortion)
+save_figure(fig_time_distortion_bandwidth, base_path, file_name_distortion)
 
 %% Save the workspace
-% save(fullfile(base_path, [file_name, '.mat']))
+save(fullfile(base_path, [file_name_bandwidth, '.mat']))

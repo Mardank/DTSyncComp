@@ -31,21 +31,24 @@ function res_out = stackelberg_algorithm(sim_struct)
     % ==== Outer Stackelberg loop ====
     for l_iter = 1:L
         %% Leader optimization problem (choose formulation/baseline)
-        if sim_struct.baseline_mode == "bs1"
+        if sim_struct.baseline_mode == "bs1"            
             sim_struct.sim_setting.fixed_bandwidth_k = false;
             sim_struct.sim_setting.fixed_processing_freq_server_k = true;
 
+            % Baseline 1: fixed processing, optimize bandwidth
             result_leader = leader_opt_problem_minmax_base(lambda_k, sim_struct);
-        elseif sim_struct.baseline_mode == "bs2"
+        elseif sim_struct.baseline_mode == "bs2"            
             sim_struct.sim_setting.fixed_bandwidth_k = true;
             sim_struct.sim_setting.fixed_processing_freq_server_k = false;
 
-            result_leader = leader_opt_problem_minmax_base(lambda_k, sim_struct);
+            % Baseline 2: fixed bandwidth, optimize processing
+            result_leader = leader_opt_problem_minmax_bs2(lambda_k, sim_struct);
         elseif sim_struct.baseline_mode == "bs3"
             sim_struct.sim_setting.fixed_bandwidth_k = true;
             sim_struct.sim_setting.fixed_processing_freq_server_k = true;
             
-            result_leader = leader_opt_problem_minmax_base(lambda_k, sim_struct);
+            % Baseline 3: fixed bandwidth and processing
+            result_leader = leader_opt_problem_minmax_bs3(lambda_k, sim_struct);
         elseif sim_struct.baseline_mode == "centr"
             result_leader = centralized_problem_minmax(sim_struct);
 

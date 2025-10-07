@@ -57,7 +57,7 @@ function res_out = mc_evaluation(sim_struct)
 
     % ==== Main MC loop ====
     while mc_iter <= MC_max
-        try 
+        % try 
             %% Run Stackelberg (or baseline) algorithm for current realization
             res_out = stackelberg_algorithm(sim_struct);
 
@@ -104,10 +104,10 @@ function res_out = mc_evaluation(sim_struct)
             sim_struct.sim_env.GU_pos = get_GU_pos_mc(sim_struct, mc_iter);
             [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_channel_mc(sim_struct, mc_iter);
     
-        catch
-            % In case of any runtime issue, refresh channels randomly and continue
-            [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_random_channel(sim_struct);
-        end
+        % catch
+        %     % In case of any runtime issue, refresh channels randomly and continue
+        %     [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_random_channel(sim_struct);
+        % end
     end
     
     % ==== Package results ====

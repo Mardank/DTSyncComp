@@ -8,13 +8,13 @@ clear
 rng(4, 'twister')
 
 % Number of users/sensors and diversity scenario parameter
-K = 16;
+K = 4;
 div_scenario = 0.0;
 
 % Build simulation structure and set simulation controls
 sim_struct = get_complete_struct(K, div_scenario);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 5; % Monte Carlo iterations
+sim_struct.sim_setting.MC_max = 25; % Monte Carlo iterations
 sim_struct.sim_setting.t_step_min = 1e-15; % min time step for stability
 
 % Initialization for dual variable and optional scaling
@@ -55,7 +55,7 @@ avg_T_proc_over_complexity = zeros(variation_max, num_schemes, K);
 
 %% iterate over the parameter
 % Parallel loop over complexity values; for each, run all baseline schemes.
-parfor var_iter = 1:variation_max
+for var_iter = 1:variation_max
     sim_struct_local = sim_struct;
     fprintf('Started Variter: %d/%d;\n', var_iter, variation_max)
 
@@ -115,119 +115,74 @@ gen_output_folder(base_path)
 base_path_two = fullfile("results", "plots_globecom", base_folder_name_complexity);
 gen_output_folder(base_path_two)
 
-[color_lines, marker_lines, style_lines] = load_line_setting();
+legend_labels = added_legend(calc_schemes);
+
+map_plotting = [1 2 3 4 5]; % style index mapping
+plot_order = [2 3 4 5 1]; % plotting order of series
+
+% Use generic plotting helpers (styles are handled internally)
 
 %% Plot the avg. completion time over the transmit complexity 
 file_name_complexity = 'var_complexity';
-plot_schemes = calc_schemes;
 
-% Figure: leader's cost vs. complexity c_k
 fig_T_over_complexity = figure(1);
-clf
+fig_T_over_complexity = plot_metrics_vs_param( ...
+    range_complexity(:), ...
+    avg_utility_leader_over_complexity(:, calc_schemes), ...
+    legend_labels, ...
+    "complexity $c_k$", ...
+    "cost of the leader", ...
+    'XScale', 'log', ...
+    'LegendLocation', 'northwest', ...
+    'LineStyleMap', map_plotting, ...
+    'PlotOrder', plot_order, ...
+    'FigureHandle', fig_T_over_complexity);
 
-% times_plot: [numComplexities x numSchemes]
-times_plot = [avg_utility_leader_over_complexity(:, calc_schemes)];
+% Preserve prior y-limits behavior
+ylim([5.75; ceil(max(max(avg_utility_leader_over_complexity(:, 1:4)))) - 1])
 
-hold on
-grid on
-box on
-
-h = gobjects(length(plot_schemes), 1);
-map_plotting = [1 2 3 4 6 5]; % style index mapping
-
-for lines_iter = 1:length(plot_schemes) % [2 4 5 6 1 3]
-    h(lines_iter) = plot(range_complexity, times_plot(:, lines_iter), ...
-        "Color", color_lines(lines_iter), ...
-        "Marker", marker_lines(lines_iter), ...
-        "LineWidth", 1.5, ...
-        "LineStyle", style_lines(lines_iter), ...
-        "DisplayName", string(added_legend(lines_iter)));
-end
-
-% Y-limits tuned for readability; adjust as needed per dataset
-ylim([0.75; ...
-      ceil(max(max(avg_utility_leader_over_complexity(:, 1:4)))) - 1])
-
-fontsize(fig_T_over_complexity, scale=1.5)
-
-legend(h, 'Location', 'northwest', 'FontSize', 14)
-
-xlabel("complexity $c_k$")
-ylabel("cost of the leader")
-xscale log 
-
-save_figure(fig_T_over_complexity, ...
-    base_path, file_name_complexity)
-save_figure_globecom_folder(fig_T_over_complexity, ...
-    base_path_two, file_name_complexity)
+save_figure(fig_T_over_complexity, base_path, file_name_complexity)
+save_figure_globecom_folder(fig_T_over_complexity, base_path_two, file_name_complexity)
 
 %% Plot the avg. compression ratio over the transmit complexity 
 file_name_compratio = 'var_complexity_compratio';
-plot_schemes = calc_schemes;
-
-% Figure: average compression ratio vs. complexity c_k
-fig_compratio_over_complexity = figure(2);
-clf 
 
 % Average across Monte Carlo runs (3rd dimension)
-compratio_plot = [mean(avg_compratio_over_complexity(:, calc_schemes, :), 3)];
+compratio_plot = mean(avg_compratio_over_complexity(:, calc_schemes, :), 3);
 
-xlabel("complexity $c_k$")
-ylabel("average compression ratio")
+fig_compratio_over_complexity = figure(2);
+fig_compratio_over_complexity = plot_metrics_vs_param( ...
+    range_complexity(:), ...
+    compratio_plot, ...
+    legend_labels, ...
+    "complexity $c_k$", ...
+    "average compression ratio", ...
+    'XScale', 'log', ...
+    'LegendLocation', 'east', ...
+    'LineStyleMap', map_plotting, ...
+    'PlotOrder', plot_order, ...
+    'FigureHandle', fig_compratio_over_complexity);
 
-grid on
-hold on
-box on
-
-% Suggested limits if you want consistent axes across runs
-% ylim([floor(min(min(avg_compratio_over_complexity(:, plot_schemes)))); ...
-%       ceil(max(max(avg_compratio_over_complexity(:, plot_schemes))))])
-
-h = gobjects(length(plot_schemes), 1);
-
-fontsize(fig_compratio_over_complexity, scale=1.5)
-
-for lines_iter = 1:length(plot_schemes)
-    h(lines_iter) = plot(range_complexity, compratio_plot(:, lines_iter), ...
-        "Color", color_lines(lines_iter), ...
-        "Marker", marker_lines(lines_iter), ...
-        "LineWidth", 1.5, ...
-        "LineStyle", style_lines(lines_iter), ...
-        "DisplayName", string(added_legend(lines_iter)));
-end
-
-% Keep x-axis consistent with previous figure
-xscale log
-
-legend(h, 'Location', 'northeast', 'FontSize', 14)
-
-save_figure(fig_compratio_over_complexity, ...
-    base_path, file_name_compratio)
-save_figure_globecom_folder(fig_compratio_over_complexity, ...
-    base_path_two, file_name_compratio)
+save_figure(fig_compratio_over_complexity, base_path, file_name_compratio)
+save_figure_globecom_folder(fig_compratio_over_complexity, base_path_two, file_name_compratio)
 
 %% Completion time versus distortion
 file_name_distortion = 'var_time_distortion_complexity';
 
-% Figure: components and combined (time + alpha*distortion) vs. complexity
-fig_time_distortion_complexity = figure(3);
 alpha = sim_struct.sim_param.scaling_time_distortion;
-
-fontsize(fig_time_distortion_complexity, scale=1.5)
-
 plot_id = 1;
-plot(range_complexity, ...
-    [alpha .* avg_distortion_over_complexity(:, plot_id), ...
-        avg_T_over_complexity_stackelberg(:, plot_id), ...
-        avg_T_over_complexity_stackelberg(:, plot_id) + alpha .* avg_distortion_over_complexity(:, plot_id)]);
-legend('distorion', 'completion time', 'time + distortion')
 
-xscale log 
+fig_time_distortion_complexity = figure(3);
+fig_time_distortion_complexity = plot_time_distortion_composite( ...
+    range_complexity(:), ...
+    avg_T_over_complexity_stackelberg(:, plot_id), ...
+    avg_distortion_over_complexity(:, plot_id), ...
+    alpha, ...
+    "complexity $c_k$", ...
+    'XScale', 'log', ...
+    'FigureHandle', fig_time_distortion_complexity);
 
-fontsize(fig_time_distortion_complexity, scale=1.2)
-
-save_figure(fig_time_distortion_complexity, ...
-    base_path, file_name_distortion)
+save_figure(fig_time_distortion_complexity, base_path, file_name_distortion)
 
 %% Save the workspace
 save(fullfile(base_path, [file_name_complexity, '.mat']))
