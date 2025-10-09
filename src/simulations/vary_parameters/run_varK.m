@@ -1,5 +1,9 @@
 % Sweep number of sensors K and evaluate metrics across baseline schemes.
 % Produces result arrays and plotting figures in results folders.
+% 
+% This script uses get_struct_new_K to efficiently adapt the simulation structure
+% for different K values, preserving all settings and parameters while ensuring
+% proper parameter distributions and spatial arrangements.
 
 close all
 clear
@@ -9,20 +13,19 @@ rng(5, 'twister')
 
 % Initial number of users/sensors and diversity scenario parameter
 K_init = 2; % Starting value for K
-div_scenario = 0.0;
+div_scenario = 0.4;
 
 % Build initial simulation structure and set simulation controls
 sim_struct = get_complete_struct(K_init, div_scenario);
-MC_max_global = 5; % Monte Carlo iterations
-t_step_min_global = 1e-12; % min time step for stability
+sim_struct.sim_setting.MC_max = 250; % Monte Carlo iterations
+sim_struct.sim_setting.t_step_min = 1e-12; % min time step for stability
 
 
 % Initialization for dual variable and optional scaling
-lambda_init_const_global = 0.05;
+sim_struct.sim_param.lambda_init_const = 0.05;
 
 % sim_struct.sim_param.B = 180 * 1e3;
-% sim_struct = update_complexity_k_equal(sim_struct, ...
-%                 sim_struct.sim_param.complexity_k_equal);
+sim_struct = update_complexity_k_equal(sim_struct, 0.4 * 1e3);
 
 % Define sweep over number of sensors K
 min_K = 2;
@@ -53,17 +56,14 @@ avg_T_proc_over_K = cell(variation_max, num_schemes);
 
 %% iterate over the parameter
 % Parallel loop over K values; for each K, run all baseline schemes.
-for var_iter = 1:variation_max
+parfor var_iter = 1:variation_max
     K_current = range_K(var_iter);
     
     fprintf('Started VarK: %d/%d (K=%d);\n', var_iter, variation_max, K_current)
 
-    % Create new simulation structure for current K
-    sim_struct_local = get_complete_struct(K_current, div_scenario);
-    sim_struct_local.sim_setting.plot_iter_result = false;
-    sim_struct_local.sim_setting.MC_max = MC_max_global;
-    sim_struct_local.sim_setting.t_step_min = t_step_min_global;
-    sim_struct_local.sim_param.lambda_init_const = lambda_init_const_global;
+    % Adapt simulation structure for current K using get_struct_new_K
+    % This preserves all settings and parameters while updating K-dependent data
+    sim_struct_local = get_struct_new_K(sim_struct, K_current);
 
     % Vary over the baseline schemes
     bs_index = 1;

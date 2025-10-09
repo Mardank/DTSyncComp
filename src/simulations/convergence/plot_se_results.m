@@ -40,7 +40,7 @@ function fig_out = plot_se_results(T_total_over_l, bandwidth_k_over_l, lambda_k_
     
     %% Plot lambda
     subplot(3,1,3)
-    semilogy(1:l_iter+1, squeeze(lambda_k_over_l(:, 2, 1:l_iter+1)), 'LineWidth', 1.5)
+    plot(1:l_iter+1, squeeze(lambda_k_over_l(:, 2, 1:l_iter+1)), 'LineWidth', 1.5)
     grid on
     legend({"$k=1$", "$k=2$", "$k=3$", "$k=4$"})
     xlabel('iteration $l$')

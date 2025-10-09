@@ -34,7 +34,7 @@ cvx_begin
     cvx_precision medium
     cvx_quiet true
 
-    variable bandwidth_k(K)
+    variable bandwidth_k(K) nonnegative
     variable T_transmission_k(K)
     variable T_total
 
@@ -48,9 +48,8 @@ cvx_begin
         sum(bandwidth_k) <= sim_param.B;
 
         % Transmission time link (fixed processing case)
-        for k = 1:K
-            rate_k(k) >= sim_env.Data_k(k) .* prod_inv([T_transmission_k(k), rate_k(k)]);
-        end
+        % T_transmission_k >= sqrt(lambda_k(:, 2) .* sim_env.Data_k) .* pow_p(rate_k, -1/2);
+        T_transmission_k >= sim_env.Data_k .* inv_pos(rate_k);
 cvx_end
 
 if cvx_status ~= "Solved"

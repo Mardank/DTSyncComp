@@ -30,7 +30,7 @@ function result_leader = leader_opt_problem_minmax_bs2(lambda_k, sim_struct)
         cvx_precision medium
         cvx_quiet true
 
-        variable processing_freq_server_k(K)
+        variable processing_freq_server_k(K) nonnegative
         variable T_processing_k(K)
         variable T_total
 
@@ -42,7 +42,7 @@ function result_leader = leader_opt_problem_minmax_bs2(lambda_k, sim_struct)
             sum(processing_freq_server_k) <= sim_param.C_DT;
 
             % Processing time reciprocal cone
-            pow_p(T_processing_k, -1) <= processing_freq_server_k ./ (sim_env.Data_k .* sim_env.complexity_k);
+            inv_pos(T_processing_k) <= processing_freq_server_k ./ (sim_env.Data_k .* sim_env.complexity_k);
     cvx_end
 
     if cvx_status ~= "Solved"

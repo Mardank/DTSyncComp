@@ -36,7 +36,7 @@ function res_out = stackelberg_algorithm(sim_struct)
             sim_struct.sim_setting.fixed_processing_freq_server_k = true;
 
             % Baseline 1: fixed processing, optimize bandwidth
-            result_leader = leader_opt_problem_minmax_base(lambda_k, sim_struct);
+            result_leader = leader_opt_problem_minmax_bs1(lambda_k, sim_struct);
         elseif sim_struct.baseline_mode == "bs2"            
             sim_struct.sim_setting.fixed_bandwidth_k = true;
             sim_struct.sim_setting.fixed_processing_freq_server_k = false;
