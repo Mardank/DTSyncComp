@@ -42,6 +42,9 @@ function res_out = mc_evaluation(sim_struct)
     bandwidth_stackelberg = zeros(MC_max, sim_struct.K);
     processing_stackelberg = zeros(MC_max, sim_struct.K);
     
+    % Store the last result struct from the final trial only
+    result_leader_last = [];
+    
 
     % ==== Optional live plot of T_total over MC trials ====
     if sim_struct.sim_setting.plot_iter_result
@@ -80,23 +83,28 @@ function res_out = mc_evaluation(sim_struct)
                 plot(mc_iter, res_out.T_opt, "o")
             end 
 
+            T_total_stackelberg(mc_iter) = res_out.T_opt;
+    
+            distortion_measure_stackelberg(mc_iter) = res_out.distortion_measure;
+            utility_leader_stackelberg(mc_iter) = res_out.utility_leader;
+            mean_T_total_stackelberg(mc_iter) = mean(T_total_stackelberg(1:mc_iter));
+
             if ~ismember(sim_struct.baseline_mode, ["centr", "wc"])
                 iteration_stackelberg(mc_iter) = res_out.num_iteration;
             end
                 
-            compression_ratio_stackelberg(mc_iter, :) = res_out.result_leader_last.compression_ratio_k;
             T_comp_stackelberg(mc_iter, :) = res_out.result_leader_last.T_compression_k;
             T_trans_stackelberg(mc_iter, :) = res_out.result_leader_last.T_transmission_k;
             T_proc_stackelberg(mc_iter, :) = res_out.result_leader_last.T_processing_k;
             
+            compression_ratio_stackelberg(mc_iter, :) = res_out.result_leader_last.compression_ratio_k;
             bandwidth_stackelberg(mc_iter, :) = res_out.result_leader_last.bandwidth_k;
             processing_stackelberg(mc_iter, :) = res_out.result_leader_last.processing_freq_server_k;
-
-            T_total_stackelberg(mc_iter) = res_out.T_opt;
-            mean_T_total_stackelberg(mc_iter) = mean(T_total_stackelberg(1:mc_iter));
             
-            distortion_measure_stackelberg(mc_iter) = res_out.distortion_measure;
-            utility_leader_stackelberg(mc_iter) = res_out.utility_leader;
+            % Store the result_leader_last struct only from the final iteration
+            if mc_iter == MC_max
+                result_leader_last = res_out.result_leader_last;
+            end
 
             %% Advance to next MC trial and refresh realization
             mc_iter = mc_iter + 1;
@@ -110,6 +118,14 @@ function res_out = mc_evaluation(sim_struct)
         % end
     end
     
+    % ==== Calculate average number of iterations ====
+    % Only calculate for non-baseline modes (where iterations are recorded)
+    if ~ismember(sim_struct.baseline_mode, ["centr", "wc"])
+        avg_iterations = mean(iteration_stackelberg(iteration_stackelberg > 0));
+    else
+        avg_iterations = NaN; % Not applicable for baseline modes
+    end
+    
     % ==== Package results ====
     res_out = struct( ...
         'T_total_stackelberg', T_total_stackelberg, ... % Total completion time per trial
@@ -117,6 +133,8 @@ function res_out = mc_evaluation(sim_struct)
         'utility_leader_stackelberg', utility_leader_stackelberg, ... % Utility per trial
         'mean_T_total_stackelberg', mean_T_total_stackelberg, ... % Running mean of T_total
         'iteration_stackelberg', iteration_stackelberg, ... % Iterations used (non-baseline)
+        'avg_iterations', avg_iterations, ... % Average number of iterations
+        'result_leader_last', result_leader_last, ... % Last leader result from final trial
         'T_comp_stackelberg', T_comp_stackelberg, ... % Compression times per user/trial
         'T_trans_stackelberg', T_trans_stackelberg, ... % Transmission times per user/trial
         'T_proc_stackelberg', T_proc_stackelberg, ... % Processing times per user/trial

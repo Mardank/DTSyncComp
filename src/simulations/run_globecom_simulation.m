@@ -10,6 +10,10 @@ clear
 close all
 run("run_varbandwidth.m")
 
-% clear 
-% close all
-% run("run_scenario_barplot.m")
+clear 
+close all
+run("run_varK.m")
+
+clear 
+close all
+run("run_vardiv.m")

@@ -66,7 +66,7 @@ function res_out = stackelberg_algorithm(sim_struct)
             sim_struct.sim_setting.fixed_bandwidth_k = false;
             sim_struct.sim_setting.fixed_processing_freq_server_k = false;
 
-            result_leader = leader_opt_problem_minmax_base(lambda_k, sim_struct);
+            result_leader = leader_opt_problem_minmax_ps(lambda_k, sim_struct);
         end
         
         % Optional iteration printout
@@ -107,6 +107,17 @@ function res_out = stackelberg_algorithm(sim_struct)
             'result_leader_last', result_leader, ... % Optimization details
             'T_opt', result_leader.T_opt ... % Final completion time
             );
+        % Attach centralized SCA diagnostics if present
+        if isfield(result_leader, 'last_iter')
+            res_out.last_iter = result_leader.last_iter;
+        else
+            res_out.last_iter = NaN;
+        end
+        if isfield(result_leader, 'last_relchg')
+            res_out.last_relchg = result_leader.last_relchg;
+        else
+            res_out.last_relchg = NaN;
+        end
     else
         res_out = struct( ...
             'result_leader_last', result_leader, ... % Last leader solution

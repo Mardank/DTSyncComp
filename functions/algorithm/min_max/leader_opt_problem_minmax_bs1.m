@@ -31,10 +31,10 @@ distortion_measure = func_distortion_measure(distortion_k, sim_struct);
 % === Optimize bandwidth only ===
 cvx_begin
     cvx_solver mosek
-    cvx_precision medium
+    cvx_precision medium %?
     cvx_quiet true
 
-    variable bandwidth_k(K) nonnegative
+    variable bandwidth_k(K)
     variable T_transmission_k(K)
     variable T_total
 
@@ -49,7 +49,7 @@ cvx_begin
 
         % Transmission time link (fixed processing case)
         % T_transmission_k >= sqrt(lambda_k(:, 2) .* sim_env.Data_k) .* pow_p(rate_k, -1/2);
-        T_transmission_k >= sim_env.Data_k .* inv_pos(rate_k);
+        T_transmission_k >= sim_env.Data_k .* inv_pos(rate_k .* compression_ratio_k);
 cvx_end
 
 if cvx_status ~= "Solved"

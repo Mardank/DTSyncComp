@@ -29,9 +29,9 @@ function sim_envoirment_out = get_env_struct(K, sim_param)
 %   NOTE: This documentation was enhanced using AI assistance.
 
 % Maximum transmit power (equal distribution as default)
-P_kmax = sim_param.P_kmax_equal * ones(1, K).'; % Maximum power for each ground user [dB]
+P_kmax = sim_param.P_kmax_equal * ones(1, K).'; % Maximum power for each ground user [W] (linear power)
 
-% Position of the sensors (GU)
+% Position of the sensors (GU) - log-spaced x-coordinates for controlled near/far distribution
 GU_pos = [logspace(log10(0.2), log10(0.8), K); ...
           0.25 * ones(1, K); ...
           zeros(1, K)] * sim_param.length_flying_square;
@@ -71,7 +71,7 @@ compression_ratio_max_k = sim_param.beta_max * ones(K, 1);
 sim_envoirment_out = struct( ...
     'GU_pos', GU_pos, ... % Ground-user positions [3×K m]
 	'BS_pos', BS_pos, ... % Base-station position [3×1 m]
-    'P_kmax', P_kmax, ... % Max transmit power per user [linear power]
+    'P_kmax', P_kmax, ... % Max transmit power per user [W] (linear power)
     'complexity_k', complexity_k, ... % Server processing complexity per user [cycles/bit]
     'compression_freq_k', compression_freq_k, ... % Sensor-side compression frequency per user [Hz]
     'compression_ratio_max_k', compression_ratio_max_k, ... % Max allowed compression ratio β per user
@@ -79,7 +79,7 @@ sim_envoirment_out = struct( ...
     'std_source_k', std_source_k, ... % Std. dev. of Gaussian source per user
 	'Data_k', Data_k, ... % Total data size per user [bits]
 	'h_k', h_k, ... % Small-scale fading coefficients per user
-	'H_k', H_k ... % Overall channel gain per user (path loss × fading)
+	'H_k', H_k ... % Overall channel gain per user (path loss × fading) [dimensionless]
     );
 
 end

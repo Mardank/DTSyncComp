@@ -8,24 +8,20 @@ clear
 rng(4, 'twister')
 
 % Number of users/sensors and diversity scenario parameter
-K = 4;
-div_scenario = 0.0;
+K = 96;
+div_scenario = 0.6;
 
 % Build simulation structure and set simulation controls
 sim_struct = get_complete_struct(K, div_scenario);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 25; % Monte Carlo iterations
+sim_struct.sim_setting.MC_max = 100; % Monte Carlo iterations
 sim_struct.sim_setting.t_step_min = 1e-15; % min time step for stability
 
 % Initialization for dual variable and optional scaling
-sim_struct.sim_param.lambda_init_const = 0.05;
 % sim_struct.sim_param.scaling_time_distortion = 0.03;
 
-% Keep default bandwidth
-sim_struct.sim_param.B = sim_struct.sim_param.B;
-
 % Define sweep over processing complexity c_k per user
-variation_max = 16;
+variation_max = 8;
 min_complexity = 1 * 1e2;
 max_complexity = 1 * 1e4;
 range_complexity = logspace(log10(min_complexity), log10(max_complexity), variation_max);
@@ -43,6 +39,7 @@ calc_schemes = [1, 2, 3, 4, 6];
 avg_T_over_complexity_stackelberg = zeros(variation_max, num_schemes);
 avg_distortion_over_complexity = zeros(variation_max, num_schemes);
 avg_utility_leader_over_complexity = zeros(variation_max, num_schemes);
+avg_iterations_over_complexity = zeros(variation_max, num_schemes);
 
 % Per-user averages for additional diagnostics
 avg_compratio_over_complexity = zeros(variation_max, num_schemes, K);
@@ -55,7 +52,7 @@ avg_T_proc_over_complexity = zeros(variation_max, num_schemes, K);
 
 %% iterate over the parameter
 % Parallel loop over complexity values; for each, run all baseline schemes.
-for var_iter = 1:variation_max
+parfor var_iter = 1:variation_max
     sim_struct_local = sim_struct;
     fprintf('Started Variter: %d/%d;\n', var_iter, variation_max)
 
@@ -77,6 +74,7 @@ for var_iter = 1:variation_max
         avg_T_over_complexity_stackelberg(var_iter, bs_iter) = mean(res_out.T_total_stackelberg);
         avg_distortion_over_complexity(var_iter, bs_iter) = mean(res_out.distortion_measure_stackelberg);
         avg_utility_leader_over_complexity(var_iter, bs_iter) = mean(res_out.utility_leader_stackelberg);
+        avg_iterations_over_complexity(var_iter, bs_iter) = res_out.avg_iterations;
 
         avg_compratio_over_complexity(var_iter, bs_iter, :) = mean(res_out.compression_ratio_stackelberg, 1);
         avg_procDT_over_complexity(var_iter, bs_iter, :) = mean(res_out.processing_stackelberg, 1);
@@ -183,6 +181,66 @@ fig_time_distortion_complexity = plot_time_distortion_composite( ...
     'FigureHandle', fig_time_distortion_complexity);
 
 save_figure(fig_time_distortion_complexity, base_path, file_name_distortion)
+
+%% Plot the gain of proposed scheme vs baseline schemes (relative improvement)
+file_name_gain = 'var_complexity_gain';
+
+% Calculate relative improvement for utility leader (cost)
+% improvement = (baseline - proposed) / baseline
+proposed_scheme_idx = 1; % Index of proposed scheme in calc_schemes
+baseline_schemes_idx = [2, 3, 4, 6]; % Indices of baseline schemes in calc_schemes
+
+gain_utility_leader = zeros(variation_max, length(baseline_schemes_idx));
+for i = 1:length(baseline_schemes_idx)
+    baseline_idx = baseline_schemes_idx(i);
+    gain_utility_leader(:, i) = (avg_utility_leader_over_complexity(:, baseline_idx) - ...
+                                avg_utility_leader_over_complexity(:, proposed_scheme_idx)) ./ ...
+                                avg_utility_leader_over_complexity(:, baseline_idx);
+end
+
+% Create legend for gain plot (excluding proposed scheme)
+gain_legend_labels = added_legend(baseline_schemes_idx);
+for i = 1:length(gain_legend_labels)
+    gain_legend_labels{i} = ['gain vs ' gain_legend_labels{i}];
+end
+
+fig_gain_over_complexity = figure(4);
+fig_gain_over_complexity = plot_metrics_vs_param( ...
+    range_complexity(:), ...
+    gain_utility_leader, ...
+    gain_legend_labels, ...
+    "complexity $c_k$", ...
+    "relative improvement of proposed scheme", ...
+    'XScale', 'log', ...
+    'LegendLocation', 'best', ...
+    'LineStyleMap', [2 3 4 5], ...
+    'PlotOrder', [1 2 3 4], ...
+    'FigureHandle', fig_gain_over_complexity);
+
+save_figure(fig_gain_over_complexity, base_path, file_name_gain)
+save_figure_globecom_folder(fig_gain_over_complexity, base_path_two, file_name_gain)
+
+%% Plot the average number of iterations over complexity
+file_name_iterations = 'var_complexity_iterations';
+
+iter_schemes = [1, 2, 3, 4]; % ps, bs1, bs2, bs3
+iter_legend_labels = added_legend(iter_schemes);
+
+fig_iterations_over_complexity = figure(5);
+fig_iterations_over_complexity = plot_metrics_vs_param( ...
+    range_complexity(:), ...
+    avg_iterations_over_complexity(:, iter_schemes), ...
+    iter_legend_labels, ...
+    "complexity $c_k$", ...
+    "average number of iterations", ...
+    'XScale', 'log', ...
+    'LegendLocation', 'best', ...
+    'LineStyleMap', [1 2 3 4], ...
+    'PlotOrder', [1 2 3 4], ...
+    'FigureHandle', fig_iterations_over_complexity);
+
+save_figure(fig_iterations_over_complexity, base_path, file_name_iterations)
+save_figure_globecom_folder(fig_iterations_over_complexity, base_path_two, file_name_iterations)
 
 %% Save the workspace
 save(fullfile(base_path, [file_name_complexity, '.mat']))

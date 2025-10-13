@@ -46,10 +46,15 @@ function result_leader = leader_opt_problem_minmax_ps(lambda_k, sim_struct)
             T_total >= T_compression_k + T_transmission_k + T_processing_k;
 
             % Transmission time link (both resources free)
-            T_transmission_k >= sqrt(lambda_k(:, 2) .* sim_env.Data_k) .* pow_p(rate_k, -1/2);
+		    for k = 1:K
+			    (-1) * rel_entr(bandwidth_k(k), bandwidth_k(k) + c_k(k)) ./ log(2) ...
+			    >= sim_env.Data_k(k) .* prod_inv([T_transmission_k(k), compression_ratio_k(k)]);
+            end
 
             % Processing time reciprocal cone
-            pow_p(T_processing_k, -1) <= processing_freq_server_k ./ (sim_env.Data_k .* sim_env.complexity_k);
+		    (processing_freq_server_k)  ...
+                >= (sim_env.Data_k .* sim_env.complexity_k) .* inv_pos(T_processing_k);
+    
     cvx_end
 
     % Diagnostics

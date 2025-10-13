@@ -5,27 +5,28 @@ close all
 clear
 
 % Fix PRNG for reproducibility of Monte Carlo experiments
-rng(2, 'twister')
+rng(3, 'twister')
 
 % Number of users/sensors and diversity scenario parameter
-K = 4;
-div_scenario = 0.0;
+K = 96;
+div_scenario = 0.6;
 
 % Build simulation structure and set simulation controls
 sim_struct = get_complete_struct(K, div_scenario);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 5; % Monte Carlo iterations
-sim_struct.sim_setting.t_step_min = 1e-12; % min time step for stability
+sim_struct.sim_setting.MC_max = 100; % Monte Carlo iterations
+sim_struct.sim_setting.t_step_min = 1e-15; % min time step for stability
 
 % Default environment and parameters
-sim_struct.sim_param.complexity_k_equal = 0.15 * 1e4;
-sim_struct.sim_env = get_env_struct(K, sim_struct.sim_param);
+% sim_struct = update_complexity_k_equal(sim_struct, 1.25 * 1e3);
+% sim_struct.sim_env = get_env_struct(K, sim_struct.sim_param);
+% sim_struct.sim_param.C_DT = sim_struct.sim_param.C_DT * 5;
 
 % Weight of distortion term in combined objective plots
 sim_struct.sim_param.scaling_time_distortion = 2;
 
 % Define sweep over bandwidth B
-variation_max = 16;
+variation_max = 8;
 min_bandwidth = 100;
 max_bandwidth = sim_struct.sim_param.B * 100;
 
@@ -45,6 +46,7 @@ calc_schemes = [1, 2, 3, 4, 6];
 avg_T_over_bandwidth_stackelberg = zeros(variation_max, num_schemes);
 avg_distortion_over_bandwidth = zeros(variation_max, num_schemes);
 avg_utility_leader_over_bandwidth = zeros(variation_max, num_schemes);
+avg_iterations_over_bandwidth = zeros(variation_max, num_schemes);
 
 % Per-user averages for additional diagnostics
 avg_compratio_over_bandwidth = zeros(variation_max, num_schemes, K);
@@ -78,6 +80,7 @@ parfor var_iter = 1:variation_max
         avg_T_over_bandwidth_stackelberg(var_iter, bs_iter) = mean(res_out.T_total_stackelberg);
         avg_distortion_over_bandwidth(var_iter, bs_iter) = mean(res_out.distortion_measure_stackelberg);
         avg_utility_leader_over_bandwidth(var_iter, bs_iter) = mean(res_out.utility_leader_stackelberg);
+        avg_iterations_over_bandwidth(var_iter, bs_iter) = res_out.avg_iterations;
 
         avg_compratio_over_bandwidth(var_iter, bs_iter, :) = mean(res_out.compression_ratio_stackelberg, 1);
         avg_procDT_over_bandwidth(var_iter, bs_iter, :) = mean(res_out.processing_stackelberg, 1);
@@ -181,6 +184,69 @@ fig_time_distortion_bandwidth = plot_time_distortion_composite( ...
     'FigureHandle', fig_time_distortion_bandwidth);
 
 save_figure(fig_time_distortion_bandwidth, base_path, file_name_distortion)
+
+%% Plot the gain of proposed scheme vs baseline schemes
+file_name_gain = 'var_bandwidth_gain';
+
+% Calculate gain as ratio of baseline to proposed scheme (higher is better for proposed)
+% For utility/cost: gain = baseline_cost / proposed_cost (proposed should have lower cost)
+proposed_scheme_idx = 1; % Index of proposed scheme in calc_schemes
+baseline_schemes_idx = [2, 3, 4, 6]; % Indices of baseline schemes in calc_schemes
+
+% Calculate relative improvement for utility leader (cost) - positive values mean proposed scheme is better
+gain_utility_leader = zeros(variation_max, length(baseline_schemes_idx));
+for i = 1:length(baseline_schemes_idx)
+    baseline_idx = baseline_schemes_idx(i);
+    gain_utility_leader(:, i) = (avg_utility_leader_over_bandwidth(:, baseline_idx) - ...
+                                avg_utility_leader_over_bandwidth(:, proposed_scheme_idx)) ./ ...
+                                avg_utility_leader_over_bandwidth(:, baseline_idx);
+end
+
+% Create legend for gain plot (excluding proposed scheme)
+gain_legend_labels = added_legend(baseline_schemes_idx);
+for i = 1:length(gain_legend_labels)
+    gain_legend_labels{i} = ['gain vs ' gain_legend_labels{i}];
+end
+
+fig_gain_over_bandwidth = figure(4);
+fig_gain_over_bandwidth = plot_metrics_vs_param( ...
+    range_bandwidth(:), ...
+    gain_utility_leader, ...
+    gain_legend_labels, ...
+    "bandwidth $B$ [Hz]", ...
+    "relative improvement of proposed scheme", ...
+    'XScale', 'log', ...
+    'LegendLocation', 'best', ...
+    'LineStyleMap', [2 3 4 5], ...
+    'PlotOrder', [1 2 3 4], ...
+    'FigureHandle', fig_gain_over_bandwidth);
+
+
+save_figure(fig_gain_over_bandwidth, base_path, file_name_gain)
+save_figure_globecom_folder(fig_gain_over_bandwidth, base_path_two, file_name_gain)
+
+%% Plot the average number of iterations over bandwidth
+file_name_iterations = 'var_bandwidth_iterations';
+
+% Only plot schemes that have iterations (ps, bs1, bs2, bs3)
+iter_schemes = [1, 2, 3, 4]; % ps, bs1, bs2, bs3
+iter_legend_labels = added_legend(iter_schemes);
+
+fig_iterations_over_bandwidth = figure(5);
+fig_iterations_over_bandwidth = plot_metrics_vs_param( ...
+    range_bandwidth(:), ...
+    avg_iterations_over_bandwidth(:, iter_schemes), ...
+    iter_legend_labels, ...
+    "bandwidth $B$ [Hz]", ...
+    "average number of iterations", ...
+    'XScale', 'log', ...
+    'LegendLocation', 'best', ...
+    'LineStyleMap', [1 2 3 4], ...
+    'PlotOrder', [1 2 3 4], ...
+    'FigureHandle', fig_iterations_over_bandwidth);
+
+save_figure(fig_iterations_over_bandwidth, base_path, file_name_iterations)
+save_figure_globecom_folder(fig_iterations_over_bandwidth, base_path_two, file_name_iterations)
 
 %% Save the workspace
 save(fullfile(base_path, [file_name_bandwidth, '.mat']))

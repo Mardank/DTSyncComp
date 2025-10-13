@@ -31,8 +31,8 @@ function result_leader = leader_opt_problem_minmax_bs2(lambda_k, sim_struct)
         cvx_quiet true
 
         variable processing_freq_server_k(K) nonnegative
-        variable T_processing_k(K)
-        variable T_total
+        variable T_processing_k(K) nonnegative
+        variable T_total nonnegative
 
         minimize(T_total + sim_param.scaling_time_distortion * distortion_measure)
         subject to

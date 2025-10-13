@@ -24,8 +24,8 @@ function sim_struct_out = get_struct_new_K(sim_struct, K_new)
 %                       channel_h_k: Regenerated channel matrix (K_new x MC_max_bound+1)
 %                       GU_pos_MC: Regenerated position matrix (MC_max_bound+1 x K_new x 2)
 %                       baseline_mode: Preserved from input
-%                       sim_param: Preserved from input
-%                       sim_setting: Preserved from input
+%                       sim_param: Preserved from input (including user-tuned values like B, lambda_init_const, C_DT)
+%                       sim_setting: Preserved from input (including plotting settings)
 %                       status_string: Updated to reflect the change
 %
 %   EXAMPLES:
@@ -45,6 +45,9 @@ function sim_struct_out = get_struct_new_K(sim_struct, K_new)
 %   proper parameter distributions and spatial arrangements. It maintains
 %   simulation parameters and settings while creating a fresh environment
 %   for the new number of sensors.
+%
+%   NOTE: Regenerating GU_pos_MC and channel_h_k uses the current RNG state,
+%   so results will differ unless the seed is fixed before calling this function.
 %
 %   NOTE: This function is equivalent to adapt_sensors() but provides a
 %   more intuitive interface name for updating K in simulation structures.

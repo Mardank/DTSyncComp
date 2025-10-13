@@ -22,10 +22,9 @@ function sim_struct_out = adapt_sensors(sim_struct, K_new)
 %                       channel_h_k: Updated channel matrix (K_new x MC_max_bound+1)
 %                       GU_pos_MC: Updated position matrix (MC_max_bound+1 x K_new x 2)
 %
-%   NOTE: This function uses get_struct_new_K internally to ensure consistent
-%   parameter regeneration and proper distributions. It maintains simulation
-%   parameters and settings while creating a fresh environment for the new
-%   number of sensors.
+%   NOTE: This function is a thin wrapper over get_struct_new_K for backward
+%   compatibility. It ensures consistent parameter regeneration and proper
+%   distributions while maintaining simulation parameters and settings.
 %
 %   NOTE: This documentation was enhanced using AI assistance.
 

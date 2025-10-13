@@ -14,6 +14,7 @@ function fig = plot_metrics_vs_param(x_vals, data_matrix, legend_labels, x_label
 
     p = inputParser;
     addParameter(p, 'XScale', 'linear');
+    addParameter(p, 'YScale', 'linear');
     addParameter(p, 'LegendLocation', 'best');
     addParameter(p, 'FigureHandle', []);
     addParameter(p, 'LineStyleMap', []);
@@ -79,6 +80,10 @@ function fig = plot_metrics_vs_param(x_vals, data_matrix, legend_labels, x_label
 
     if strcmpi(p.Results.XScale, 'log')
         set(gca, 'XScale', 'log');
+    end
+
+    if strcmpi(p.Results.YScale, 'log')
+        set(gca, 'YScale', 'log');
     end
 
     xlabel(x_label)

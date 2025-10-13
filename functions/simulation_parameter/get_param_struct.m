@@ -29,8 +29,8 @@ sim_param_out = struct( ...
     'N_0', {db2pow(-90) * 1e-3}, ... % Noise power spectral density (linear units)
     'kappa_m', {1e1}, ... % Rician K-factor (LOS/NLOS power ratio)
     'pathloss_exp', {2}, ... % Path-loss exponent (LOS scenario)
-    'B', {1e03}, ... % Total system bandwidth [Hz]
-    'C_DT', {25 * 1e06}, ... % DT server computing frequency [cycles/s]
+    'B', {2 * 1e03}, ... % Total system bandwidth [Hz]
+    'C_DT', {125 * 1e06}, ... % DT server computing frequency [cycles/s]
     'P_kmax_equal', {db2pow(16) * 1e-3}, ... % Max transmit power per user [W]
     'beta_max', {50}, ... % Upper bound on compression ratio β
     'compression_alg_const', {0.25}, ... % Compression algorithm complexity constant
@@ -41,7 +41,7 @@ sim_param_out = struct( ...
     'dim_lambda_k', {2}, ... % Dimension of dual variable vector per user
     'lambda_init_const', {0.5}, ... % Initial value for λ components
     'compression_freq_k_equal', {200 * 1e3}, ... % Sensor compression frequency [Hz]
-    'complexity_k_equal', {0.75 * 1e4}, ... % Server processing complexity [cycles/bit]
+    'complexity_k_equal', {1.25 * 1e3}, ... % Server processing complexity [cycles/bit]
     'std_source_k_equal', {1.5}, ... % Std. dev. of Gaussian source per user
     'num_source_symbols_k_equal', {800}, ... % Number of source symbols per user
     'div_scenario', {0.6}, ... % Heterogeneity factor across users (0=uniform, 1=highly diverse)

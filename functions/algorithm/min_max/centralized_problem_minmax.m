@@ -41,7 +41,7 @@ K = sim_struct.K;
 
 % ==== SCA outer-loop settings ====
 max_it   = 30;        % maximum SCA iterations
-tol_rel  = 1e-9;      % relative change tolerance on compression ratios
+tol_rel  = 1e-7;      % relative change tolerance on compression ratios
 
 % ==== Unpack environment and parameters ====
 sim_env = sim_struct.sim_env;
@@ -50,6 +50,10 @@ sim_param = sim_struct.sim_param;
 % ==== Initialization: feasible starting point for compression ratio ====
 % Midpoint between 1 and the per-user maximum to ensure feasibility.
 compression_ratio_k_iter = 0.5*(1 + sim_env.compression_ratio_max_k(:));
+
+converged_sca = false;
+last_relchg = NaN;
+last_iter = 0;
 
 for it = 1:max_it
     % ==== Inner CVX optimization (given current compression ratio linearization) ====
@@ -137,16 +141,25 @@ for it = 1:max_it
     % beta_new = 0.7*beta_prev + 0.3*beta_new;
 
     if relchg < tol_rel
-        fprintf('SCA converged at iter %d (rel change %.2e)\n', it, relchg);
         compression_ratio_k_iter = compression_ratio_k_iter_new;
+        converged_sca = true;
+        last_relchg = relchg;
+        last_iter = it;
         break;
     end
     compression_ratio_k_iter = compression_ratio_k_iter_new;  % iterate
+    last_relchg = relchg;
+    last_iter = it;
 end 
 
 % ==== Final diagnostics and post-processing ====
+if converged_sca
+    fprintf('\t\tSCA converged at iter %d (rel change %.2e)\n', last_iter, last_relchg);
+else
+    fprintf('\t\tSCA finished max iterations (%d) (final rel change %.2e)\n', last_iter, last_relchg);
+end
 if cvx_status ~= "Solved"
-    fprintf('CVX status is "%s"\n', cvx_status)
+    fprintf('\t\tCVX status is "%s"\n', cvx_status)
 end
 
 T_compression_k = func_T_compression(compression_ratio_k, sim_struct);
@@ -172,7 +185,9 @@ result_leader = struct( ...
     'T_opt', T_out, ... % Optimal completion time (max over users) [s]
     'cvx_status', cvx_status, ... % CVX solve status string
     'distortion_measure', distortion_measure, ... % Aggregate distortion metric
-    'utility_leader', utility_leader ... % Objective value (time + weighted distortion)
+    'utility_leader', utility_leader, ... % Objective value (time + weighted distortion)
+    'last_iter', last_iter, ... % SCA iterations executed
+    'last_relchg', last_relchg ... % Final relative change used for convergence check
     );
 end
 

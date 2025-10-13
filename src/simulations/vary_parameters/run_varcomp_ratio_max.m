@@ -8,21 +8,18 @@ clear
 rng(2, 'twister')
 
 % Number of users/sensors and diversity scenario parameter
-K = 4;
+K = 96;
 div_scenario = 0.6;
 
 % Build simulation structure and set simulation controls
 sim_struct = get_complete_struct(K, div_scenario);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 5; % Monte Carlo iterations
+sim_struct.sim_setting.MC_max = 100; % Monte Carlo iterations
 sim_struct.sim_setting.t_step_min = 1e-12; % min time step for stability
 
 % Initialization for dual variable and optional scaling
 sim_struct.sim_param.lambda_init_const = 0.05;
 % sim_struct.sim_param.lambda_init_const = 0.5;
-
-% Keep default bandwidth
-sim_struct.sim_param.B = sim_struct.sim_param.B;
 
 % max compression ratio range 
 variation_max = 24;
@@ -199,6 +196,44 @@ fig_time_distortion_max_compratio = plot_time_distortion_composite( ...
     'FigureHandle', fig_time_distortion_max_compratio);
 
 save_figure(fig_time_distortion_max_compratio, base_path, file_name_distortion)
+
+%% Plot the gain of proposed scheme vs baseline schemes (relative improvement)
+file_name_gain = 'var_compratio_max_gain';
+
+% Calculate relative improvement for utility leader (cost)
+% improvement = (baseline - proposed) / baseline
+proposed_scheme_idx = 1; % Index of proposed scheme in calc_schemes
+baseline_schemes_idx = [2, 3, 4, 5]; % Indices of baseline schemes in calc_schemes (no centr in this sweep)
+
+gain_utility_leader = zeros(variation_max, length(baseline_schemes_idx));
+for i = 1:length(baseline_schemes_idx)
+    baseline_idx = baseline_schemes_idx(i);
+    gain_utility_leader(:, i) = (avg_utility_leader_over_compratio_max(:, baseline_idx) - ...
+                                avg_utility_leader_over_compratio_max(:, proposed_scheme_idx)) ./ ...
+                                avg_utility_leader_over_compratio_max(:, baseline_idx);
+end
+
+% Create legend for gain plot (excluding proposed scheme)
+gain_legend_labels = legend_labels(baseline_schemes_idx);
+for i = 1:length(gain_legend_labels)
+    gain_legend_labels{i} = ['gain vs ' gain_legend_labels{i}];
+end
+
+fig_gain_over_compratio_max = figure(5);
+fig_gain_over_compratio_max = plot_metrics_vs_param( ...
+    range_compratio_max(:), ...
+    gain_utility_leader, ...
+    gain_legend_labels, ...
+    "max compression ratio $\beta^\mathrm{max}$", ...
+    "relative improvement of proposed scheme", ...
+    'XScale', 'linear', ...
+    'LegendLocation', 'best', ...
+    'LineStyleMap', [2 3 4 5], ...
+    'PlotOrder', [1 2 3 4], ...
+    'FigureHandle', fig_gain_over_compratio_max);
+
+save_figure(fig_gain_over_compratio_max, base_path, file_name_gain)
+save_figure_globecom_folder(fig_gain_over_compratio_max, base_path_two, file_name_gain)
 
 %% Save the workspace 
 save(fullfile(base_path, [file_name_compratio_max, '.mat']))

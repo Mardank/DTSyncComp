@@ -19,9 +19,10 @@ function sim_struct_out = add_sensor(sim_struct)
 %                       channel_h_k: Updated channel matrix (K+1 x MC_max_bound+1)
 %                       GU_pos_MC: Updated position matrix (MC_max_bound+1 x K+1 x 2)
 %
-%   NOTE: This function uses get_struct_new_K internally to ensure consistent
-%   parameter regeneration and proper distributions. It maintains simulation
-%   parameters and settings while creating a fresh environment for K+1 sensors.
+%   NOTE: This function is a thin wrapper over get_struct_new_K for backward
+%   compatibility. Prefer get_struct_new_K(sim_struct, sim_struct.K + 1) for
+%   future use. It maintains simulation parameters and settings while creating
+%   a fresh environment for K+1 sensors.
 %
 %   NOTE: This function is used for dynamic sensor addition during
 %   simulations or for extending existing simulation scenarios.

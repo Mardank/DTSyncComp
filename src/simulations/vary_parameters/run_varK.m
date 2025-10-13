@@ -9,28 +9,25 @@ close all
 clear
 
 % Fix PRNG for reproducibility
-rng(5, 'twister')
+rng(8, 'twister')
 
 % Initial number of users/sensors and diversity scenario parameter
 K_init = 2; % Starting value for K
-div_scenario = 0.4;
+div_scenario = 0.6;
 
 % Build initial simulation structure and set simulation controls
 sim_struct = get_complete_struct(K_init, div_scenario);
-sim_struct.sim_setting.MC_max = 250; % Monte Carlo iterations
-sim_struct.sim_setting.t_step_min = 1e-12; % min time step for stability
+sim_struct.sim_setting.MC_max = 100; % Monte Carlo iterations
+sim_struct.sim_setting.t_step_min = 1e-15; % min time step for stability
 
 
 % Initialization for dual variable and optional scaling
 sim_struct.sim_param.lambda_init_const = 0.05;
 
-% sim_struct.sim_param.B = 180 * 1e3;
-sim_struct = update_complexity_k_equal(sim_struct, 0.4 * 1e3);
-
 % Define sweep over number of sensors K
-min_K = 2;
-step_K = 2;
-max_K = 16;
+min_K = 4;
+step_K = 16;
+max_K = 256;
 range_K = min_K:step_K:max_K;
 variation_max = length(range_K);
 
@@ -45,6 +42,7 @@ calc_schemes = [1, 2, 3, 4, 6];
 avg_T_over_K = cell(variation_max, num_schemes);
 avg_distortion_over_K = cell(variation_max, num_schemes);
 avg_utility_leader_over_K = cell(variation_max, num_schemes);
+avg_iterations_over_K = zeros(variation_max, num_schemes);
 
 % Per-user averages for additional diagnostics
 avg_compratio_over_K = cell(variation_max, num_schemes);
@@ -63,6 +61,7 @@ parfor var_iter = 1:variation_max
 
     % Adapt simulation structure for current K using get_struct_new_K
     % This preserves all settings and parameters while updating K-dependent data
+    % Note: Results across K will differ due to regenerated precomputed data; RNG is fixed at script start
     sim_struct_local = get_struct_new_K(sim_struct, K_current);
 
     % Vary over the baseline schemes
@@ -80,6 +79,7 @@ parfor var_iter = 1:variation_max
         avg_T_over_K{var_iter, bs_iter} = mean(res_out.T_total_stackelberg);
         avg_distortion_over_K{var_iter, bs_iter} = mean(res_out.distortion_measure_stackelberg);
         avg_utility_leader_over_K{var_iter, bs_iter} = mean(res_out.utility_leader_stackelberg);
+        avg_iterations_over_K(var_iter, bs_iter) = res_out.avg_iterations;
 
         avg_compratio_over_K{var_iter, bs_iter} = mean(res_out.compression_ratio_stackelberg, 1);
         avg_procDT_over_K{var_iter, bs_iter} = mean(res_out.processing_stackelberg, 1);
@@ -99,12 +99,14 @@ end
 avg_T_over_K_matrix = zeros(variation_max, num_schemes);
 avg_distortion_over_K_matrix = zeros(variation_max, num_schemes);
 avg_utility_leader_over_K_matrix = zeros(variation_max, num_schemes);
+avg_iterations_over_K_matrix = zeros(variation_max, num_schemes);
 
 for var_iter = 1:variation_max
     for bs_iter = calc_schemes
         avg_T_over_K_matrix(var_iter, bs_iter) = avg_T_over_K{var_iter, bs_iter};
         avg_distortion_over_K_matrix(var_iter, bs_iter) = avg_distortion_over_K{var_iter, bs_iter};
         avg_utility_leader_over_K_matrix(var_iter, bs_iter) = avg_utility_leader_over_K{var_iter, bs_iter};
+        avg_iterations_over_K_matrix(var_iter, bs_iter) = avg_iterations_over_K(var_iter, bs_iter);
     end
 end
 
@@ -138,11 +140,11 @@ plot_order = [2 3 4 5 1]; % plotting order of series
 
 % Use generic plotting helpers (styles are handled internally)
 
-%% Plot the avg. completion time over the number of sensors K
+%% Plot the avg. leader cost over the number of sensors K
 file_name_K = 'var_K';
 
-fig_T_over_K = figure(1);
-fig_T_over_K = plot_metrics_vs_param( ...
+fig_cost_over_K = figure(1);
+fig_cost_over_K = plot_metrics_vs_param( ...
     range_K(:), ...
     avg_utility_leader_over_K_matrix(:, calc_schemes), ...
     legend_labels, ...
@@ -152,10 +154,10 @@ fig_T_over_K = plot_metrics_vs_param( ...
     'LegendLocation', 'southeast', ...
     'LineStyleMap', map_plotting, ...
     'PlotOrder', plot_order, ...
-    'FigureHandle', fig_T_over_K);
+    'FigureHandle', fig_cost_over_K);
 
-save_figure(fig_T_over_K, base_path, file_name_K)
-save_figure_globecom_folder(fig_T_over_K, base_path_two, file_name_K)
+save_figure(fig_cost_over_K, base_path, file_name_K)
+save_figure_globecom_folder(fig_cost_over_K, base_path_two, file_name_K)
 
 %% Plot the avg. compression ratio over the number of sensors K
 file_name_compratio = 'var_K_compratio';
@@ -202,5 +204,71 @@ fig_time_distortion_K = plot_time_distortion_composite( ...
 
 save_figure(fig_time_distortion_K, base_path, file_name_distortion)
 
+%% Plot the gain of proposed scheme vs baseline schemes (relative improvement)
+file_name_gain = 'var_K_gain';
+
+% Calculate relative improvement for utility leader (cost)
+% improvement = (baseline - proposed) / baseline, using calc_schemes indexing
+proposed_pos = 1;                 % position of proposed in calc_schemes
+baseline_pos = [2, 3, 4, 5];      % positions of bs1, bs2, bs3, centr in calc_schemes
+
+% Compute improvement curves using the matrix indexed by absolute scheme ids
+% Map calc_schemes positions to absolute indices in list_schemes for data access
+abs_indices = calc_schemes(baseline_pos);
+prop_abs_idx = calc_schemes(proposed_pos);
+
+gain_utility_leader = zeros(variation_max, length(baseline_pos));
+for i = 1:length(baseline_pos)
+    base_abs_idx = abs_indices(i);
+    gain_utility_leader(:, i) = (avg_utility_leader_over_K_matrix(:, base_abs_idx) - ...
+                                avg_utility_leader_over_K_matrix(:, prop_abs_idx)) ./ ...
+                                avg_utility_leader_over_K_matrix(:, base_abs_idx);
+end
+
+% Legends for gain plot (directly by calc_schemes positions)
+gain_legend_labels = legend_labels(baseline_pos);
+for i = 1:length(gain_legend_labels)
+    gain_legend_labels{i} = ['gain vs ' gain_legend_labels{i}];
+end
+
+fig_gain_over_K = figure(4);
+fig_gain_over_K = plot_metrics_vs_param( ...
+    range_K(:), ...
+    gain_utility_leader, ...
+    gain_legend_labels, ...
+    "number of sensors $K$", ...
+    "relative improvement of proposed scheme", ...
+    'XScale', 'linear', ...
+    'LegendLocation', 'best', ...
+    'LineStyleMap', [2 3 4 5], ...
+    'PlotOrder', [1 2 3 4], ...
+    'FigureHandle', fig_gain_over_K);
+
+save_figure(fig_gain_over_K, base_path, file_name_gain)
+save_figure_globecom_folder(fig_gain_over_K, base_path_two, file_name_gain)
+
+%% Plot the average number of iterations over K
+file_name_iterations = 'var_K_iterations';
+
+iter_schemes = [1, 2, 3, 4]; % ps, bs1, bs2, bs3
+iter_legend_labels = legend_labels(iter_schemes);
+
+fig_iterations_over_K = figure(5);
+fig_iterations_over_K = plot_metrics_vs_param( ...
+    range_K(:), ...
+    avg_iterations_over_K_matrix(:, iter_schemes), ...
+    iter_legend_labels, ...
+    "number of sensors $K$", ...
+    "average number of iterations", ...
+    'XScale', 'linear', ...
+    'LegendLocation', 'best', ...
+    'LineStyleMap', [1 2 3 4], ...
+    'PlotOrder', [1 2 3 4], ...
+    'FigureHandle', fig_iterations_over_K);
+
+save_figure(fig_iterations_over_K, base_path, file_name_iterations)
+save_figure_globecom_folder(fig_iterations_over_K, base_path_two, file_name_iterations)
+
 %% Save the workspace
- save(fullfile(base_path, [file_name_K, '.mat']))
+% Figures and .mat saved under results/vary_parameters/var_K and results/plots_globecom/var_K for pub-ready plots
+save(fullfile(base_path, [file_name_K, '.mat']))
