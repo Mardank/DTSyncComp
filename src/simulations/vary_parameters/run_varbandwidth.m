@@ -26,7 +26,7 @@ sim_struct.sim_setting.t_step_min = 1e-15; % min time step for stability
 sim_struct.sim_param.scaling_time_distortion = 2;
 
 % Define sweep over bandwidth B
-variation_max = 8;
+variation_max = 16;
 min_bandwidth = 100;
 max_bandwidth = sim_struct.sim_param.B * 100;
 
