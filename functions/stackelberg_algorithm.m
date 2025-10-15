@@ -126,6 +126,8 @@ function res_out = stackelberg_algorithm(sim_struct)
             'bandwidth_k_over_l', bandwidth_k_over_l(:, 1:l_iter), ... % Bandwidths over iterations
             'processing_freq_server_k_over_l', processing_freq_server_k_over_l(:, 1:l_iter), ... % Server freqs over iterations
             'T_total_over_l', T_total_over_l(:, 1:l_iter), ... % Total time per iteration
+            'utility_leader_over_l', utility_leader_l(:, 1:l_iter), ... % Objective per iteration
+            'distortion_measure_over_l', distortion_measure_l(:, 1:l_iter), ... % Distortion per iteration
             'T_opt', T_total_over_l(l_iter), ... % Final total time
             'distortion_measure', distortion_measure_l(l_iter), ... % Final distortion
             'utility_leader', utility_leader_l(l_iter), ... % Final utility
