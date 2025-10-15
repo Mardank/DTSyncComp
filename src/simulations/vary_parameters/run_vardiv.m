@@ -27,7 +27,7 @@ sim_struct.sim_param.lambda_init_const = 0.05;
 
 % Define sweep over diversity parameter div_scenario \in [0, 1)
 % Note: Avoiding div_scenario = 1.0 to prevent extreme heterogeneity
-num_div = 8;
+num_div = 16;
 min_div = 0.0;
 step_div = 1/num_div;
 max_div = 1.0 - step_div;

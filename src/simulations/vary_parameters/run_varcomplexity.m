@@ -21,7 +21,7 @@ sim_struct.sim_setting.t_step_min = 1e-15; % min time step for stability
 % sim_struct.sim_param.scaling_time_distortion = 0.03;
 
 % Define sweep over processing complexity c_k per user
-variation_max = 8;
+variation_max = 16;
 min_complexity = 1 * 1e2;
 max_complexity = 1 * 1e4;
 range_complexity = logspace(log10(min_complexity), log10(max_complexity), variation_max);
