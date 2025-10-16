@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{pdfpages}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{subcaption}
+
+% Set page margins
+\geometry{a4paper, margin=0.5in}
+
+% Title
+\title{Variable Compression Ratio Max Analysis Results}
+\author{Compression Stackelberg Study}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+% Create a 2x3 grid of the PDFs
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{var_compratio_max.pdf}
+    \caption{Variable Compression Ratio Max}
+    \label{fig:var_compratio_max}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{var_compratio_max_compratio.pdf}
+    \caption{Compression Ratio}
+    \label{fig:var_compratio_max_compratio}
+\end{subfigure}
+
+\vspace{0.5cm}
+
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{var_compratio_max_gain.pdf}
+    \caption{Gain}
+    \label{fig:var_compratio_max_gain}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{var_time_distortion_two_sided.pdf}
+    \caption{Time Distortion Two Sided}
+    \label{fig:var_complexity_bandwidth}
+\end{subfigure}
+
+\end{figure}
+
+\end{document}
+

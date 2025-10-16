@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{pdfpages}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{subcaption}
+
+% Set page margins
+\geometry{a4paper, margin=0.5in}
+
+% Title
+\title{Variable Bandwidth Analysis Results}
+\author{Compression Stackelberg Study}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+% Create a 2x2 grid of the PDFs
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{var_bandwidth.pdf}
+    \caption{Variable Bandwidth}
+    \label{fig:var_bandwidth}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{var_bandwidth_compratio.pdf}
+    \caption{Compression Ratio}
+    \label{fig:var_bandwidth_compratio}
+\end{subfigure}
+
+\vspace{0.5cm}
+
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{var_bandwidth_gain.pdf}
+    \caption{Gain}
+    \label{fig:var_bandwidth_gain}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{var_bandwidth_iterations.pdf}
+    \caption{Iterations}
+    \label{fig:var_bandwidth_iterations}
+\end{subfigure}
+\caption{Variable Bandwidth Analysis Results}
+\label{fig:all_results}
+\end{figure}
+
+\end{document}
