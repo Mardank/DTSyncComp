@@ -51,6 +51,16 @@ sim_param = sim_struct.sim_param;
 % Midpoint between 1 and the per-user maximum to ensure feasibility.
 compression_ratio_k_iter = 0.5*(1 + sim_env.compression_ratio_max_k(:));
 
+% If partial compression is enabled, fix non-participating sensors to no compression (beta=1)
+use_partial_compression = isfield(sim_struct, 'sim_setting') && ...
+    isfield(sim_struct.sim_setting, 'allow_partial_compression') && ...
+    sim_struct.sim_setting.allow_partial_compression && ...
+    isfield(sim_env, 'compression_participants');
+if use_partial_compression
+    idx_no_comp = ~sim_env.compression_participants(:);
+    compression_ratio_k_iter(idx_no_comp) = 1;
+end
+
 converged_sca = false;
 last_relchg = NaN;
 last_iter = 0;
@@ -86,8 +96,16 @@ for it = 1:max_it
 		    % C1 - Constraint bandwidth
 		    sum(bandwidth_k) <= sim_param.B;
     
-		    % C2 - Maximum and Minimum compression ratio
-		    1 <= compression_ratio_k <= sim_env.compression_ratio_max_k;
+            % C2 - Maximum and Minimum compression ratio
+            1 <= compression_ratio_k <= sim_env.compression_ratio_max_k;
+            % If partial compression is enabled, enforce beta_k == 1 for non-participants
+            if use_partial_compression
+                for k = 1:K
+                    if ~sim_env.compression_participants(k)
+                        compression_ratio_k(k) == 1;
+                    end
+                end
+            end
     
 		    % C3 - Constraint processing frequency
 		    sum(processing_freq_server_k) <= sim_param.C_DT;

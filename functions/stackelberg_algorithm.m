@@ -87,7 +87,15 @@ function res_out = stackelberg_algorithm(sim_struct)
         beta_opt_func = @(x, k) compression_ratio_follower_single(x, k, sim_struct);
         mu_opt_func = @(x, k) mu_transmission_follower_single(x, rate_k(k), k, sim_struct);
         
-        lambda_k_over_l(:, :, l_iter+1) = update_lambda_all_followers(lambda_k, rate_k, beta_opt_func, mu_opt_func, sim_struct);
+        % Choose dual update method based on compression settings
+        if sim_struct.sim_setting.allow_partial_compression
+            % Use subset update for partial compression scenarios
+            lambda_k_over_l(:, :, l_iter+1) = update_lambda_subset_followers(lambda_k, rate_k, beta_opt_func, mu_opt_func, sim_struct, ...
+                sim_struct.sim_env.compression_participants);
+        else
+            % Use full update for all sensors compressing
+            lambda_k_over_l(:, :, l_iter+1) = update_lambda_all_followers(lambda_k, rate_k, beta_opt_func, mu_opt_func, sim_struct);
+        end
         
         lambda_k = lambda_k_over_l(:,:,l_iter+1);
         

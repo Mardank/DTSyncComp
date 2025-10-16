@@ -39,5 +39,11 @@ function compression_ratio_out = compression_ratio_follower_single(lambda, k, si
     
     % Ensure compression ratio does not exceed maximum allowed value
     compression_ratio_out = min(compression_ratio_out, sim_env.compression_ratio_max_k(k));
+    
+    % Check if partial compression is enabled and if this sensor doesn't perform compression
+    if sim_struct.sim_setting.allow_partial_compression && isfield(sim_env, 'compression_participants') && ~sim_env.compression_participants(k)
+        % Sensor doesn't perform compression, set ratio to 1 (no compression)
+        compression_ratio_out = 1;
+    end
 end
 
