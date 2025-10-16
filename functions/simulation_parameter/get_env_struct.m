@@ -22,6 +22,7 @@ function sim_envoirment_out = get_env_struct(K, sim_param)
 %		- 'Data_k': Data size for each user (Kx1 vector) [bits]
 %		- 'h_k': Channel fading coefficients (Kx1 vector)
 %		- 'H_k': Channel gain coefficients (Kx1 vector)
+%		- 'compression_participants': Boolean vector indicating which sensors perform compression (Kx1 vector)
 %
 %   NOTE: This function sets up the complete physical environment
 %   for the wireless communication simulation.
@@ -66,6 +67,14 @@ H_k = sqrt(sim_param.A_0) * distance_k.^(-sim_param.pathloss_exp/2) .* h_k;
 
 compression_ratio_max_k = sim_param.beta_max * ones(K, 1);
 
+% Generate random boolean vector for compression participants based on percentage
+num_compression_sensors = round(sim_param.compression_percentage * K);
+compression_participants = false(K, 1);
+if num_compression_sensors > 0
+    % Randomly select which sensors participate in compression
+    participant_indices = randperm(K, num_compression_sensors);
+    compression_participants(participant_indices) = true;
+end
 
 % Struct with the previously defined envoirment
 sim_envoirment_out = struct( ...
@@ -79,7 +88,8 @@ sim_envoirment_out = struct( ...
     'std_source_k', std_source_k, ... % Std. dev. of Gaussian source per user
 	'Data_k', Data_k, ... % Total data size per user [bits]
 	'h_k', h_k, ... % Small-scale fading coefficients per user
-	'H_k', H_k ... % Overall channel gain per user (path loss × fading) [dimensionless]
+	'H_k', H_k, ... % Overall channel gain per user (path loss × fading) [dimensionless]
+	'compression_participants', compression_participants ... % Boolean vector indicating which sensors perform compression
     );
 
 end

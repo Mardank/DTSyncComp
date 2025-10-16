@@ -27,6 +27,7 @@ function sim_setting_out = get_setting_struct()
 %      - 'plot_results': Plot final results (false)
 %      - 'fixed_processing_freq_server_k': Fix processing frequency (false)
 %      - 'fixed_bandwidth_k': Fix bandwidth allocation (false)
+%      - 'allow_partial_compression': Allow sensors to not perform compression (true)
 %
 %   NOTE: This function provides default settings that can be modified
 %   to customize the simulation behavior.
@@ -49,7 +50,8 @@ sim_setting_out = struct( ...
     'MC_max_bound', 1000, ... % MC realizations pre-generated for buffers
     'MC_max', 20, ... % MC realizations actually used
     'fixed_processing_freq_server_k', false, ... % Fix server processing freq (if true)
-    'fixed_bandwidth_k', false ... % Fix bandwidth allocation (if true)
+    'fixed_bandwidth_k', false, ... % Fix bandwidth allocation (if true)
+    'allow_partial_compression', false ... % Allow sensors to not perform compression (if true)
     );
 
 end

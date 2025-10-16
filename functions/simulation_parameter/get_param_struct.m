@@ -23,6 +23,7 @@ function sim_param_out = get_param_struct()
 %    	- 'std_fronthaul_sigma', Standard deviation of the fronthaul channel
 %    	- 'factor_backhaul', Factor for calculating the max rate in backhaul channel
 %    	- 'X', Amount of data in one data block [bit]
+%    	- 'compression_percentage', Percentage of sensors that perform data compression [0-1]
 
 sim_param_out = struct( ...
     'A_0', {db2pow(-30)}, ... % Reference channel power at 1 m (linear power)
@@ -45,7 +46,8 @@ sim_param_out = struct( ...
     'std_source_k_equal', {1.5}, ... % Std. dev. of Gaussian source per user
     'num_source_symbols_k_equal', {800}, ... % Number of source symbols per user
     'div_scenario', {0.6}, ... % Heterogeneity factor across users (0=uniform, 1=highly diverse)
-    'scaling_time_distortion', {2} ... % Weight for time–distortion trade-off in objective
+    'scaling_time_distortion', {2}, ... % Weight for time–distortion trade-off in objective
+    'compression_percentage', {0.7} ... % Percentage of sensors that perform data compression [0-1]
     );
 
 end

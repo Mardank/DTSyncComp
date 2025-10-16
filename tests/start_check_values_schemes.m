@@ -1,9 +1,9 @@
 
 clear
 
-% rng(50, 'twister')
+rng(50, 'twister')
 
-K = 4;
+K = 16;
 div_scenario = 0.6;
 
 sim_struct = get_complete_struct(K, div_scenario);
@@ -31,27 +31,8 @@ mc_iter = 1;
 res_out = stackelberg_algorithm(sim_struct);
 fprintf('proposed:\tU^l(l = %d) = %f;\n', res_out.num_iteration, res_out.utility_leader);
 
-% %% Baseline scheme 1
-% sim_struct.baseline_mode = "bs1";
-% res_out_bs1 = stackelberg_algorithm(sim_struct);
-% fprintf('bs1:\tU^l(l = %d) = %f;\n', res_out_bs1.num_iteration, res_out_bs1.utility_leader);
-% 
-% %% Baseline scheme 2
-% sim_struct.baseline_mode = "bs2";
-% res_out_bs2 = stackelberg_algorithm(sim_struct);
-% fprintf('bs2:\tU^l(l = %d) = %f;\n', res_out_bs2.num_iteration, res_out_bs2.utility_leader);
-% 
-% %% Baseline scheme 3
-% sim_struct.baseline_mode = "bs3";
-% res_out_bs3 = stackelberg_algorithm(sim_struct);
-% fprintf('bs3:\tU^l(l = %d) = %f;\n', res_out_bs3.num_iteration, res_out_bs3.utility_leader);
+%% Test
+sim_struct.sim_setting.allow_partial_compression = true;
 
-%% Centralized solution
-sim_struct.baseline_mode = "centr";
-res_out_centr = stackelberg_algorithm(sim_struct);
-fprintf('centr:\tU^l = %f;\n', res_out_centr.utility_leader);
-
-%% worst case scheme
-sim_struct.baseline_mode = "wc";
-res_out_wc = stackelberg_algorithm(sim_struct);
-fprintf('wc:\tU^l = %f;\n', res_out_wc.utility_leader);
+res_out = stackelberg_algorithm(sim_struct);
+fprintf('proposed:\tU^l(l = %d) = %f;\n', res_out.num_iteration, res_out.utility_leader);
