@@ -98,6 +98,7 @@ for it = 1:max_it
     
             % C2 - Maximum and Minimum compression ratio
             1 <= compression_ratio_k <= sim_env.compression_ratio_max_k;
+            
             % If partial compression is enabled, enforce beta_k == 1 for non-participants
             if use_partial_compression
                 for k = 1:K

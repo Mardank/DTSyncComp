@@ -14,7 +14,7 @@ div_scenario = 0.6;
 % Build simulation structure and set simulation controls
 sim_struct = get_complete_struct(K, div_scenario);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 100; % Monte Carlo iterations
+sim_struct.sim_setting.MC_max = 500; % Monte Carlo iterations
 sim_struct.sim_setting.t_step_min = 1e-15; % min time step for stability
 
 % Initialization for dual variable and optional scaling

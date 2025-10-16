@@ -14,20 +14,15 @@ div_scenario = 0.6;
 % Build simulation structure and set simulation controls
 sim_struct = get_complete_struct(K, div_scenario);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 100; % Monte Carlo iterations
+sim_struct.sim_setting.MC_max = 500; % Monte Carlo iterations
 sim_struct.sim_setting.t_step_min = 1e-15; % min time step for stability
-
-% Default environment and parameters
-% sim_struct = update_complexity_k_equal(sim_struct, 1.25 * 1e3);
-% sim_struct.sim_env = get_env_struct(K, sim_struct.sim_param);
-% sim_struct.sim_param.C_DT = sim_struct.sim_param.C_DT * 5;
 
 % Weight of distortion term in combined objective plots
 sim_struct.sim_param.scaling_time_distortion = 2;
 
 % Define sweep over bandwidth B
 variation_max = 16;
-min_bandwidth = 100;
+min_bandwidth = 5;
 max_bandwidth = sim_struct.sim_param.B * 100;
 
 % Log-spaced bandwidths to cover several orders of magnitude
@@ -58,7 +53,7 @@ avg_T_proc_over_bandwidth = zeros(variation_max, num_schemes, K);
 
 %% iterate over the parameter
 % Parallel loop over bandwidth values; for each B, run all baseline schemes.
-parfor var_iter = 1:variation_max
+for var_iter = 1:variation_max
     sim_struct_local = sim_struct;
     fprintf('Started VarBandwidth: %d/%d;\n', var_iter, variation_max)
 

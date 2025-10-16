@@ -14,7 +14,7 @@ div_scenario = 0.6;
 % Build simulation structure and set simulation controls
 sim_struct = get_complete_struct(K, div_scenario);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 100; % Monte Carlo iterations
+sim_struct.sim_setting.MC_max = 500; % Monte Carlo iterations
 sim_struct.sim_setting.t_step_min = 1e-12; % min time step for stability
 
 % Initialization for dual variable and optional scaling
@@ -37,12 +37,13 @@ default_compratio_max_k = sim_struct.sim_env.compression_ratio_max_k;
 list_schemes = ["ps", "bs1", "bs2", "bs3", "wc", "centr"];
 num_schemes = length(list_schemes);
 
-calc_schemes = [1, 2, 3, 4, 5];
+calc_schemes = [1, 2, 3, 4, 5, 6];
 
 % Create result range over variation and schemes
 avg_T_over_compratio_max = zeros(variation_max, num_schemes);
 avg_distortion_over_compratio_max = zeros(variation_max, num_schemes);
 avg_utility_leader_over_compratio_max = zeros(variation_max, num_schemes);
+avg_iterations_over_compratio_max = zeros(variation_max, num_schemes);
 
 % Per-user averages for additional diagnostics
 avg_compratio_over_compratio_max = zeros(variation_max, num_schemes, K);
@@ -76,6 +77,7 @@ parfor var_iter = 1:variation_max
         avg_T_over_compratio_max(var_iter, bs_iter) = mean(res_out.T_total_stackelberg);
         avg_distortion_over_compratio_max(var_iter, bs_iter) = mean(res_out.distortion_measure_stackelberg);
         avg_utility_leader_over_compratio_max(var_iter, bs_iter) = mean(res_out.utility_leader_stackelberg);
+        avg_iterations_over_compratio_max(var_iter, bs_iter) = res_out.avg_iterations;
 
         avg_compratio_over_compratio_max(var_iter, bs_iter, :) = mean(res_out.compression_ratio_stackelberg, 1);
         avg_procDT_over_compratio_max(var_iter, bs_iter, :) = mean(res_out.processing_stackelberg, 1);
@@ -115,8 +117,8 @@ gen_output_folder(base_path_two)
 
 legend_labels = added_legend;
 
-map_plotting = [1 2 3 4 6]; % style index mapping
-plot_order = [2 4 5 1 3]; % plotting order of series
+map_plotting = [1 2 3 4 6 5]; % style index mapping
+plot_order = [2 4 5 6 1 3]; % plotting order of series
 
 % Use generic plotting helpers (styles are handled internally)
 
