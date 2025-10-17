@@ -29,7 +29,7 @@ function sim_complete_out = get_complete_struct(K, div_scenario_in)
     % Get base simulation parameters
     sim_param = get_param_struct();
     sim_param.div_scenario = div_scenario_in;
-
+    
     % Generate environment and settings structures
     sim_env = get_env_struct(K, sim_param);
     sim_setting = get_setting_struct();

@@ -21,6 +21,9 @@ function result_leader = leader_opt_problem_minmax_ps(lambda_k, sim_struct)
     distortion_k = get_distortion_rate_func(compression_ratio_k, sim_struct);
     distortion_measure = func_distortion_measure(distortion_k, sim_struct);
 
+    if sim_struct.sim_setting.save_runtimes
+        cvx_tic;
+    end
     % === Optimize bandwidth and processing ===
     cvx_begin
         cvx_solver mosek
@@ -57,6 +60,8 @@ function result_leader = leader_opt_problem_minmax_ps(lambda_k, sim_struct)
     
     cvx_end
 
+    run_time = cvx_toc;
+    cvx_run_time = sum(run_time(3:5));
     % Diagnostics
     if cvx_status ~= "Solved"
         fprintf('\t\t\tCVX status is not "%s"\n', cvx_status)
