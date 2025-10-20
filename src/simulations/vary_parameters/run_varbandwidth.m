@@ -53,7 +53,7 @@ avg_T_proc_over_bandwidth = zeros(variation_max, num_schemes, K);
 
 %% iterate over the parameter
 % Parallel loop over bandwidth values; for each B, run all baseline schemes.
-for var_iter = 1:variation_max
+parfor var_iter = 1:variation_max
     sim_struct_local = sim_struct;
     fprintf('Started VarBandwidth: %d/%d;\n', var_iter, variation_max)
 
