@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{pdfpages}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{subcaption}
+
+% Set page margins
+\geometry{a4paper, margin=0.5in}
+
+% Title
+\title{Variable Div Analysis Results}
+\author{Compression Stackelberg Study}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+% Create a 1x3 grid of the PDFs (since only 3 PDFs)
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{var_div.pdf}
+    \caption{Variable Div}
+    \label{fig:var_div}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{var_div_compratio.pdf}
+    \caption{Compression Ratio}
+    \label{fig:var_div_compratio}
+\end{subfigure}
+
+\vspace{0.5cm}
+
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{var_div_gain.pdf}
+    \caption{Gain}
+    \label{fig:var_div_gain}
+\end{subfigure}
+\caption{Variable Div Analysis Results}
+\label{fig:all_results}
+\end{figure}
+
+\end{document}
+

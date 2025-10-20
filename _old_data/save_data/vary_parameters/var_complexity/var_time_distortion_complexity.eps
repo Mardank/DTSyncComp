@@ -1,0 +1,3885 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%Creator: (MATLAB, The Mathworks, Inc. Version 24.1.0.2537033 \(R2024a\). Operating System: Linux)
+%%Title: results/vary_parameters/var_complexity/var_time_distortion_complexity.eps
+%%CreationDate: 2025-10-19T18:46:16
+%%Pages: (atend)
+%%BoundingBox:    57    12   515   395
+%%LanguageLevel: 3
+%%EndComments
+%%BeginProlog
+%%BeginResource: procset (Apache XML Graphics Std ProcSet) 1.2 0
+%%Version: 1.2 0
+%%Copyright: (Copyright 2001-2003,2010 The Apache Software Foundation. License terms: http://www.apache.org/licenses/LICENSE-2.0)
+/bd{bind def}bind def
+/ld{load def}bd
+/GR/grestore ld
+/GS/gsave ld
+/RM/rmoveto ld
+/C/curveto ld
+/t/show ld
+/L/lineto ld
+/ML/setmiterlimit ld
+/CT/concat ld
+/f/fill ld
+/N/newpath ld
+/S/stroke ld
+/CC/setcmykcolor ld
+/A/ashow ld
+/cp/closepath ld
+/RC/setrgbcolor ld
+/LJ/setlinejoin ld
+/GC/setgray ld
+/LW/setlinewidth ld
+/M/moveto ld
+/re {4 2 roll M
+1 index 0 rlineto
+0 exch rlineto
+neg 0 rlineto
+cp } bd
+/_ctm matrix def
+/_tm matrix def
+/BT { _ctm currentmatrix pop matrix _tm copy pop 0 0 moveto } bd
+/ET { _ctm setmatrix } bd
+/iTm { _ctm setmatrix _tm concat } bd
+/Tm { _tm astore pop iTm 0 0 moveto } bd
+/ux 0.0 def
+/uy 0.0 def
+/F {
+  /Tp exch def
+  /Tf exch def
+  Tf findfont Tp scalefont setfont
+  /cf Tf def  /cs Tp def
+} bd
+/ULS {currentpoint /uy exch def /ux exch def} bd
+/ULE {
+  /Tcx currentpoint pop def
+  gsave
+  newpath
+  cf findfont cs scalefont dup
+  /FontMatrix get 0 get /Ts exch def /FontInfo get dup
+  /UnderlinePosition get Ts mul /To exch def
+  /UnderlineThickness get Ts mul /Tt exch def
+  ux uy To add moveto  Tcx uy To add lineto
+  Tt setlinewidth stroke
+  grestore
+} bd
+/OLE {
+  /Tcx currentpoint pop def
+  gsave
+  newpath
+  cf findfont cs scalefont dup
+  /FontMatrix get 0 get /Ts exch def /FontInfo get dup
+  /UnderlinePosition get Ts mul /To exch def
+  /UnderlineThickness get Ts mul /Tt exch def
+  ux uy To add cs add moveto Tcx uy To add cs add lineto
+  Tt setlinewidth stroke
+  grestore
+} bd
+/SOE {
+  /Tcx currentpoint pop def
+  gsave
+  newpath
+  cf findfont cs scalefont dup
+  /FontMatrix get 0 get /Ts exch def /FontInfo get dup
+  /UnderlinePosition get Ts mul /To exch def
+  /UnderlineThickness get Ts mul /Tt exch def
+  ux uy To add cs 10 mul 26 idiv add moveto Tcx uy To add cs 10 mul 26 idiv add lineto
+  Tt setlinewidth stroke
+  grestore
+} bd
+/QT {
+/Y22 exch store
+/X22 exch store
+/Y21 exch store
+/X21 exch store
+currentpoint
+/Y21 load 2 mul add 3 div exch
+/X21 load 2 mul add 3 div exch
+/X21 load 2 mul /X22 load add 3 div
+/Y21 load 2 mul /Y22 load add 3 div
+/X22 load /Y22 load curveto
+} bd
+/SSPD {
+dup length /d exch dict def
+{
+/v exch def
+/k exch def
+currentpagedevice k known {
+/cpdv currentpagedevice k get def
+v cpdv ne {
+/upd false def
+/nullv v type /nulltype eq def
+/nullcpdv cpdv type /nulltype eq def
+nullv nullcpdv or
+{
+/upd true def
+} {
+/sametype v type cpdv type eq def
+sametype {
+v type /arraytype eq {
+/vlen v length def
+/cpdvlen cpdv length def
+vlen cpdvlen eq {
+0 1 vlen 1 sub {
+/i exch def
+/obj v i get def
+/cpdobj cpdv i get def
+obj cpdobj ne {
+/upd true def
+exit
+} if
+} for
+} {
+/upd true def
+} ifelse
+} {
+v type /dicttype eq {
+v {
+/dv exch def
+/dk exch def
+/cpddv cpdv dk get def
+dv cpddv ne {
+/upd true def
+exit
+} if
+} forall
+} {
+/upd true def
+} ifelse
+} ifelse
+} if
+} ifelse
+upd true eq {
+d k v put
+} if
+} if
+} if
+} forall
+d length 0 gt {
+d setpagedevice
+} if
+} bd
+/RE { % /NewFontName [NewEncodingArray] /FontName RE -
+  findfont dup length dict begin
+  {
+    1 index /FID ne
+    {def} {pop pop} ifelse
+  } forall
+  /Encoding exch def
+  /FontName 1 index def
+  currentdict definefont pop
+  end
+} bind def
+%%EndResource
+%%BeginResource: procset (Apache XML Graphics EPS ProcSet) 1.0 0
+%%Version: 1.0 0
+%%Copyright: (Copyright 2002-2003 The Apache Software Foundation. License terms: http://www.apache.org/licenses/LICENSE-2.0)
+/BeginEPSF { %def
+/b4_Inc_state save def         % Save state for cleanup
+/dict_count countdictstack def % Count objects on dict stack
+/op_count count 1 sub def      % Count objects on operand stack
+userdict begin                 % Push userdict on dict stack
+/showpage { } def              % Redefine showpage, { } = null proc
+0 setgray 0 setlinecap         % Prepare graphics state
+1 setlinewidth 0 setlinejoin
+10 setmiterlimit [ ] 0 setdash newpath
+/languagelevel where           % If level not equal to 1 then
+{pop languagelevel             % set strokeadjust and
+1 ne                           % overprint to their defaults.
+{false setstrokeadjust false setoverprint
+} if
+} if
+} bd
+/EndEPSF { %def
+count op_count sub {pop} repeat            % Clean up stacks
+countdictstack dict_count sub {end} repeat
+b4_Inc_state restore
+} bd
+%%EndResource
+%FOPBeginFontDict
+%%IncludeResource: font Courier-Oblique
+%%IncludeResource: font Courier-BoldOblique
+%%IncludeResource: font Courier-Bold
+%%IncludeResource: font ZapfDingbats
+%%IncludeResource: font Symbol
+%%IncludeResource: font Helvetica
+%%IncludeResource: font Helvetica-Oblique
+%%IncludeResource: font Helvetica-Bold
+%%IncludeResource: font Helvetica-BoldOblique
+%%IncludeResource: font Times-Roman
+%%IncludeResource: font Times-Italic
+%%IncludeResource: font Times-Bold
+%%IncludeResource: font Times-BoldItalic
+%%IncludeResource: font Courier
+%FOPEndFontDict
+%%BeginResource: encoding WinAnsiEncoding
+/WinAnsiEncoding [
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /space /exclam /quotedbl
+/numbersign /dollar /percent /ampersand /quotesingle
+/parenleft /parenright /asterisk /plus /comma
+/hyphen /period /slash /zero /one
+/two /three /four /five /six
+/seven /eight /nine /colon /semicolon
+/less /equal /greater /question /at
+/A /B /C /D /E
+/F /G /H /I /J
+/K /L /M /N /O
+/P /Q /R /S /T
+/U /V /W /X /Y
+/Z /bracketleft /backslash /bracketright /asciicircum
+/underscore /quoteleft /a /b /c
+/d /e /f /g /h
+/i /j /k /l /m
+/n /o /p /q /r
+/s /t /u /v /w
+/x /y /z /braceleft /bar
+/braceright /asciitilde /bullet /Euro /bullet
+/quotesinglbase /florin /quotedblbase /ellipsis /dagger
+/daggerdbl /circumflex /perthousand /Scaron /guilsinglleft
+/OE /bullet /Zcaron /bullet /bullet
+/quoteleft /quoteright /quotedblleft /quotedblright /bullet
+/endash /emdash /asciitilde /trademark /scaron
+/guilsinglright /oe /bullet /zcaron /Ydieresis
+/space /exclamdown /cent /sterling /currency
+/yen /brokenbar /section /dieresis /copyright
+/ordfeminine /guillemotleft /logicalnot /sfthyphen /registered
+/macron /degree /plusminus /twosuperior /threesuperior
+/acute /mu /paragraph /middot /cedilla
+/onesuperior /ordmasculine /guillemotright /onequarter /onehalf
+/threequarters /questiondown /Agrave /Aacute /Acircumflex
+/Atilde /Adieresis /Aring /AE /Ccedilla
+/Egrave /Eacute /Ecircumflex /Edieresis /Igrave
+/Iacute /Icircumflex /Idieresis /Eth /Ntilde
+/Ograve /Oacute /Ocircumflex /Otilde /Odieresis
+/multiply /Oslash /Ugrave /Uacute /Ucircumflex
+/Udieresis /Yacute /Thorn /germandbls /agrave
+/aacute /acircumflex /atilde /adieresis /aring
+/ae /ccedilla /egrave /eacute /ecircumflex
+/edieresis /igrave /iacute /icircumflex /idieresis
+/eth /ntilde /ograve /oacute /ocircumflex
+/otilde /odieresis /divide /oslash /ugrave
+/uacute /ucircumflex /udieresis /yacute /thorn
+/ydieresis
+] def
+%%EndResource
+%FOPBeginFontReencode
+/Courier-Oblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier-Oblique exch definefont pop
+/Courier-BoldOblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier-BoldOblique exch definefont pop
+/Courier-Bold findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier-Bold exch definefont pop
+/Helvetica findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica exch definefont pop
+/Helvetica-Oblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica-Oblique exch definefont pop
+/Helvetica-Bold findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica-Bold exch definefont pop
+/Helvetica-BoldOblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica-BoldOblique exch definefont pop
+/Times-Roman findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-Roman exch definefont pop
+/Times-Italic findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-Italic exch definefont pop
+/Times-Bold findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-Bold exch definefont pop
+/Times-BoldItalic findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-BoldItalic exch definefont pop
+/Courier findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier exch definefont pop
+%FOPEndFontReencode
+%%EndProlog
+%%Page: 1 1
+%%PageBoundingBox: 0 0 560 420
+%%BeginPageSetup
+N
+   57    12 M
+  572    12 L
+  572   407 L
+   57   407 L
+cp
+clip
+[1 0 0 -1 0 420] CT
+%%EndPageSetup
+GS
+1 GC
+N
+0 0 560 420 re
+f
+GR
+GS
+1 GC
+N
+0 0 560 420 re
+f
+GR
+GS
+1 GC
+N
+73 374 M
+507 374 L
+507 31 L
+73 31 L
+cp
+f
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+0.5 LW
+N
+138.324 374 M
+138.324 31 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+0.5 LW
+N
+176.535 374 M
+176.535 31 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+0.5 LW
+N
+203.647 374 M
+203.647 31 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+0.5 LW
+N
+224.676 374 M
+224.676 31 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+0.5 LW
+N
+241.859 374 M
+241.859 31 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+0.5 LW
+N
+256.386 374 M
+256.386 31 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+0.5 LW
+N
+268.971 374 M
+268.971 31 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+0.5 LW
+N
+280.071 374 M
+280.071 31 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+0.5 LW
+N
+355.324 374 M
+355.324 31 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+0.5 LW
+N
+393.535 374 M
+393.535 31 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+0.5 LW
+N
+420.647 374 M
+420.647 31 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+0.5 LW
+N
+441.676 374 M
+441.676 31 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+0.5 LW
+N
+458.859 374 M
+458.859 31 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+0.5 LW
+N
+473.386 374 M
+473.386 31 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+0.5 LW
+N
+485.971 374 M
+485.971 31 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+0.5 LW
+N
+497.071 374 M
+497.071 31 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+0.5 LW
+N
+73 374 M
+73 31 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+0.5 LW
+N
+290 374 M
+290 31 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+0.5 LW
+N
+507 374 M
+507 31 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+0.5 LW
+N
+507 374 M
+73 374 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+0.5 LW
+N
+507 316.833 M
+73 316.833 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+0.5 LW
+N
+507 259.667 M
+73 259.667 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+0.5 LW
+N
+507 202.5 M
+73 202.5 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+0.5 LW
+N
+507 145.333 M
+73 145.333 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+0.5 LW
+N
+507 88.167 M
+73 88.167 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+0.5 LW
+N
+507 31 M
+73 31 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+73 374 M
+507 374 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+73 31 M
+507 31 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+73 374 M
+73 369.66 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+290 374 M
+290 369.66 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+507 374 M
+507 369.66 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+73 31 M
+73 35.34 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+290 31 M
+290 35.34 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+507 31 M
+507 35.34 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+73 374 M
+73 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+138.324 374 M
+138.324 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+176.535 374 M
+176.535 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+203.647 374 M
+203.647 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+224.676 374 M
+224.676 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+241.859 374 M
+241.859 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+256.386 374 M
+256.386 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+268.971 374 M
+268.971 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+280.071 374 M
+280.071 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+290 374 M
+290 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+355.324 374 M
+355.324 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+393.535 374 M
+393.535 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+420.647 374 M
+420.647 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+441.676 374 M
+441.676 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+458.859 374 M
+458.859 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+473.386 374 M
+473.386 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+485.971 374 M
+485.971 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+497.071 374 M
+497.071 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+507 374 M
+507 371.83 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+73 31 M
+73 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+138.324 31 M
+138.324 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+176.535 31 M
+176.535 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+203.647 31 M
+203.647 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+224.676 31 M
+224.676 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+241.859 31 M
+241.859 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+256.386 31 M
+256.386 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+268.971 31 M
+268.971 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+280.071 31 M
+280.071 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+290 31 M
+290 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+355.324 31 M
+355.324 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+393.535 31 M
+393.535 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+420.647 31 M
+420.647 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+441.676 31 M
+441.676 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+458.859 31 M
+458.859 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+473.386 31 M
+473.386 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+485.971 31 M
+485.971 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+497.071 31 M
+497.071 33.17 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+507 31 M
+507 33.17 L
+S
+GR
+GS
+[1 0 0 1 73 378.39999] CT
+0.149 GC
+N
+-7.291 10.08 M
+-7.291 9.658 L
+-5.791 9.658 -5.791 9.283 QT
+-5.791 2.971 L
+-6.4 3.283 -7.353 3.283 QT
+-7.353 2.861 L
+-5.884 2.861 -5.134 2.08 QT
+-4.963 2.08 L
+-4.931 2.08 -4.892 2.119 QT
+-4.853 2.158 -4.853 2.189 QT
+-4.853 9.283 L
+-4.853 9.658 -3.353 9.658 QT
+-3.353 10.08 L
+-7.291 10.08 L
+cp
+f
+GR
+GS
+[1 0 0 1 73 378.39999] CT
+0.149 GC
+N
+0.6 10.346 M
+-0.869 10.346 -1.4 9.135 QT
+-1.931 7.924 -1.931 6.252 QT
+-1.931 5.205 -1.744 4.291 QT
+-1.556 3.377 -0.986 2.728 QT
+-0.416 2.08 0.6 2.08 QT
+1.397 2.08 1.897 2.471 QT
+2.397 2.861 2.662 3.471 QT
+2.928 4.08 3.022 4.783 QT
+3.116 5.486 3.116 6.252 QT
+3.116 7.283 2.928 8.182 QT
+2.741 9.08 2.186 9.713 QT
+1.631 10.346 0.6 10.346 QT
+cp
+0.6 10.033 M
+1.272 10.033 1.6 9.346 QT
+1.928 8.658 2.006 7.83 QT
+2.084 7.002 2.084 6.064 QT
+2.084 5.158 2.006 4.392 QT
+1.928 3.627 1.6 3.01 QT
+1.272 2.392 0.6 2.392 QT
+-0.072 2.392 -0.4 3.017 QT
+-0.728 3.642 -0.806 4.4 QT
+-0.884 5.158 -0.884 6.064 QT
+-0.884 6.721 -0.853 7.314 QT
+-0.822 7.908 -0.681 8.541 QT
+-0.541 9.174 -0.228 9.603 QT
+0.084 10.033 0.6 10.033 QT
+cp
+f
+GR
+GS
+[1 0 0 1 73 378.39999] CT
+0.149 GC
+N
+4.006 5.725 M
+4.006 5.507 L
+4.006 5.491 4.022 5.46 QT
+5.256 4.085 L
+5.538 3.788 5.717 3.577 QT
+5.897 3.366 6.069 3.1 QT
+6.241 2.835 6.334 2.553 QT
+6.428 2.272 6.428 1.96 QT
+6.428 1.632 6.311 1.335 QT
+6.194 1.038 5.952 0.858 QT
+5.709 0.678 5.366 0.678 QT
+5.022 0.678 4.748 0.889 QT
+4.475 1.1 4.35 1.428 QT
+4.381 1.413 4.444 1.413 QT
+4.616 1.413 4.748 1.538 QT
+4.881 1.663 4.881 1.85 QT
+4.881 2.038 4.748 2.163 QT
+4.616 2.288 4.444 2.288 QT
+4.256 2.288 4.131 2.155 QT
+4.006 2.022 4.006 1.85 QT
+4.006 1.553 4.116 1.288 QT
+4.225 1.022 4.436 0.819 QT
+4.647 0.616 4.92 0.507 QT
+5.194 0.397 5.491 0.397 QT
+5.944 0.397 6.342 0.592 QT
+6.741 0.788 6.967 1.139 QT
+7.194 1.491 7.194 1.96 QT
+7.194 2.303 7.045 2.616 QT
+6.897 2.928 6.655 3.186 QT
+6.413 3.444 6.045 3.772 QT
+5.678 4.1 5.553 4.21 QT
+4.647 5.069 L
+5.413 5.069 L
+5.991 5.069 6.366 5.061 QT
+6.741 5.053 6.772 5.038 QT
+6.866 4.928 6.959 4.303 QT
+7.194 4.303 L
+6.975 5.725 L
+4.006 5.725 L
+cp
+f
+GR
+GS
+[1 0 0 1 290 378.39999] CT
+0.149 GC
+N
+/f1488180652{-7.291 10.08 M
+-7.291 9.658 L
+-5.791 9.658 -5.791 9.283 QT
+-5.791 2.971 L
+-6.4 3.283 -7.353 3.283 QT
+-7.353 2.861 L
+-5.884 2.861 -5.134 2.08 QT
+-4.963 2.08 L
+-4.931 2.08 -4.892 2.119 QT
+-4.853 2.158 -4.853 2.189 QT
+-4.853 9.283 L
+-4.853 9.658 -3.353 9.658 QT
+-3.353 10.08 L
+-7.291 10.08 L
+cp}def
+f1488180652
+f
+GR
+GS
+[1 0 0 1 290 378.39999] CT
+0.149 GC
+N
+/f-1541919962{0.6 10.346 M
+-0.869 10.346 -1.4 9.135 QT
+-1.931 7.924 -1.931 6.252 QT
+-1.931 5.205 -1.744 4.291 QT
+-1.556 3.377 -0.986 2.728 QT
+-0.416 2.08 0.6 2.08 QT
+1.397 2.08 1.897 2.471 QT
+2.397 2.861 2.662 3.471 QT
+2.928 4.08 3.022 4.783 QT
+3.116 5.486 3.116 6.252 QT
+3.116 7.283 2.928 8.182 QT
+2.741 9.08 2.186 9.713 QT
+1.631 10.346 0.6 10.346 QT
+cp
+0.6 10.033 M
+1.272 10.033 1.6 9.346 QT
+1.928 8.658 2.006 7.83 QT
+2.084 7.002 2.084 6.064 QT
+2.084 5.158 2.006 4.392 QT
+1.928 3.627 1.6 3.01 QT
+1.272 2.392 0.6 2.392 QT
+-0.072 2.392 -0.4 3.017 QT
+-0.728 3.642 -0.806 4.4 QT
+-0.884 5.158 -0.884 6.064 QT
+-0.884 6.721 -0.853 7.314 QT
+-0.822 7.908 -0.681 8.541 QT
+-0.541 9.174 -0.228 9.603 QT
+0.084 10.033 0.6 10.033 QT
+cp}def
+f-1541919962
+f
+GR
+GS
+[1 0 0 1 290 378.39999] CT
+0.149 GC
+N
+/f348189561{4.366 5.1 M
+4.553 5.382 4.866 5.514 QT
+5.178 5.647 5.553 5.647 QT
+6.006 5.647 6.202 5.249 QT
+6.397 4.85 6.397 4.35 QT
+6.397 4.116 6.358 3.889 QT
+6.319 3.663 6.225 3.467 QT
+6.131 3.272 5.959 3.155 QT
+5.788 3.038 5.538 3.038 QT
+5.006 3.038 L
+4.944 3.038 4.944 2.975 QT
+4.944 2.897 L
+4.944 2.835 5.006 2.835 QT
+5.444 2.803 L
+5.725 2.803 5.913 2.592 QT
+6.1 2.382 6.186 2.077 QT
+6.272 1.772 6.272 1.507 QT
+6.272 1.116 6.092 0.874 QT
+5.913 0.632 5.553 0.632 QT
+5.241 0.632 4.967 0.741 QT
+4.694 0.85 4.522 1.085 QT
+4.538 1.085 4.553 1.085 QT
+4.569 1.085 4.584 1.085 QT
+4.756 1.085 4.881 1.21 QT
+5.006 1.335 5.006 1.507 QT
+5.006 1.678 4.881 1.803 QT
+4.756 1.928 4.584 1.928 QT
+4.397 1.928 4.272 1.803 QT
+4.147 1.678 4.147 1.507 QT
+4.147 1.163 4.358 0.913 QT
+4.569 0.663 4.897 0.53 QT
+5.225 0.397 5.553 0.397 QT
+5.788 0.397 6.061 0.467 QT
+6.334 0.538 6.553 0.671 QT
+6.772 0.803 6.905 1.014 QT
+7.038 1.225 7.038 1.507 QT
+7.038 1.835 6.889 2.124 QT
+6.741 2.413 6.483 2.616 QT
+6.225 2.819 5.913 2.928 QT
+6.256 2.991 6.569 3.186 QT
+6.881 3.382 7.069 3.686 QT
+7.256 3.991 7.256 4.335 QT
+7.256 4.788 7.014 5.139 QT
+6.772 5.491 6.381 5.694 QT
+5.991 5.897 5.553 5.897 QT
+5.178 5.897 4.795 5.757 QT
+4.413 5.616 4.178 5.327 QT
+3.944 5.038 3.944 4.647 QT
+3.944 4.444 4.077 4.311 QT
+4.209 4.178 4.397 4.178 QT
+4.538 4.178 4.639 4.241 QT
+4.741 4.303 4.803 4.413 QT
+4.866 4.522 4.866 4.647 QT
+4.866 4.835 4.733 4.967 QT
+4.6 5.1 4.397 5.1 QT
+4.366 5.1 L
+cp}def
+f348189561
+f
+GR
+GS
+[1 0 0 1 507 378.39999] CT
+0.149 GC
+N
+f1488180652
+f
+GR
+GS
+[1 0 0 1 507 378.39999] CT
+0.149 GC
+N
+f-1541919962
+f
+GR
+GS
+[1 0 0 1 507 378.39999] CT
+0.149 GC
+N
+/f-1249152977{3.819 4.397 M
+3.819 4.116 L
+6.303 0.428 L
+6.319 0.397 6.381 0.397 QT
+6.491 0.397 L
+6.584 0.397 6.584 0.491 QT
+6.584 4.116 L
+7.366 4.116 L
+7.366 4.397 L
+6.584 4.397 L
+6.584 5.194 L
+6.584 5.35 6.819 5.397 QT
+7.053 5.444 7.366 5.444 QT
+7.366 5.725 L
+5.163 5.725 L
+5.163 5.444 L
+5.475 5.444 5.709 5.397 QT
+5.944 5.35 5.944 5.194 QT
+5.944 4.397 L
+3.819 4.397 L
+cp
+4.084 4.116 M
+5.991 4.116 L
+5.991 1.288 L
+4.084 4.116 L
+cp}def
+f-1249152977
+f
+GR
+GS
+[1 0 0 1 290.00021 393.79999] CT
+0.149 GC
+N
+/f2069812822{-36.053 11.229 M
+-36.834 11.229 -37.474 10.822 QT
+-38.115 10.416 -38.482 9.736 QT
+-38.849 9.057 -38.849 8.275 QT
+-38.849 7.51 -38.49 6.807 QT
+-38.131 6.104 -37.482 5.682 QT
+-36.834 5.26 -36.053 5.26 QT
+-35.287 5.26 -34.662 5.557 QT
+-34.037 5.854 -34.037 6.541 QT
+-34.037 6.791 -34.217 6.979 QT
+-34.396 7.166 -34.662 7.166 QT
+-34.912 7.166 -35.099 6.979 QT
+-35.287 6.791 -35.287 6.541 QT
+-35.287 6.307 -35.138 6.143 QT
+-34.99 5.979 -34.771 5.932 QT
+-35.224 5.635 -36.037 5.635 QT
+-36.662 5.635 -37.045 6.049 QT
+-37.428 6.463 -37.576 7.072 QT
+-37.724 7.682 -37.724 8.275 QT
+-37.724 8.916 -37.537 9.502 QT
+-37.349 10.088 -36.935 10.471 QT
+-36.521 10.854 -35.896 10.854 QT
+-35.271 10.854 -34.842 10.479 QT
+-34.412 10.104 -34.256 9.494 QT
+-34.256 9.416 -34.146 9.416 QT
+-33.99 9.416 L
+-33.959 9.416 -33.928 9.447 QT
+-33.896 9.479 -33.896 9.525 QT
+-33.896 9.557 L
+-34.084 10.338 -34.67 10.783 QT
+-35.256 11.229 -36.053 11.229 QT
+cp}def
+f2069812822
+f
+GR
+GS
+[1 0 0 1 290.00021 393.79999] CT
+0.149 GC
+N
+/f830429459{-30.17 11.229 M
+-30.951 11.229 -31.616 10.838 QT
+-32.28 10.447 -32.67 9.775 QT
+-33.061 9.104 -33.061 8.322 QT
+-33.061 7.729 -32.85 7.174 QT
+-32.639 6.619 -32.241 6.182 QT
+-31.842 5.744 -31.311 5.502 QT
+-30.78 5.26 -30.17 5.26 QT
+-29.373 5.26 -28.717 5.682 QT
+-28.061 6.104 -27.678 6.815 QT
+-27.295 7.525 -27.295 8.322 QT
+-27.295 9.104 -27.686 9.775 QT
+-28.076 10.447 -28.733 10.838 QT
+-29.389 11.229 -30.17 11.229 QT
+cp
+-30.17 10.854 M
+-29.123 10.854 -28.78 10.096 QT
+-28.436 9.338 -28.436 8.182 QT
+-28.436 7.525 -28.506 7.096 QT
+-28.576 6.666 -28.811 6.307 QT
+-28.951 6.104 -29.178 5.94 QT
+-29.405 5.775 -29.655 5.69 QT
+-29.905 5.604 -30.17 5.604 QT
+-30.576 5.604 -30.944 5.791 QT
+-31.311 5.979 -31.545 6.307 QT
+-31.795 6.682 -31.858 7.127 QT
+-31.92 7.572 -31.92 8.182 QT
+-31.92 8.9 -31.795 9.486 QT
+-31.67 10.072 -31.287 10.463 QT
+-30.905 10.854 -30.17 10.854 QT
+cp}def
+f830429459
+f
+GR
+GS
+[1 0 0 1 290.00021 393.79999] CT
+0.149 GC
+N
+/f1088435460{-26.43 11.088 M
+-26.43 10.635 L
+-25.992 10.635 -25.703 10.565 QT
+-25.414 10.494 -25.414 10.213 QT
+-25.414 6.666 L
+-25.414 6.322 -25.523 6.166 QT
+-25.633 6.01 -25.828 5.979 QT
+-26.023 5.947 -26.43 5.947 QT
+-26.43 5.479 L
+-24.555 5.338 L
+-24.555 6.619 L
+-24.289 6.057 -23.773 5.697 QT
+-23.258 5.338 -22.664 5.338 QT
+-21.164 5.338 -20.898 6.557 QT
+-20.648 6.01 -20.148 5.674 QT
+-19.648 5.338 -19.039 5.338 QT
+-18.461 5.338 -18.055 5.533 QT
+-17.648 5.729 -17.445 6.119 QT
+-17.242 6.51 -17.242 7.088 QT
+-17.242 10.213 L
+-17.242 10.494 -16.953 10.565 QT
+-16.664 10.635 -16.226 10.635 QT
+-16.226 11.088 L
+-19.195 11.088 L
+-19.195 10.635 L
+-18.758 10.635 -18.469 10.565 QT
+-18.18 10.494 -18.18 10.213 QT
+-18.18 7.135 L
+-18.18 6.479 -18.367 6.08 QT
+-18.555 5.682 -19.133 5.682 QT
+-19.883 5.682 -20.367 6.283 QT
+-20.851 6.885 -20.851 7.65 QT
+-20.851 10.213 L
+-20.851 10.494 -20.57 10.565 QT
+-20.289 10.635 -19.836 10.635 QT
+-19.836 11.088 L
+-22.82 11.088 L
+-22.82 10.635 L
+-22.367 10.635 -22.086 10.565 QT
+-21.805 10.494 -21.805 10.213 QT
+-21.805 7.135 L
+-21.805 6.494 -21.984 6.088 QT
+-22.164 5.682 -22.742 5.682 QT
+-23.492 5.682 -23.976 6.283 QT
+-24.461 6.885 -24.461 7.65 QT
+-24.461 10.213 L
+-24.461 10.494 -24.18 10.565 QT
+-23.898 10.635 -23.461 10.635 QT
+-23.461 11.088 L
+-26.43 11.088 L
+cp}def
+f1088435460
+f
+GR
+GS
+[1 0 0 1 290.00021 393.79999] CT
+0.149 GC
+N
+/f312149320{-15.476 13.604 M
+-15.476 13.15 L
+-15.039 13.15 -14.75 13.08 QT
+-14.461 13.01 -14.461 12.744 QT
+-14.461 6.479 L
+-14.461 6.119 -14.719 6.033 QT
+-14.976 5.947 -15.476 5.947 QT
+-15.476 5.479 L
+-13.555 5.338 L
+-13.555 6.15 L
+-13.211 5.76 -12.734 5.549 QT
+-12.258 5.338 -11.726 5.338 QT
+-10.961 5.338 -10.344 5.76 QT
+-9.726 6.182 -9.383 6.854 QT
+-9.039 7.525 -9.039 8.275 QT
+-9.039 9.072 -9.422 9.752 QT
+-9.805 10.432 -10.469 10.83 QT
+-11.133 11.229 -11.93 11.229 QT
+-12.867 11.229 -13.523 10.463 QT
+-13.523 12.744 L
+-13.523 13.01 -13.234 13.08 QT
+-12.945 13.15 -12.508 13.15 QT
+-12.508 13.604 L
+-15.476 13.604 L
+cp
+-13.523 9.822 M
+-13.289 10.291 -12.883 10.588 QT
+-12.476 10.885 -11.992 10.885 QT
+-11.555 10.885 -11.203 10.65 QT
+-10.851 10.416 -10.617 10.01 QT
+-10.383 9.604 -10.273 9.15 QT
+-10.164 8.697 -10.164 8.275 QT
+-10.164 7.76 -10.351 7.158 QT
+-10.539 6.557 -10.922 6.135 QT
+-11.305 5.713 -11.851 5.713 QT
+-12.383 5.713 -12.82 5.986 QT
+-13.258 6.26 -13.523 6.713 QT
+-13.523 9.822 L
+cp}def
+f312149320
+f
+GR
+GS
+[1 0 0 1 290.00021 393.79999] CT
+0.149 GC
+N
+/f951060501{-8.081 11.088 M
+-8.081 10.635 L
+-7.643 10.635 -7.354 10.565 QT
+-7.065 10.494 -7.065 10.213 QT
+-7.065 3.4 L
+-7.065 3.041 -7.174 2.885 QT
+-7.284 2.729 -7.479 2.697 QT
+-7.674 2.666 -8.081 2.666 QT
+-8.081 2.213 L
+-6.159 2.072 L
+-6.159 10.213 L
+-6.159 10.494 -5.87 10.565 QT
+-5.581 10.635 -5.143 10.635 QT
+-5.143 11.088 L
+-8.081 11.088 L
+cp}def
+f951060501
+f
+GR
+GS
+[1 0 0 1 290.00021 393.79999] CT
+0.149 GC
+N
+/f232465490{-1.586 11.229 M
+-2.383 11.229 -3.039 10.815 QT
+-3.695 10.4 -4.078 9.705 QT
+-4.461 9.01 -4.461 8.244 QT
+-4.461 7.479 -4.117 6.791 QT
+-3.773 6.104 -3.148 5.682 QT
+-2.523 5.26 -1.773 5.26 QT
+-1.164 5.26 -0.726 5.463 QT
+-0.289 5.666 0 6.018 QT
+0.289 6.369 0.43 6.854 QT
+0.57 7.338 0.57 7.916 QT
+0.57 8.088 0.445 8.088 QT
+-3.32 8.088 L
+-3.32 8.229 L
+-3.32 9.307 -2.883 10.08 QT
+-2.445 10.854 -1.461 10.854 QT
+-1.07 10.854 -0.726 10.674 QT
+-0.383 10.494 -0.133 10.182 QT
+0.117 9.869 0.195 9.494 QT
+0.211 9.463 0.25 9.424 QT
+0.289 9.385 0.32 9.385 QT
+0.445 9.385 L
+0.57 9.385 0.57 9.557 QT
+0.399 10.291 -0.211 10.76 QT
+-0.82 11.229 -1.586 11.229 QT
+cp
+-3.305 7.76 M
+-0.351 7.76 L
+-0.351 7.275 -0.484 6.775 QT
+-0.617 6.275 -0.937 5.94 QT
+-1.258 5.604 -1.773 5.604 QT
+-2.508 5.604 -2.906 6.291 QT
+-3.305 6.979 -3.305 7.76 QT
+cp}def
+f232465490
+f
+GR
+GS
+[1 0 0 1 290.00021 393.79999] CT
+0.149 GC
+N
+/f1626575105{1.203 11.088 M
+1.203 10.635 L
+1.703 10.635 2.14 10.44 QT
+2.578 10.244 2.875 9.869 QT
+4.062 8.354 L
+2.531 6.354 L
+2.297 6.072 2.031 6.01 QT
+1.765 5.947 1.265 5.947 QT
+1.265 5.479 L
+3.968 5.479 L
+3.968 5.947 L
+3.797 5.947 3.648 6.018 QT
+3.5 6.088 3.5 6.244 QT
+3.5 6.291 3.547 6.354 QT
+4.578 7.713 L
+5.359 6.713 L
+5.515 6.51 5.515 6.322 QT
+5.515 6.166 5.414 6.057 QT
+5.312 5.947 5.14 5.947 QT
+5.14 5.479 L
+7.531 5.479 L
+7.531 5.947 L
+7.031 5.947 6.593 6.135 QT
+6.156 6.322 5.843 6.713 QT
+4.812 8.025 L
+6.484 10.213 L
+6.734 10.51 7 10.572 QT
+7.265 10.635 7.75 10.635 QT
+7.75 11.088 L
+5.047 11.088 L
+5.047 10.635 L
+5.218 10.635 5.359 10.557 QT
+5.5 10.479 5.5 10.338 QT
+5.5 10.275 5.468 10.213 QT
+4.297 8.666 L
+3.359 9.869 L
+3.218 10.025 3.218 10.244 QT
+3.218 10.4 3.328 10.518 QT
+3.437 10.635 3.578 10.635 QT
+3.578 11.088 L
+1.203 11.088 L
+cp}def
+f1626575105
+f
+GR
+GS
+[1 0 0 1 290.00021 393.79999] CT
+0.149 GC
+N
+/f-1719298435{8.419 11.088 M
+8.419 10.635 L
+8.857 10.635 9.146 10.565 QT
+9.435 10.494 9.435 10.213 QT
+9.435 6.666 L
+9.435 6.166 9.24 6.057 QT
+9.044 5.947 8.466 5.947 QT
+8.466 5.479 L
+10.341 5.338 L
+10.341 10.213 L
+10.341 10.494 10.591 10.565 QT
+10.841 10.635 11.248 10.635 QT
+11.248 11.088 L
+8.419 11.088 L
+cp
+8.966 3.104 M
+8.966 2.822 9.185 2.604 QT
+9.404 2.385 9.669 2.385 QT
+9.857 2.385 10.029 2.486 QT
+10.201 2.588 10.294 2.76 QT
+10.388 2.932 10.388 3.104 QT
+10.388 3.385 10.177 3.604 QT
+9.966 3.822 9.669 3.822 QT
+9.404 3.822 9.185 3.604 QT
+8.966 3.385 8.966 3.104 QT
+cp}def
+f-1719298435
+f
+GR
+GS
+[1 0 0 1 290.00021 393.79999] CT
+0.149 GC
+N
+/f-1071641805{13.008 9.525 M
+13.008 5.947 L
+11.93 5.947 L
+11.93 5.604 L
+12.774 5.604 13.172 4.807 QT
+13.571 4.01 13.571 3.088 QT
+13.946 3.088 L
+13.946 5.479 L
+15.789 5.479 L
+15.789 5.947 L
+13.946 5.947 L
+13.946 9.494 L
+13.946 10.041 14.133 10.447 QT
+14.321 10.854 14.789 10.854 QT
+15.227 10.854 15.422 10.424 QT
+15.617 9.994 15.617 9.494 QT
+15.617 8.729 L
+15.992 8.729 L
+15.992 9.525 L
+15.992 9.932 15.844 10.33 QT
+15.696 10.729 15.406 10.979 QT
+15.117 11.229 14.696 11.229 QT
+13.914 11.229 13.461 10.768 QT
+13.008 10.307 13.008 9.525 QT
+cp}def
+f-1071641805
+f
+GR
+GS
+[1 0 0 1 290.00021 393.79999] CT
+0.149 GC
+N
+/f1650988707{17.337 13.229 M
+17.587 13.416 17.884 13.416 QT
+18.712 13.416 19.228 12.182 QT
+19.665 11.088 L
+17.728 6.307 L
+17.603 6.072 17.353 6.01 QT
+17.103 5.947 16.697 5.947 QT
+16.697 5.479 L
+19.431 5.479 L
+19.431 5.947 L
+18.712 5.947 18.712 6.244 QT
+18.712 6.307 18.712 6.322 QT
+20.165 9.885 L
+21.462 6.682 L
+21.509 6.588 21.509 6.463 QT
+21.509 6.307 21.423 6.19 QT
+21.337 6.072 21.197 6.01 QT
+21.056 5.947 20.884 5.947 QT
+20.884 5.479 L
+23.056 5.479 L
+23.056 5.947 L
+22.65 5.947 22.345 6.127 QT
+22.04 6.307 21.884 6.666 QT
+19.634 12.182 L
+19.462 12.604 19.22 12.955 QT
+18.978 13.307 18.634 13.533 QT
+18.29 13.76 17.884 13.76 QT
+17.415 13.76 17.056 13.44 QT
+16.697 13.119 16.697 12.666 QT
+16.697 12.416 16.861 12.252 QT
+17.025 12.088 17.259 12.088 QT
+17.431 12.088 17.564 12.166 QT
+17.697 12.244 17.767 12.369 QT
+17.837 12.494 17.837 12.666 QT
+17.837 12.869 17.697 13.033 QT
+17.556 13.197 17.337 13.229 QT
+cp}def
+f1650988707
+f
+GR
+GS
+[1 0 0 1 290.00021 393.79999] CT
+0.149 GC
+N
+/f792328533{29.345 9.541 M
+29.345 10.104 29.626 10.494 QT
+29.907 10.885 30.454 10.885 QT
+31.235 10.885 31.946 10.533 QT
+32.657 10.182 33.11 9.557 QT
+33.141 9.51 33.204 9.51 QT
+33.266 9.51 33.337 9.588 QT
+33.407 9.666 33.407 9.729 QT
+33.407 9.775 33.376 9.807 QT
+32.907 10.463 32.102 10.846 QT
+31.298 11.229 30.423 11.229 QT
+29.813 11.229 29.337 10.94 QT
+28.86 10.65 28.595 10.15 QT
+28.329 9.65 28.329 9.025 QT
+28.329 8.15 28.821 7.291 QT
+29.313 6.432 30.126 5.885 QT
+30.938 5.338 31.829 5.338 QT
+32.423 5.338 32.884 5.619 QT
+33.345 5.9 33.345 6.463 QT
+33.345 6.822 33.141 7.072 QT
+32.938 7.322 32.595 7.322 QT
+32.376 7.322 32.235 7.19 QT
+32.095 7.057 32.095 6.854 QT
+32.095 6.541 32.313 6.322 QT
+32.532 6.104 32.829 6.104 QT
+32.86 6.104 L
+32.704 5.885 32.415 5.783 QT
+32.126 5.682 31.813 5.682 QT
+31.063 5.682 30.485 6.33 QT
+29.907 6.979 29.626 7.885 QT
+29.345 8.791 29.345 9.541 QT
+cp}def
+f792328533
+f
+GR
+GS
+[1 0 0 1 290.00021 393.79999] CT
+0.149 GC
+N
+/f-771333126{34.01 12.912 M
+34.01 12.849 34.01 12.834 QT
+35.323 7.63 L
+35.354 7.474 35.369 7.38 QT
+35.369 7.24 34.776 7.24 QT
+34.682 7.24 34.682 7.115 QT
+34.698 7.099 34.713 7.037 QT
+34.729 6.974 34.752 6.951 QT
+34.776 6.927 34.807 6.927 QT
+36.026 6.818 L
+36.057 6.818 L
+36.057 6.834 36.088 6.849 QT
+36.119 6.865 36.119 6.865 QT
+36.135 6.912 36.135 6.943 QT
+35.198 10.693 L
+35.51 10.568 36.01 10.052 QT
+36.51 9.537 36.783 9.31 QT
+37.057 9.084 37.479 9.084 QT
+37.729 9.084 37.908 9.255 QT
+38.088 9.427 38.088 9.677 QT
+38.088 9.849 38.026 9.982 QT
+37.963 10.115 37.838 10.193 QT
+37.713 10.271 37.557 10.271 QT
+37.416 10.271 37.315 10.185 QT
+37.213 10.099 37.213 9.959 QT
+37.213 9.74 37.369 9.591 QT
+37.526 9.443 37.729 9.443 QT
+37.651 9.318 37.463 9.318 QT
+37.198 9.318 36.948 9.474 QT
+36.698 9.63 36.416 9.919 QT
+36.135 10.209 35.893 10.451 QT
+35.651 10.693 35.448 10.802 QT
+35.979 10.865 36.369 11.084 QT
+36.76 11.302 36.76 11.755 QT
+36.76 11.849 36.729 11.99 QT
+36.651 12.318 36.651 12.521 QT
+36.651 12.927 36.932 12.927 QT
+37.26 12.927 37.424 12.576 QT
+37.588 12.224 37.698 11.74 QT
+37.713 11.693 37.776 11.693 QT
+37.885 11.693 L
+37.916 11.693 37.94 11.716 QT
+37.963 11.74 37.963 11.771 QT
+37.963 11.787 37.963 11.802 QT
+37.619 13.162 36.916 13.162 QT
+36.651 13.162 36.455 13.044 QT
+36.26 12.927 36.158 12.724 QT
+36.057 12.521 36.057 12.271 QT
+36.057 12.13 36.088 11.974 QT
+36.119 11.865 36.119 11.771 QT
+36.119 11.427 35.815 11.248 QT
+35.51 11.068 35.104 11.021 QT
+34.651 12.865 L
+34.619 12.99 34.518 13.076 QT
+34.416 13.162 34.276 13.162 QT
+34.166 13.162 34.088 13.091 QT
+34.01 13.021 34.01 12.912 QT
+cp}def
+f-771333126
+f
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+73 374 M
+73 31 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+507 374 M
+507 31 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+73 374 M
+77.34 374 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+73 316.833 M
+77.34 316.833 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+73 259.667 M
+77.34 259.667 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+73 202.5 M
+77.34 202.5 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+73 145.333 M
+77.34 145.333 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+73 88.167 M
+77.34 88.167 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+73 31 M
+77.34 31 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+507 374 M
+502.66 374 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+507 316.833 M
+502.66 316.833 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+507 259.667 M
+502.66 259.667 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+507 202.5 M
+502.66 202.5 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+507 145.333 M
+502.66 145.333 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+507 88.167 M
+502.66 88.167 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+0.5 LW
+N
+507 31 M
+502.66 31 L
+S
+GR
+GS
+[1 0 0 1 68.6 374] CT
+0.149 GC
+N
+/f2081919432{-3 3.146 M
+-4.469 3.146 -5 1.935 QT
+-5.531 0.724 -5.531 -0.948 QT
+-5.531 -1.995 -5.344 -2.909 QT
+-5.156 -3.823 -4.586 -4.472 QT
+-4.016 -5.12 -3 -5.12 QT
+-2.203 -5.12 -1.703 -4.729 QT
+-1.203 -4.339 -0.938 -3.729 QT
+-0.672 -3.12 -0.578 -2.417 QT
+-0.484 -1.714 -0.484 -0.948 QT
+-0.484 0.083 -0.672 0.982 QT
+-0.859 1.88 -1.414 2.513 QT
+-1.969 3.146 -3 3.146 QT
+cp
+-3 2.833 M
+-2.328 2.833 -2 2.146 QT
+-1.672 1.458 -1.594 0.63 QT
+-1.516 -0.198 -1.516 -1.136 QT
+-1.516 -2.042 -1.594 -2.808 QT
+-1.672 -3.573 -2 -4.19 QT
+-2.328 -4.808 -3 -4.808 QT
+-3.672 -4.808 -4 -4.183 QT
+-4.328 -3.558 -4.406 -2.8 QT
+-4.484 -2.042 -4.484 -1.136 QT
+-4.484 -0.479 -4.453 0.114 QT
+-4.422 0.708 -4.281 1.341 QT
+-4.141 1.974 -3.828 2.403 QT
+-3.516 2.833 -3 2.833 QT
+cp}def
+f2081919432
+f
+GR
+GS
+[1 0 0 1 68.6 316.83334] CT
+0.149 GC
+N
+/f-955517455{-4.953 1.521 M
+-4.828 1.864 -4.578 2.153 QT
+-4.328 2.442 -3.977 2.599 QT
+-3.625 2.755 -3.25 2.755 QT
+-2.391 2.755 -2.063 2.083 QT
+-1.734 1.411 -1.734 0.458 QT
+-1.734 0.036 -1.742 -0.245 QT
+-1.75 -0.526 -1.828 -0.792 QT
+-1.938 -1.214 -2.211 -1.534 QT
+-2.484 -1.854 -2.891 -1.854 QT
+-3.297 -1.854 -3.586 -1.729 QT
+-3.875 -1.604 -4.055 -1.44 QT
+-4.234 -1.276 -4.375 -1.097 QT
+-4.516 -0.917 -4.563 -0.901 QT
+-4.688 -0.901 L
+-4.719 -0.901 -4.766 -0.94 QT
+-4.813 -0.979 -4.813 -1.011 QT
+-4.813 -5.026 L
+-4.813 -5.042 -4.773 -5.081 QT
+-4.734 -5.12 -4.688 -5.12 QT
+-4.656 -5.12 L
+-3.844 -4.729 -2.938 -4.729 QT
+-2.047 -4.729 -1.219 -5.12 QT
+-1.188 -5.12 L
+-1.141 -5.12 -1.109 -5.089 QT
+-1.078 -5.058 -1.078 -5.026 QT
+-1.078 -4.901 L
+-1.078 -4.854 -1.094 -4.854 QT
+-1.516 -4.308 -2.133 -4.003 QT
+-2.75 -3.698 -3.406 -3.698 QT
+-3.891 -3.698 -4.391 -3.823 QT
+-4.391 -1.558 L
+-4 -1.886 -3.688 -2.026 QT
+-3.375 -2.167 -2.875 -2.167 QT
+-2.219 -2.167 -1.695 -1.784 QT
+-1.172 -1.401 -0.891 -0.784 QT
+-0.609 -0.167 -0.609 0.458 QT
+-0.609 1.192 -0.961 1.802 QT
+-1.313 2.411 -1.922 2.778 QT
+-2.531 3.146 -3.25 3.146 QT
+-3.844 3.146 -4.336 2.841 QT
+-4.828 2.536 -5.117 2.021 QT
+-5.406 1.505 -5.406 0.927 QT
+-5.406 0.646 -5.227 0.482 QT
+-5.047 0.317 -4.781 0.317 QT
+-4.516 0.317 -4.344 0.489 QT
+-4.172 0.661 -4.172 0.927 QT
+-4.172 1.177 -4.344 1.357 QT
+-4.516 1.536 -4.781 1.536 QT
+-4.828 1.536 -4.883 1.528 QT
+-4.938 1.521 -4.953 1.521 QT
+cp}def
+f-955517455
+f
+GR
+GS
+[1 0 0 1 68.6 259.66666] CT
+0.149 GC
+N
+/f560188629{-10.891 2.88 M
+-10.891 2.458 L
+-9.391 2.458 -9.391 2.083 QT
+-9.391 -4.229 L
+-10 -3.917 -10.953 -3.917 QT
+-10.953 -4.339 L
+-9.484 -4.339 -8.734 -5.12 QT
+-8.563 -5.12 L
+-8.531 -5.12 -8.492 -5.081 QT
+-8.453 -5.042 -8.453 -5.011 QT
+-8.453 2.083 L
+-8.453 2.458 -6.953 2.458 QT
+-6.953 2.88 L
+-10.891 2.88 L
+cp}def
+f560188629
+f
+GR
+GS
+[1 0 0 1 68.6 259.66666] CT
+0.149 GC
+N
+f2081919432
+f
+GR
+GS
+[1 0 0 1 68.6 202.5] CT
+0.149 GC
+N
+f560188629
+f
+GR
+GS
+[1 0 0 1 68.6 202.5] CT
+0.149 GC
+N
+f-955517455
+f
+GR
+GS
+[1 0 0 1 68.6 145.33333] CT
+0.149 GC
+N
+/f-1119402055{-11.406 2.88 M
+-11.406 2.552 L
+-11.406 2.521 -11.375 2.489 QT
+-9.516 0.427 L
+-9.094 -0.026 -8.828 -0.339 QT
+-8.563 -0.651 -8.305 -1.058 QT
+-8.047 -1.464 -7.898 -1.878 QT
+-7.75 -2.292 -7.75 -2.761 QT
+-7.75 -3.261 -7.93 -3.706 QT
+-8.109 -4.151 -8.469 -4.425 QT
+-8.828 -4.698 -9.344 -4.698 QT
+-9.859 -4.698 -10.281 -4.378 QT
+-10.703 -4.058 -10.875 -3.573 QT
+-10.828 -3.573 -10.734 -3.573 QT
+-10.469 -3.573 -10.281 -3.393 QT
+-10.094 -3.214 -10.094 -2.933 QT
+-10.094 -2.651 -10.281 -2.464 QT
+-10.469 -2.276 -10.734 -2.276 QT
+-11.016 -2.276 -11.211 -2.472 QT
+-11.406 -2.667 -11.406 -2.933 QT
+-11.406 -3.386 -11.234 -3.776 QT
+-11.063 -4.167 -10.742 -4.479 QT
+-10.422 -4.792 -10.023 -4.956 QT
+-9.625 -5.12 -9.172 -5.12 QT
+-8.484 -5.12 -7.891 -4.823 QT
+-7.297 -4.526 -6.953 -4.003 QT
+-6.609 -3.479 -6.609 -2.761 QT
+-6.609 -2.245 -6.836 -1.776 QT
+-7.063 -1.308 -7.422 -0.925 QT
+-7.781 -0.542 -8.336 -0.05 QT
+-8.891 0.442 -9.063 0.599 QT
+-10.422 1.911 L
+-9.281 1.911 L
+-8.422 1.911 -7.852 1.896 QT
+-7.281 1.88 -7.25 1.849 QT
+-7.109 1.692 -6.953 0.739 QT
+-6.609 0.739 L
+-6.953 2.88 L
+-11.406 2.88 L
+cp}def
+f-1119402055
+f
+GR
+GS
+[1 0 0 1 68.6 145.33333] CT
+0.149 GC
+N
+f2081919432
+f
+GR
+GS
+[1 0 0 1 68.6 88.16667] CT
+0.149 GC
+N
+f-1119402055
+f
+GR
+GS
+[1 0 0 1 68.6 88.16667] CT
+0.149 GC
+N
+f-955517455
+f
+GR
+GS
+[1 0 0 1 68.6 31] CT
+0.149 GC
+N
+/f-1004558210{-10.859 1.958 M
+-10.578 2.364 -10.102 2.56 QT
+-9.625 2.755 -9.078 2.755 QT
+-8.391 2.755 -8.094 2.161 QT
+-7.797 1.567 -7.797 0.817 QT
+-7.797 0.474 -7.859 0.138 QT
+-7.922 -0.198 -8.07 -0.495 QT
+-8.219 -0.792 -8.469 -0.964 QT
+-8.719 -1.136 -9.094 -1.136 QT
+-9.891 -1.136 L
+-10 -1.136 -10 -1.245 QT
+-10 -1.354 L
+-10 -1.448 -9.891 -1.448 QT
+-9.234 -1.511 L
+-8.813 -1.511 -8.531 -1.823 QT
+-8.25 -2.136 -8.117 -2.589 QT
+-7.984 -3.042 -7.984 -3.448 QT
+-7.984 -4.026 -8.258 -4.393 QT
+-8.531 -4.761 -9.078 -4.761 QT
+-9.531 -4.761 -9.953 -4.589 QT
+-10.375 -4.417 -10.609 -4.073 QT
+-10.594 -4.073 -10.578 -4.081 QT
+-10.563 -4.089 -10.531 -4.089 QT
+-10.266 -4.089 -10.086 -3.901 QT
+-9.906 -3.714 -9.906 -3.448 QT
+-9.906 -3.183 -10.086 -2.995 QT
+-10.266 -2.808 -10.531 -2.808 QT
+-10.797 -2.808 -10.984 -2.995 QT
+-11.172 -3.183 -11.172 -3.448 QT
+-11.172 -3.964 -10.859 -4.339 QT
+-10.547 -4.714 -10.063 -4.917 QT
+-9.578 -5.12 -9.078 -5.12 QT
+-8.719 -5.12 -8.313 -5.011 QT
+-7.906 -4.901 -7.578 -4.698 QT
+-7.25 -4.495 -7.047 -4.175 QT
+-6.844 -3.854 -6.844 -3.448 QT
+-6.844 -2.948 -7.063 -2.518 QT
+-7.281 -2.089 -7.68 -1.784 QT
+-8.078 -1.479 -8.547 -1.323 QT
+-8.016 -1.229 -7.547 -0.933 QT
+-7.078 -0.636 -6.797 -0.183 QT
+-6.516 0.271 -6.516 0.802 QT
+-6.516 1.474 -6.875 2.005 QT
+-7.234 2.536 -7.828 2.841 QT
+-8.422 3.146 -9.078 3.146 QT
+-9.641 3.146 -10.211 2.927 QT
+-10.781 2.708 -11.141 2.286 QT
+-11.5 1.864 -11.5 1.255 QT
+-11.5 0.958 -11.297 0.763 QT
+-11.094 0.567 -10.797 0.567 QT
+-10.609 0.567 -10.445 0.653 QT
+-10.281 0.739 -10.188 0.903 QT
+-10.094 1.067 -10.094 1.255 QT
+-10.094 1.552 -10.305 1.755 QT
+-10.516 1.958 -10.797 1.958 QT
+-10.859 1.958 L
+cp}def
+f-1004558210
+f
+GR
+GS
+[1 0 0 1 68.6 31] CT
+0.149 GC
+N
+f2081919432
+f
+GR
+GS
+0 0.447 0.741 RC
+1 LJ
+0.5 LW
+N
+73 323.562 M
+101.933 323.563 L
+130.867 323.563 L
+159.8 323.564 L
+188.733 323.564 L
+217.667 323.564 L
+246.6 323.565 L
+275.533 323.565 L
+304.467 323.564 L
+333.4 323.564 L
+362.333 323.563 L
+391.267 323.562 L
+420.2 323.562 L
+449.133 323.561 L
+478.067 323.561 L
+507 323.56 L
+S
+GR
+GS
+0.851 0.325 0.098 RC
+1 LJ
+0.5 LW
+N
+73 323.964 M
+101.933 323.675 L
+130.867 323.232 L
+159.8 322.635 L
+188.733 321.675 L
+217.667 320.199 L
+246.6 318.115 L
+275.533 314.887 L
+304.467 309.909 L
+333.4 302.511 L
+362.333 291.717 L
+391.267 276.451 L
+420.2 255.116 L
+449.133 225.633 L
+478.067 185.198 L
+507 130.009 L
+S
+GR
+GS
+0.929 0.694 0.125 RC
+1 LJ
+0.5 LW
+N
+73 273.526 M
+101.933 273.237 L
+130.867 272.795 L
+159.8 272.199 L
+188.733 271.239 L
+217.667 269.764 L
+246.6 267.679 L
+275.533 264.452 L
+304.467 259.473 L
+333.4 252.075 L
+362.333 241.28 L
+391.267 226.013 L
+420.2 204.678 L
+449.133 175.194 L
+478.067 134.758 L
+507 79.57 L
+S
+GR
+GS
+1 GC
+N
+248 90 M
+248 42 L
+115 42 L
+115 90 L
+cp
+f
+GR
+GS
+[1 0 0 1 152.15826 51.16183] CT
+N
+/f-1368635083{2.938 3.021 M
+2.219 3.021 1.633 2.63 QT
+1.047 2.239 0.727 1.614 QT
+0.406 0.989 0.406 0.286 QT
+0.406 -0.433 0.758 -1.058 QT
+1.109 -1.683 1.719 -2.05 QT
+2.328 -2.417 3.063 -2.417 QT
+3.5 -2.417 3.891 -2.237 QT
+4.281 -2.058 4.578 -1.729 QT
+4.578 -4.229 L
+4.578 -4.542 4.477 -4.69 QT
+4.375 -4.839 4.195 -4.87 QT
+4.016 -4.901 3.641 -4.901 QT
+3.641 -5.323 L
+5.422 -5.448 L
+5.422 1.786 L
+5.422 2.099 5.516 2.247 QT
+5.609 2.396 5.789 2.427 QT
+5.969 2.458 6.344 2.458 QT
+6.344 2.88 L
+4.531 3.021 L
+4.531 2.255 L
+4.219 2.614 3.797 2.817 QT
+3.375 3.021 2.938 3.021 QT
+cp
+1.703 1.833 M
+1.906 2.224 2.25 2.458 QT
+2.594 2.692 3 2.692 QT
+3.5 2.692 3.914 2.411 QT
+4.328 2.13 4.531 1.661 QT
+4.531 -1.214 L
+4.391 -1.479 4.18 -1.683 QT
+3.969 -1.886 3.703 -2.003 QT
+3.438 -2.12 3.141 -2.12 QT
+2.516 -2.12 2.133 -1.761 QT
+1.75 -1.401 1.594 -0.854 QT
+1.438 -0.308 1.438 0.302 QT
+1.438 0.786 1.492 1.138 QT
+1.547 1.489 1.703 1.833 QT
+cp}def
+f-1368635083
+f
+GR
+GS
+[1 0 0 1 152.15826 51.16183] CT
+N
+/f550742679{7.042 2.88 M
+7.042 2.458 L
+7.448 2.458 7.714 2.396 QT
+7.979 2.333 7.979 2.083 QT
+7.979 -1.198 L
+7.979 -1.667 7.799 -1.768 QT
+7.62 -1.87 7.089 -1.87 QT
+7.089 -2.292 L
+8.823 -2.417 L
+8.823 2.083 L
+8.823 2.333 9.049 2.396 QT
+9.276 2.458 9.651 2.458 QT
+9.651 2.88 L
+7.042 2.88 L
+cp
+7.542 -4.479 M
+7.542 -4.745 7.745 -4.948 QT
+7.948 -5.151 8.198 -5.151 QT
+8.37 -5.151 8.526 -5.065 QT
+8.682 -4.979 8.776 -4.815 QT
+8.87 -4.651 8.87 -4.479 QT
+8.87 -4.229 8.667 -4.026 QT
+8.464 -3.823 8.198 -3.823 QT
+7.948 -3.823 7.745 -4.026 QT
+7.542 -4.229 7.542 -4.479 QT
+cp}def
+f550742679
+f
+GR
+GS
+[1 0 0 1 152.15826 51.16183] CT
+N
+/f1531892505{10.406 2.911 M
+10.406 0.958 L
+10.406 0.864 10.5 0.864 QT
+10.656 0.864 L
+10.719 0.864 10.75 0.958 QT
+11.078 2.692 12.359 2.692 QT
+12.938 2.692 13.32 2.435 QT
+13.703 2.177 13.703 1.646 QT
+13.703 1.255 13.398 0.982 QT
+13.094 0.708 12.688 0.614 QT
+11.891 0.458 L
+11.484 0.364 11.156 0.185 QT
+10.828 0.005 10.617 -0.3 QT
+10.406 -0.604 10.406 -0.995 QT
+10.406 -1.526 10.68 -1.862 QT
+10.953 -2.198 11.398 -2.347 QT
+11.844 -2.495 12.359 -2.495 QT
+12.984 -2.495 13.438 -2.167 QT
+13.781 -2.464 L
+13.781 -2.495 13.844 -2.495 QT
+13.922 -2.495 L
+13.969 -2.495 13.992 -2.464 QT
+14.016 -2.433 14.016 -2.401 QT
+14.016 -0.823 L
+14.016 -0.714 13.922 -0.714 QT
+13.781 -0.714 L
+13.672 -0.714 13.672 -0.823 QT
+13.672 -1.464 13.328 -1.839 QT
+12.984 -2.214 12.344 -2.214 QT
+11.813 -2.214 11.414 -2.018 QT
+11.016 -1.823 11.016 -1.339 QT
+11.016 -0.995 11.305 -0.784 QT
+11.594 -0.573 11.969 -0.479 QT
+12.781 -0.323 L
+13.188 -0.229 13.547 -0.011 QT
+13.906 0.208 14.109 0.552 QT
+14.313 0.896 14.313 1.317 QT
+14.313 1.755 14.164 2.075 QT
+14.016 2.396 13.75 2.607 QT
+13.484 2.817 13.125 2.919 QT
+12.766 3.021 12.359 3.021 QT
+11.609 3.021 11.078 2.505 QT
+10.641 2.989 L
+10.641 3.021 10.578 3.021 QT
+10.5 3.021 L
+10.406 3.021 10.406 2.911 QT
+cp}def
+f1531892505
+f
+GR
+GS
+[1 0 0 1 152.15826 51.16183] CT
+N
+/f-764697612{15.952 1.442 M
+15.952 -1.87 L
+14.968 -1.87 L
+14.968 -2.183 L
+15.749 -2.183 16.116 -2.917 QT
+16.483 -3.651 16.483 -4.511 QT
+16.827 -4.511 L
+16.827 -2.292 L
+18.53 -2.292 L
+18.53 -1.87 L
+16.827 -1.87 L
+16.827 1.411 L
+16.827 1.911 16.999 2.286 QT
+17.171 2.661 17.593 2.661 QT
+18.015 2.661 18.194 2.263 QT
+18.374 1.864 18.374 1.411 QT
+18.374 0.708 L
+18.718 0.708 L
+18.718 1.442 L
+18.718 1.817 18.577 2.185 QT
+18.436 2.552 18.171 2.786 QT
+17.905 3.021 17.515 3.021 QT
+16.796 3.021 16.374 2.583 QT
+15.952 2.146 15.952 1.442 QT
+cp}def
+f-764697612
+f
+GR
+GS
+[1 0 0 1 152.15826 51.16183] CT
+N
+/f1414896781{22.4 3.021 M
+21.681 3.021 21.064 2.653 QT
+20.447 2.286 20.088 1.669 QT
+19.728 1.052 19.728 0.317 QT
+19.728 -0.229 19.931 -0.737 QT
+20.134 -1.245 20.494 -1.643 QT
+20.853 -2.042 21.345 -2.268 QT
+21.838 -2.495 22.4 -2.495 QT
+23.134 -2.495 23.744 -2.104 QT
+24.353 -1.714 24.705 -1.065 QT
+25.056 -0.417 25.056 0.317 QT
+25.056 1.052 24.697 1.669 QT
+24.338 2.286 23.728 2.653 QT
+23.119 3.021 22.4 3.021 QT
+cp
+22.4 2.661 M
+23.369 2.661 23.689 1.966 QT
+24.009 1.271 24.009 0.192 QT
+24.009 -0.417 23.947 -0.808 QT
+23.884 -1.198 23.666 -1.526 QT
+23.525 -1.729 23.314 -1.878 QT
+23.103 -2.026 22.877 -2.104 QT
+22.65 -2.183 22.4 -2.183 QT
+22.025 -2.183 21.689 -2.011 QT
+21.353 -1.839 21.134 -1.526 QT
+20.9 -1.183 20.845 -0.776 QT
+20.791 -0.37 20.791 0.192 QT
+20.791 0.864 20.908 1.403 QT
+21.025 1.942 21.377 2.302 QT
+21.728 2.661 22.4 2.661 QT
+cp}def
+f1414896781
+f
+GR
+GS
+[1 0 0 1 152.15826 51.16183] CT
+N
+/f-1012257514{25.713 2.88 M
+25.713 2.458 L
+26.119 2.458 26.384 2.396 QT
+26.65 2.333 26.65 2.083 QT
+26.65 -1.198 L
+26.65 -1.526 26.556 -1.667 QT
+26.463 -1.808 26.275 -1.839 QT
+26.088 -1.87 25.713 -1.87 QT
+25.713 -2.292 L
+27.431 -2.417 L
+27.431 -1.245 L
+27.619 -1.776 27.978 -2.097 QT
+28.338 -2.417 28.853 -2.417 QT
+29.197 -2.417 29.478 -2.206 QT
+29.759 -1.995 29.759 -1.651 QT
+29.759 -1.433 29.611 -1.276 QT
+29.463 -1.12 29.228 -1.12 QT
+29.009 -1.12 28.845 -1.276 QT
+28.681 -1.433 28.681 -1.651 QT
+28.681 -1.979 28.916 -2.12 QT
+28.853 -2.12 L
+28.353 -2.12 28.049 -1.768 QT
+27.744 -1.417 27.619 -0.893 QT
+27.494 -0.37 27.494 0.114 QT
+27.494 2.083 L
+27.494 2.458 28.65 2.458 QT
+28.65 2.88 L
+25.713 2.88 L
+cp}def
+f-1012257514
+f
+GR
+GS
+[1 0 0 1 152.15826 51.16183] CT
+N
+/f1446179711{30.475 2.88 M
+30.475 2.458 L
+30.881 2.458 31.147 2.396 QT
+31.413 2.333 31.413 2.083 QT
+31.413 -1.198 L
+31.413 -1.667 31.233 -1.768 QT
+31.053 -1.87 30.522 -1.87 QT
+30.522 -2.292 L
+32.256 -2.417 L
+32.256 2.083 L
+32.256 2.333 32.483 2.396 QT
+32.709 2.458 33.084 2.458 QT
+33.084 2.88 L
+30.475 2.88 L
+cp
+30.975 -4.479 M
+30.975 -4.745 31.178 -4.948 QT
+31.381 -5.151 31.631 -5.151 QT
+31.803 -5.151 31.959 -5.065 QT
+32.116 -4.979 32.209 -4.815 QT
+32.303 -4.651 32.303 -4.479 QT
+32.303 -4.229 32.1 -4.026 QT
+31.897 -3.823 31.631 -3.823 QT
+31.381 -3.823 31.178 -4.026 QT
+30.975 -4.229 30.975 -4.479 QT
+cp}def
+f1446179711
+f
+GR
+GS
+[1 0 0 1 152.15826 51.16183] CT
+N
+/f-1539560587{36.433 3.021 M
+35.715 3.021 35.097 2.653 QT
+34.48 2.286 34.121 1.669 QT
+33.762 1.052 33.762 0.317 QT
+33.762 -0.229 33.965 -0.737 QT
+34.168 -1.245 34.527 -1.643 QT
+34.887 -2.042 35.379 -2.268 QT
+35.871 -2.495 36.433 -2.495 QT
+37.168 -2.495 37.777 -2.104 QT
+38.387 -1.714 38.738 -1.065 QT
+39.09 -0.417 39.09 0.317 QT
+39.09 1.052 38.73 1.669 QT
+38.371 2.286 37.762 2.653 QT
+37.152 3.021 36.433 3.021 QT
+cp
+36.433 2.661 M
+37.402 2.661 37.722 1.966 QT
+38.043 1.271 38.043 0.192 QT
+38.043 -0.417 37.98 -0.808 QT
+37.918 -1.198 37.699 -1.526 QT
+37.558 -1.729 37.347 -1.878 QT
+37.137 -2.026 36.91 -2.104 QT
+36.683 -2.183 36.433 -2.183 QT
+36.058 -2.183 35.722 -2.011 QT
+35.387 -1.839 35.168 -1.526 QT
+34.933 -1.183 34.879 -0.776 QT
+34.824 -0.37 34.824 0.192 QT
+34.824 0.864 34.941 1.403 QT
+35.058 1.942 35.41 2.302 QT
+35.762 2.661 36.433 2.661 QT
+cp}def
+f-1539560587
+f
+GR
+GS
+[1 0 0 1 152.15826 51.16183] CT
+N
+/f42208818{39.793 2.88 M
+39.793 2.458 L
+40.199 2.458 40.465 2.396 QT
+40.73 2.333 40.73 2.083 QT
+40.73 -1.198 L
+40.73 -1.526 40.637 -1.667 QT
+40.543 -1.808 40.355 -1.839 QT
+40.168 -1.87 39.793 -1.87 QT
+39.793 -2.292 L
+41.527 -2.417 L
+41.527 -1.245 L
+41.777 -1.761 42.246 -2.089 QT
+42.715 -2.417 43.277 -2.417 QT
+44.105 -2.417 44.527 -2.018 QT
+44.949 -1.62 44.949 -0.808 QT
+44.949 2.083 L
+44.949 2.333 45.207 2.396 QT
+45.465 2.458 45.887 2.458 QT
+45.887 2.88 L
+43.137 2.88 L
+43.137 2.458 L
+43.543 2.458 43.808 2.396 QT
+44.074 2.333 44.074 2.083 QT
+44.074 -0.776 L
+44.074 -1.354 43.902 -1.737 QT
+43.73 -2.12 43.199 -2.12 QT
+42.512 -2.12 42.058 -1.558 QT
+41.605 -0.995 41.605 -0.292 QT
+41.605 2.083 L
+41.605 2.333 41.871 2.396 QT
+42.137 2.458 42.543 2.458 QT
+42.543 2.88 L
+39.793 2.88 L
+cp}def
+f42208818
+f
+GR
+GS
+0 0.447 0.741 RC
+1 LJ
+0.5 LW
+N
+119.017 51.162 M
+149.145 51.162 L
+S
+GR
+GS
+[1 0 0 1 152.15826 66] CT
+N
+/f273377800{2.984 3.021 M
+2.266 3.021 1.672 2.638 QT
+1.078 2.255 0.742 1.63 QT
+0.406 1.005 0.406 0.286 QT
+0.406 -0.417 0.742 -1.065 QT
+1.078 -1.714 1.672 -2.104 QT
+2.266 -2.495 2.984 -2.495 QT
+3.688 -2.495 4.266 -2.222 QT
+4.844 -1.948 4.844 -1.323 QT
+4.844 -1.089 4.68 -0.917 QT
+4.516 -0.745 4.266 -0.745 QT
+4.031 -0.745 3.867 -0.917 QT
+3.703 -1.089 3.703 -1.323 QT
+3.703 -1.526 3.836 -1.683 QT
+3.969 -1.839 4.172 -1.886 QT
+3.75 -2.151 3 -2.151 QT
+2.422 -2.151 2.07 -1.768 QT
+1.719 -1.386 1.578 -0.823 QT
+1.438 -0.261 1.438 0.286 QT
+1.438 0.864 1.609 1.411 QT
+1.781 1.958 2.172 2.31 QT
+2.563 2.661 3.141 2.661 QT
+3.703 2.661 4.102 2.31 QT
+4.5 1.958 4.641 1.396 QT
+4.641 1.333 4.734 1.333 QT
+4.891 1.333 L
+4.922 1.333 4.953 1.364 QT
+4.984 1.396 4.984 1.442 QT
+4.984 1.474 L
+4.797 2.177 4.258 2.599 QT
+3.719 3.021 2.984 3.021 QT
+cp}def
+f273377800
+f
+GR
+GS
+[1 0 0 1 152.15826 66] CT
+N
+/f-1352807856{8.333 3.021 M
+7.615 3.021 6.997 2.653 QT
+6.38 2.286 6.021 1.669 QT
+5.661 1.052 5.661 0.317 QT
+5.661 -0.229 5.865 -0.737 QT
+6.068 -1.245 6.427 -1.643 QT
+6.786 -2.042 7.279 -2.268 QT
+7.771 -2.495 8.333 -2.495 QT
+9.068 -2.495 9.677 -2.104 QT
+10.286 -1.714 10.638 -1.065 QT
+10.99 -0.417 10.99 0.317 QT
+10.99 1.052 10.63 1.669 QT
+10.271 2.286 9.661 2.653 QT
+9.052 3.021 8.333 3.021 QT
+cp
+8.333 2.661 M
+9.302 2.661 9.622 1.966 QT
+9.943 1.271 9.943 0.192 QT
+9.943 -0.417 9.88 -0.808 QT
+9.818 -1.198 9.599 -1.526 QT
+9.458 -1.729 9.247 -1.878 QT
+9.036 -2.026 8.81 -2.104 QT
+8.583 -2.183 8.333 -2.183 QT
+7.958 -2.183 7.622 -2.011 QT
+7.286 -1.839 7.068 -1.526 QT
+6.833 -1.183 6.779 -0.776 QT
+6.724 -0.37 6.724 0.192 QT
+6.724 0.864 6.841 1.403 QT
+6.958 1.942 7.31 2.302 QT
+7.661 2.661 8.333 2.661 QT
+cp}def
+f-1352807856
+f
+GR
+GS
+[1 0 0 1 152.15826 66] CT
+N
+/f-264147034{11.693 2.88 M
+11.693 2.458 L
+12.099 2.458 12.365 2.396 QT
+12.63 2.333 12.63 2.083 QT
+12.63 -1.198 L
+12.63 -1.526 12.536 -1.667 QT
+12.443 -1.808 12.255 -1.839 QT
+12.068 -1.87 11.693 -1.87 QT
+11.693 -2.292 L
+13.427 -2.417 L
+13.427 -1.245 L
+13.677 -1.761 14.146 -2.089 QT
+14.615 -2.417 15.177 -2.417 QT
+16.552 -2.417 16.802 -1.292 QT
+17.036 -1.808 17.497 -2.112 QT
+17.958 -2.417 18.505 -2.417 QT
+19.052 -2.417 19.427 -2.245 QT
+19.802 -2.073 19.99 -1.714 QT
+20.177 -1.354 20.177 -0.808 QT
+20.177 2.083 L
+20.177 2.333 20.443 2.396 QT
+20.708 2.458 21.115 2.458 QT
+21.115 2.88 L
+18.365 2.88 L
+18.365 2.458 L
+18.771 2.458 19.036 2.396 QT
+19.302 2.333 19.302 2.083 QT
+19.302 -0.776 L
+19.302 -1.37 19.13 -1.745 QT
+18.958 -2.12 18.443 -2.12 QT
+17.74 -2.12 17.294 -1.558 QT
+16.849 -0.995 16.849 -0.292 QT
+16.849 2.083 L
+16.849 2.333 17.107 2.396 QT
+17.365 2.458 17.786 2.458 QT
+17.786 2.88 L
+15.036 2.88 L
+15.036 2.458 L
+15.443 2.458 15.708 2.396 QT
+15.974 2.333 15.974 2.083 QT
+15.974 -0.776 L
+15.974 -1.354 15.802 -1.737 QT
+15.63 -2.12 15.099 -2.12 QT
+14.411 -2.12 13.958 -1.558 QT
+13.505 -0.995 13.505 -0.292 QT
+13.505 2.083 L
+13.505 2.333 13.771 2.396 QT
+14.036 2.458 14.443 2.458 QT
+14.443 2.88 L
+11.693 2.88 L
+cp}def
+f-264147034
+f
+GR
+GS
+[1 0 0 1 152.15826 66] CT
+N
+/f-720530057{21.646 5.208 M
+21.646 4.786 L
+22.052 4.786 22.318 4.716 QT
+22.583 4.646 22.583 4.411 QT
+22.583 -1.386 L
+22.583 -1.714 22.349 -1.792 QT
+22.115 -1.87 21.646 -1.87 QT
+21.646 -2.292 L
+23.427 -2.417 L
+23.427 -1.683 L
+23.755 -2.042 24.185 -2.229 QT
+24.615 -2.417 25.115 -2.417 QT
+25.818 -2.417 26.388 -2.034 QT
+26.958 -1.651 27.279 -1.026 QT
+27.599 -0.401 27.599 0.286 QT
+27.599 1.021 27.247 1.646 QT
+26.896 2.271 26.279 2.646 QT
+25.662 3.021 24.927 3.021 QT
+24.052 3.021 23.458 2.302 QT
+23.458 4.411 L
+23.458 4.646 23.724 4.716 QT
+23.99 4.786 24.396 4.786 QT
+24.396 5.208 L
+21.646 5.208 L
+cp
+23.458 1.708 M
+23.662 2.146 24.037 2.419 QT
+24.412 2.692 24.865 2.692 QT
+25.271 2.692 25.591 2.474 QT
+25.912 2.255 26.13 1.88 QT
+26.349 1.505 26.451 1.091 QT
+26.552 0.677 26.552 0.286 QT
+26.552 -0.198 26.38 -0.753 QT
+26.208 -1.308 25.857 -1.69 QT
+25.505 -2.073 24.99 -2.073 QT
+24.505 -2.073 24.099 -1.823 QT
+23.693 -1.573 23.458 -1.151 QT
+23.458 1.708 L
+cp}def
+f-720530057
+f
+GR
+GS
+[1 0 0 1 152.15826 66] CT
+N
+/f1098626036{28.375 2.88 M
+28.375 2.458 L
+28.781 2.458 29.047 2.396 QT
+29.313 2.333 29.313 2.083 QT
+29.313 -4.229 L
+29.313 -4.542 29.211 -4.69 QT
+29.109 -4.839 28.93 -4.87 QT
+28.75 -4.901 28.375 -4.901 QT
+28.375 -5.323 L
+30.156 -5.448 L
+30.156 2.083 L
+30.156 2.333 30.414 2.396 QT
+30.672 2.458 31.078 2.458 QT
+31.078 2.88 L
+28.375 2.88 L
+cp}def
+f1098626036
+f
+GR
+GS
+[1 0 0 1 152.15826 66] CT
+N
+/f592212062{34.318 3.021 M
+33.583 3.021 32.974 2.63 QT
+32.365 2.239 32.013 1.599 QT
+31.662 0.958 31.662 0.255 QT
+31.662 -0.448 31.982 -1.081 QT
+32.302 -1.714 32.872 -2.104 QT
+33.443 -2.495 34.146 -2.495 QT
+34.708 -2.495 35.115 -2.315 QT
+35.521 -2.136 35.787 -1.808 QT
+36.052 -1.479 36.185 -1.034 QT
+36.318 -0.589 36.318 -0.058 QT
+36.318 0.114 36.193 0.114 QT
+32.724 0.114 L
+32.724 0.239 L
+32.724 1.239 33.122 1.95 QT
+33.521 2.661 34.427 2.661 QT
+34.802 2.661 35.115 2.497 QT
+35.427 2.333 35.654 2.044 QT
+35.88 1.755 35.974 1.411 QT
+35.974 1.38 36.013 1.341 QT
+36.052 1.302 36.083 1.302 QT
+36.193 1.302 L
+36.318 1.302 36.318 1.458 QT
+36.146 2.146 35.583 2.583 QT
+35.021 3.021 34.318 3.021 QT
+cp
+32.724 -0.198 M
+35.458 -0.198 L
+35.458 -0.636 35.333 -1.104 QT
+35.208 -1.573 34.919 -1.878 QT
+34.63 -2.183 34.146 -2.183 QT
+33.474 -2.183 33.099 -1.55 QT
+32.724 -0.917 32.724 -0.198 QT
+cp}def
+f592212062
+f
+GR
+GS
+[1 0 0 1 152.15826 66] CT
+N
+/f466214740{37.885 1.442 M
+37.885 -1.87 L
+36.901 -1.87 L
+36.901 -2.183 L
+37.682 -2.183 38.05 -2.917 QT
+38.417 -3.651 38.417 -4.511 QT
+38.76 -4.511 L
+38.76 -2.292 L
+40.464 -2.292 L
+40.464 -1.87 L
+38.76 -1.87 L
+38.76 1.411 L
+38.76 1.911 38.932 2.286 QT
+39.104 2.661 39.526 2.661 QT
+39.948 2.661 40.128 2.263 QT
+40.307 1.864 40.307 1.411 QT
+40.307 0.708 L
+40.651 0.708 L
+40.651 1.442 L
+40.651 1.817 40.51 2.185 QT
+40.37 2.552 40.104 2.786 QT
+39.839 3.021 39.448 3.021 QT
+38.729 3.021 38.307 2.583 QT
+37.885 2.146 37.885 1.442 QT
+cp}def
+f466214740
+f
+GR
+GS
+[1 0 0 1 152.15826 66] CT
+N
+/f79195711{41.708 2.88 M
+41.708 2.458 L
+42.115 2.458 42.38 2.396 QT
+42.646 2.333 42.646 2.083 QT
+42.646 -1.198 L
+42.646 -1.667 42.466 -1.768 QT
+42.287 -1.87 41.755 -1.87 QT
+41.755 -2.292 L
+43.49 -2.417 L
+43.49 2.083 L
+43.49 2.333 43.716 2.396 QT
+43.943 2.458 44.318 2.458 QT
+44.318 2.88 L
+41.708 2.88 L
+cp
+42.208 -4.479 M
+42.208 -4.745 42.412 -4.948 QT
+42.615 -5.151 42.865 -5.151 QT
+43.037 -5.151 43.193 -5.065 QT
+43.349 -4.979 43.443 -4.815 QT
+43.537 -4.651 43.537 -4.479 QT
+43.537 -4.229 43.333 -4.026 QT
+43.13 -3.823 42.865 -3.823 QT
+42.615 -3.823 42.412 -4.026 QT
+42.208 -4.229 42.208 -4.479 QT
+cp}def
+f79195711
+f
+GR
+GS
+[1 0 0 1 152.15826 66] CT
+N
+/f-398105604{47.667 3.021 M
+46.948 3.021 46.331 2.653 QT
+45.714 2.286 45.354 1.669 QT
+44.995 1.052 44.995 0.317 QT
+44.995 -0.229 45.198 -0.737 QT
+45.401 -1.245 45.761 -1.643 QT
+46.12 -2.042 46.612 -2.268 QT
+47.104 -2.495 47.667 -2.495 QT
+48.401 -2.495 49.011 -2.104 QT
+49.62 -1.714 49.971 -1.065 QT
+50.323 -0.417 50.323 0.317 QT
+50.323 1.052 49.964 1.669 QT
+49.604 2.286 48.995 2.653 QT
+48.386 3.021 47.667 3.021 QT
+cp
+47.667 2.661 M
+48.636 2.661 48.956 1.966 QT
+49.276 1.271 49.276 0.192 QT
+49.276 -0.417 49.214 -0.808 QT
+49.151 -1.198 48.932 -1.526 QT
+48.792 -1.729 48.581 -1.878 QT
+48.37 -2.026 48.143 -2.104 QT
+47.917 -2.183 47.667 -2.183 QT
+47.292 -2.183 46.956 -2.011 QT
+46.62 -1.839 46.401 -1.526 QT
+46.167 -1.183 46.112 -0.776 QT
+46.057 -0.37 46.057 0.192 QT
+46.057 0.864 46.175 1.403 QT
+46.292 1.942 46.643 2.302 QT
+46.995 2.661 47.667 2.661 QT
+cp}def
+f-398105604
+f
+GR
+GS
+[1 0 0 1 152.15826 66] CT
+N
+/f-1472380469{51.026 2.88 M
+51.026 2.458 L
+51.432 2.458 51.698 2.396 QT
+51.964 2.333 51.964 2.083 QT
+51.964 -1.198 L
+51.964 -1.526 51.87 -1.667 QT
+51.776 -1.808 51.589 -1.839 QT
+51.401 -1.87 51.026 -1.87 QT
+51.026 -2.292 L
+52.761 -2.417 L
+52.761 -1.245 L
+53.011 -1.761 53.479 -2.089 QT
+53.948 -2.417 54.511 -2.417 QT
+55.339 -2.417 55.761 -2.018 QT
+56.182 -1.62 56.182 -0.808 QT
+56.182 2.083 L
+56.182 2.333 56.44 2.396 QT
+56.698 2.458 57.12 2.458 QT
+57.12 2.88 L
+54.37 2.88 L
+54.37 2.458 L
+54.776 2.458 55.042 2.396 QT
+55.307 2.333 55.307 2.083 QT
+55.307 -0.776 L
+55.307 -1.354 55.136 -1.737 QT
+54.964 -2.12 54.432 -2.12 QT
+53.745 -2.12 53.292 -1.558 QT
+52.839 -0.995 52.839 -0.292 QT
+52.839 2.083 L
+52.839 2.333 53.104 2.396 QT
+53.37 2.458 53.776 2.458 QT
+53.776 2.88 L
+51.026 2.88 L
+cp}def
+f-1472380469
+f
+GR
+GS
+[1 0 0 1 152.15826 66] CT
+N
+/f2119228358{62.552 1.442 M
+62.552 -1.87 L
+61.568 -1.87 L
+61.568 -2.183 L
+62.349 -2.183 62.716 -2.917 QT
+63.083 -3.651 63.083 -4.511 QT
+63.427 -4.511 L
+63.427 -2.292 L
+65.13 -2.292 L
+65.13 -1.87 L
+63.427 -1.87 L
+63.427 1.411 L
+63.427 1.911 63.599 2.286 QT
+63.771 2.661 64.193 2.661 QT
+64.615 2.661 64.794 2.263 QT
+64.974 1.864 64.974 1.411 QT
+64.974 0.708 L
+65.318 0.708 L
+65.318 1.442 L
+65.318 1.817 65.177 2.185 QT
+65.037 2.552 64.771 2.786 QT
+64.505 3.021 64.115 3.021 QT
+63.396 3.021 62.974 2.583 QT
+62.552 2.146 62.552 1.442 QT
+cp}def
+f2119228358
+f
+GR
+GS
+[1 0 0 1 152.15826 66] CT
+N
+/f1667369706{66.375 2.88 M
+66.375 2.458 L
+66.781 2.458 67.047 2.396 QT
+67.313 2.333 67.313 2.083 QT
+67.313 -1.198 L
+67.313 -1.667 67.133 -1.768 QT
+66.953 -1.87 66.422 -1.87 QT
+66.422 -2.292 L
+68.156 -2.417 L
+68.156 2.083 L
+68.156 2.333 68.383 2.396 QT
+68.61 2.458 68.985 2.458 QT
+68.985 2.88 L
+66.375 2.88 L
+cp
+66.875 -4.479 M
+66.875 -4.745 67.078 -4.948 QT
+67.281 -5.151 67.531 -5.151 QT
+67.703 -5.151 67.86 -5.065 QT
+68.016 -4.979 68.11 -4.815 QT
+68.203 -4.651 68.203 -4.479 QT
+68.203 -4.229 68 -4.026 QT
+67.797 -3.823 67.531 -3.823 QT
+67.281 -3.823 67.078 -4.026 QT
+66.875 -4.229 66.875 -4.479 QT
+cp}def
+f1667369706
+f
+GR
+GS
+[1 0 0 1 152.15826 66] CT
+N
+/f-1360029651{69.693 2.88 M
+69.693 2.458 L
+70.099 2.458 70.365 2.396 QT
+70.63 2.333 70.63 2.083 QT
+70.63 -1.198 L
+70.63 -1.526 70.537 -1.667 QT
+70.443 -1.808 70.255 -1.839 QT
+70.068 -1.87 69.693 -1.87 QT
+69.693 -2.292 L
+71.427 -2.417 L
+71.427 -1.245 L
+71.677 -1.761 72.146 -2.089 QT
+72.615 -2.417 73.177 -2.417 QT
+74.552 -2.417 74.802 -1.292 QT
+75.037 -1.808 75.498 -2.112 QT
+75.958 -2.417 76.505 -2.417 QT
+77.052 -2.417 77.427 -2.245 QT
+77.802 -2.073 77.99 -1.714 QT
+78.177 -1.354 78.177 -0.808 QT
+78.177 2.083 L
+78.177 2.333 78.443 2.396 QT
+78.708 2.458 79.115 2.458 QT
+79.115 2.88 L
+76.365 2.88 L
+76.365 2.458 L
+76.771 2.458 77.037 2.396 QT
+77.302 2.333 77.302 2.083 QT
+77.302 -0.776 L
+77.302 -1.37 77.13 -1.745 QT
+76.958 -2.12 76.443 -2.12 QT
+75.74 -2.12 75.294 -1.558 QT
+74.849 -0.995 74.849 -0.292 QT
+74.849 2.083 L
+74.849 2.333 75.107 2.396 QT
+75.365 2.458 75.787 2.458 QT
+75.787 2.88 L
+73.037 2.88 L
+73.037 2.458 L
+73.443 2.458 73.708 2.396 QT
+73.974 2.333 73.974 2.083 QT
+73.974 -0.776 L
+73.974 -1.354 73.802 -1.737 QT
+73.63 -2.12 73.099 -2.12 QT
+72.412 -2.12 71.958 -1.558 QT
+71.505 -0.995 71.505 -0.292 QT
+71.505 2.083 L
+71.505 2.333 71.771 2.396 QT
+72.037 2.458 72.443 2.458 QT
+72.443 2.88 L
+69.693 2.88 L
+cp}def
+f-1360029651
+f
+GR
+GS
+[1 0 0 1 152.15826 66] CT
+N
+/f1511389192{82.318 3.021 M
+81.584 3.021 80.974 2.63 QT
+80.365 2.239 80.013 1.599 QT
+79.662 0.958 79.662 0.255 QT
+79.662 -0.448 79.982 -1.081 QT
+80.302 -1.714 80.873 -2.104 QT
+81.443 -2.495 82.146 -2.495 QT
+82.709 -2.495 83.115 -2.315 QT
+83.521 -2.136 83.787 -1.808 QT
+84.052 -1.479 84.185 -1.034 QT
+84.318 -0.589 84.318 -0.058 QT
+84.318 0.114 84.193 0.114 QT
+80.724 0.114 L
+80.724 0.239 L
+80.724 1.239 81.123 1.95 QT
+81.521 2.661 82.427 2.661 QT
+82.802 2.661 83.115 2.497 QT
+83.427 2.333 83.654 2.044 QT
+83.88 1.755 83.974 1.411 QT
+83.974 1.38 84.013 1.341 QT
+84.052 1.302 84.084 1.302 QT
+84.193 1.302 L
+84.318 1.302 84.318 1.458 QT
+84.146 2.146 83.584 2.583 QT
+83.021 3.021 82.318 3.021 QT
+cp
+80.724 -0.198 M
+83.459 -0.198 L
+83.459 -0.636 83.334 -1.104 QT
+83.209 -1.573 82.919 -1.878 QT
+82.63 -2.183 82.146 -2.183 QT
+81.474 -2.183 81.099 -1.55 QT
+80.724 -0.917 80.724 -0.198 QT
+cp}def
+f1511389192
+f
+GR
+GS
+0.851 0.325 0.098 RC
+1 LJ
+0.5 LW
+N
+119.017 66 M
+149.145 66 L
+S
+GR
+GS
+[1 0 0 1 152.15826 80.83817] CT
+N
+/f1001718859{1.219 1.442 M
+1.219 -1.87 L
+0.234 -1.87 L
+0.234 -2.183 L
+1.016 -2.183 1.383 -2.917 QT
+1.75 -3.651 1.75 -4.511 QT
+2.094 -4.511 L
+2.094 -2.292 L
+3.797 -2.292 L
+3.797 -1.87 L
+2.094 -1.87 L
+2.094 1.411 L
+2.094 1.911 2.266 2.286 QT
+2.438 2.661 2.859 2.661 QT
+3.281 2.661 3.461 2.263 QT
+3.641 1.864 3.641 1.411 QT
+3.641 0.708 L
+3.984 0.708 L
+3.984 1.442 L
+3.984 1.817 3.844 2.185 QT
+3.703 2.552 3.438 2.786 QT
+3.172 3.021 2.781 3.021 QT
+2.063 3.021 1.641 2.583 QT
+1.219 2.146 1.219 1.442 QT
+cp}def
+f1001718859
+f
+GR
+GS
+[1 0 0 1 152.15826 80.83817] CT
+N
+/f1539532945{5.042 2.88 M
+5.042 2.458 L
+5.448 2.458 5.714 2.396 QT
+5.979 2.333 5.979 2.083 QT
+5.979 -1.198 L
+5.979 -1.667 5.799 -1.768 QT
+5.62 -1.87 5.089 -1.87 QT
+5.089 -2.292 L
+6.823 -2.417 L
+6.823 2.083 L
+6.823 2.333 7.049 2.396 QT
+7.276 2.458 7.651 2.458 QT
+7.651 2.88 L
+5.042 2.88 L
+cp
+5.542 -4.479 M
+5.542 -4.745 5.745 -4.948 QT
+5.948 -5.151 6.198 -5.151 QT
+6.37 -5.151 6.526 -5.065 QT
+6.682 -4.979 6.776 -4.815 QT
+6.87 -4.651 6.87 -4.479 QT
+6.87 -4.229 6.667 -4.026 QT
+6.464 -3.823 6.198 -3.823 QT
+5.948 -3.823 5.745 -4.026 QT
+5.542 -4.229 5.542 -4.479 QT
+cp}def
+f1539532945
+f
+GR
+GS
+[1 0 0 1 152.15826 80.83817] CT
+N
+/f-1012760417{8.359 2.88 M
+8.359 2.458 L
+8.766 2.458 9.031 2.396 QT
+9.297 2.333 9.297 2.083 QT
+9.297 -1.198 L
+9.297 -1.526 9.203 -1.667 QT
+9.109 -1.808 8.922 -1.839 QT
+8.734 -1.87 8.359 -1.87 QT
+8.359 -2.292 L
+10.094 -2.417 L
+10.094 -1.245 L
+10.344 -1.761 10.813 -2.089 QT
+11.281 -2.417 11.844 -2.417 QT
+13.219 -2.417 13.469 -1.292 QT
+13.703 -1.808 14.164 -2.112 QT
+14.625 -2.417 15.172 -2.417 QT
+15.719 -2.417 16.094 -2.245 QT
+16.469 -2.073 16.656 -1.714 QT
+16.844 -1.354 16.844 -0.808 QT
+16.844 2.083 L
+16.844 2.333 17.109 2.396 QT
+17.375 2.458 17.781 2.458 QT
+17.781 2.88 L
+15.031 2.88 L
+15.031 2.458 L
+15.438 2.458 15.703 2.396 QT
+15.969 2.333 15.969 2.083 QT
+15.969 -0.776 L
+15.969 -1.37 15.797 -1.745 QT
+15.625 -2.12 15.109 -2.12 QT
+14.406 -2.12 13.961 -1.558 QT
+13.516 -0.995 13.516 -0.292 QT
+13.516 2.083 L
+13.516 2.333 13.773 2.396 QT
+14.031 2.458 14.453 2.458 QT
+14.453 2.88 L
+11.703 2.88 L
+11.703 2.458 L
+12.109 2.458 12.375 2.396 QT
+12.641 2.333 12.641 2.083 QT
+12.641 -0.776 L
+12.641 -1.354 12.469 -1.737 QT
+12.297 -2.12 11.766 -2.12 QT
+11.078 -2.12 10.625 -1.558 QT
+10.172 -0.995 10.172 -0.292 QT
+10.172 2.083 L
+10.172 2.333 10.438 2.396 QT
+10.703 2.458 11.109 2.458 QT
+11.109 2.88 L
+8.359 2.88 L
+cp}def
+f-1012760417
+f
+GR
+GS
+[1 0 0 1 152.15826 80.83817] CT
+N
+/f-1943148654{20.984 3.021 M
+20.25 3.021 19.641 2.63 QT
+19.031 2.239 18.68 1.599 QT
+18.328 0.958 18.328 0.255 QT
+18.328 -0.448 18.648 -1.081 QT
+18.969 -1.714 19.539 -2.104 QT
+20.109 -2.495 20.813 -2.495 QT
+21.375 -2.495 21.781 -2.315 QT
+22.188 -2.136 22.453 -1.808 QT
+22.719 -1.479 22.852 -1.034 QT
+22.984 -0.589 22.984 -0.058 QT
+22.984 0.114 22.859 0.114 QT
+19.391 0.114 L
+19.391 0.239 L
+19.391 1.239 19.789 1.95 QT
+20.188 2.661 21.094 2.661 QT
+21.469 2.661 21.781 2.497 QT
+22.094 2.333 22.32 2.044 QT
+22.547 1.755 22.641 1.411 QT
+22.641 1.38 22.68 1.341 QT
+22.719 1.302 22.75 1.302 QT
+22.859 1.302 L
+22.984 1.302 22.984 1.458 QT
+22.813 2.146 22.25 2.583 QT
+21.688 3.021 20.984 3.021 QT
+cp
+19.391 -0.198 M
+22.125 -0.198 L
+22.125 -0.636 22 -1.104 QT
+21.875 -1.573 21.586 -1.878 QT
+21.297 -2.183 20.813 -2.183 QT
+20.141 -2.183 19.766 -1.55 QT
+19.391 -0.917 19.391 -0.198 QT
+cp}def
+f-1943148654
+f
+GR
+GS
+[1 0 0 1 152.15826 80.83817] CT
+N
+/f425443932{28.24 0.114 M
+28.13 0.114 28.068 0.044 QT
+28.005 -0.026 28.005 -0.12 QT
+28.005 -0.214 28.068 -0.284 QT
+28.13 -0.354 28.24 -0.354 QT
+31.771 -0.354 L
+31.771 -3.901 L
+31.771 -3.995 31.841 -4.058 QT
+31.912 -4.12 32.005 -4.12 QT
+32.099 -4.12 32.169 -4.058 QT
+32.24 -3.995 32.24 -3.901 QT
+32.24 -0.354 L
+35.771 -0.354 L
+35.865 -0.354 35.927 -0.284 QT
+35.99 -0.214 35.99 -0.12 QT
+35.99 -0.026 35.927 0.044 QT
+35.865 0.114 35.771 0.114 QT
+32.24 0.114 L
+32.24 3.661 L
+32.24 3.755 32.169 3.817 QT
+32.099 3.88 32.005 3.88 QT
+31.912 3.88 31.841 3.817 QT
+31.771 3.755 31.771 3.661 QT
+31.771 0.114 L
+28.24 0.114 L
+cp}def
+f425443932
+f
+GR
+GS
+[1 0 0 1 152.15826 80.83817] CT
+N
+/f575179527{43.604 3.021 M
+42.885 3.021 42.3 2.63 QT
+41.714 2.239 41.393 1.614 QT
+41.073 0.989 41.073 0.286 QT
+41.073 -0.433 41.425 -1.058 QT
+41.776 -1.683 42.385 -2.05 QT
+42.995 -2.417 43.729 -2.417 QT
+44.167 -2.417 44.557 -2.237 QT
+44.948 -2.058 45.245 -1.729 QT
+45.245 -4.229 L
+45.245 -4.542 45.143 -4.69 QT
+45.042 -4.839 44.862 -4.87 QT
+44.682 -4.901 44.307 -4.901 QT
+44.307 -5.323 L
+46.089 -5.448 L
+46.089 1.786 L
+46.089 2.099 46.182 2.247 QT
+46.276 2.396 46.456 2.427 QT
+46.635 2.458 47.01 2.458 QT
+47.01 2.88 L
+45.198 3.021 L
+45.198 2.255 L
+44.885 2.614 44.464 2.817 QT
+44.042 3.021 43.604 3.021 QT
+cp
+42.37 1.833 M
+42.573 2.224 42.917 2.458 QT
+43.26 2.692 43.667 2.692 QT
+44.167 2.692 44.581 2.411 QT
+44.995 2.13 45.198 1.661 QT
+45.198 -1.214 L
+45.057 -1.479 44.846 -1.683 QT
+44.635 -1.886 44.37 -2.003 QT
+44.104 -2.12 43.807 -2.12 QT
+43.182 -2.12 42.8 -1.761 QT
+42.417 -1.401 42.26 -0.854 QT
+42.104 -0.308 42.104 0.302 QT
+42.104 0.786 42.159 1.138 QT
+42.214 1.489 42.37 1.833 QT
+cp}def
+f575179527
+f
+GR
+GS
+[1 0 0 1 152.15826 80.83817] CT
+N
+/f1979113911{47.708 2.88 M
+47.708 2.458 L
+48.115 2.458 48.38 2.396 QT
+48.646 2.333 48.646 2.083 QT
+48.646 -1.198 L
+48.646 -1.667 48.466 -1.768 QT
+48.287 -1.87 47.755 -1.87 QT
+47.755 -2.292 L
+49.49 -2.417 L
+49.49 2.083 L
+49.49 2.333 49.716 2.396 QT
+49.943 2.458 50.318 2.458 QT
+50.318 2.88 L
+47.708 2.88 L
+cp
+48.208 -4.479 M
+48.208 -4.745 48.412 -4.948 QT
+48.615 -5.151 48.865 -5.151 QT
+49.037 -5.151 49.193 -5.065 QT
+49.349 -4.979 49.443 -4.815 QT
+49.537 -4.651 49.537 -4.479 QT
+49.537 -4.229 49.333 -4.026 QT
+49.13 -3.823 48.865 -3.823 QT
+48.615 -3.823 48.412 -4.026 QT
+48.208 -4.229 48.208 -4.479 QT
+cp}def
+f1979113911
+f
+GR
+GS
+[1 0 0 1 152.15826 80.83817] CT
+N
+/f1341991256{51.073 2.911 M
+51.073 0.958 L
+51.073 0.864 51.167 0.864 QT
+51.323 0.864 L
+51.386 0.864 51.417 0.958 QT
+51.745 2.692 53.026 2.692 QT
+53.604 2.692 53.987 2.435 QT
+54.37 2.177 54.37 1.646 QT
+54.37 1.255 54.065 0.982 QT
+53.761 0.708 53.354 0.614 QT
+52.557 0.458 L
+52.151 0.364 51.823 0.185 QT
+51.495 0.005 51.284 -0.3 QT
+51.073 -0.604 51.073 -0.995 QT
+51.073 -1.526 51.346 -1.862 QT
+51.62 -2.198 52.065 -2.347 QT
+52.511 -2.495 53.026 -2.495 QT
+53.651 -2.495 54.104 -2.167 QT
+54.448 -2.464 L
+54.448 -2.495 54.511 -2.495 QT
+54.589 -2.495 L
+54.636 -2.495 54.659 -2.464 QT
+54.682 -2.433 54.682 -2.401 QT
+54.682 -0.823 L
+54.682 -0.714 54.589 -0.714 QT
+54.448 -0.714 L
+54.339 -0.714 54.339 -0.823 QT
+54.339 -1.464 53.995 -1.839 QT
+53.651 -2.214 53.011 -2.214 QT
+52.479 -2.214 52.081 -2.018 QT
+51.682 -1.823 51.682 -1.339 QT
+51.682 -0.995 51.971 -0.784 QT
+52.261 -0.573 52.636 -0.479 QT
+53.448 -0.323 L
+53.854 -0.229 54.214 -0.011 QT
+54.573 0.208 54.776 0.552 QT
+54.979 0.896 54.979 1.317 QT
+54.979 1.755 54.831 2.075 QT
+54.682 2.396 54.417 2.607 QT
+54.151 2.817 53.792 2.919 QT
+53.432 3.021 53.026 3.021 QT
+52.276 3.021 51.745 2.505 QT
+51.307 2.989 L
+51.307 3.021 51.245 3.021 QT
+51.167 3.021 L
+51.073 3.021 51.073 2.911 QT
+cp}def
+f1341991256
+f
+GR
+GS
+[1 0 0 1 152.15826 80.83817] CT
+N
+/f-194830118{56.619 1.442 M
+56.619 -1.87 L
+55.634 -1.87 L
+55.634 -2.183 L
+56.416 -2.183 56.783 -2.917 QT
+57.15 -3.651 57.15 -4.511 QT
+57.494 -4.511 L
+57.494 -2.292 L
+59.197 -2.292 L
+59.197 -1.87 L
+57.494 -1.87 L
+57.494 1.411 L
+57.494 1.911 57.666 2.286 QT
+57.838 2.661 58.259 2.661 QT
+58.681 2.661 58.861 2.263 QT
+59.041 1.864 59.041 1.411 QT
+59.041 0.708 L
+59.384 0.708 L
+59.384 1.442 L
+59.384 1.817 59.244 2.185 QT
+59.103 2.552 58.838 2.786 QT
+58.572 3.021 58.181 3.021 QT
+57.463 3.021 57.041 2.583 QT
+56.619 2.146 56.619 1.442 QT
+cp}def
+f-194830118
+f
+GR
+GS
+[1 0 0 1 152.15826 80.83817] CT
+N
+/f-2118459102{63.067 3.021 M
+62.348 3.021 61.731 2.653 QT
+61.114 2.286 60.754 1.669 QT
+60.395 1.052 60.395 0.317 QT
+60.395 -0.229 60.598 -0.737 QT
+60.801 -1.245 61.161 -1.643 QT
+61.52 -2.042 62.012 -2.268 QT
+62.504 -2.495 63.067 -2.495 QT
+63.801 -2.495 64.411 -2.104 QT
+65.02 -1.714 65.371 -1.065 QT
+65.723 -0.417 65.723 0.317 QT
+65.723 1.052 65.364 1.669 QT
+65.004 2.286 64.395 2.653 QT
+63.786 3.021 63.067 3.021 QT
+cp
+63.067 2.661 M
+64.036 2.661 64.356 1.966 QT
+64.676 1.271 64.676 0.192 QT
+64.676 -0.417 64.614 -0.808 QT
+64.551 -1.198 64.332 -1.526 QT
+64.192 -1.729 63.981 -1.878 QT
+63.77 -2.026 63.543 -2.104 QT
+63.317 -2.183 63.067 -2.183 QT
+62.692 -2.183 62.356 -2.011 QT
+62.02 -1.839 61.801 -1.526 QT
+61.567 -1.183 61.512 -0.776 QT
+61.457 -0.37 61.457 0.192 QT
+61.457 0.864 61.575 1.403 QT
+61.692 1.942 62.043 2.302 QT
+62.395 2.661 63.067 2.661 QT
+cp}def
+f-2118459102
+f
+GR
+GS
+[1 0 0 1 152.15826 80.83817] CT
+N
+/f1795092311{66.379 2.88 M
+66.379 2.458 L
+66.786 2.458 67.051 2.396 QT
+67.317 2.333 67.317 2.083 QT
+67.317 -1.198 L
+67.317 -1.526 67.223 -1.667 QT
+67.129 -1.808 66.942 -1.839 QT
+66.754 -1.87 66.379 -1.87 QT
+66.379 -2.292 L
+68.098 -2.417 L
+68.098 -1.245 L
+68.286 -1.776 68.645 -2.097 QT
+69.004 -2.417 69.52 -2.417 QT
+69.864 -2.417 70.145 -2.206 QT
+70.426 -1.995 70.426 -1.651 QT
+70.426 -1.433 70.278 -1.276 QT
+70.129 -1.12 69.895 -1.12 QT
+69.676 -1.12 69.512 -1.276 QT
+69.348 -1.433 69.348 -1.651 QT
+69.348 -1.979 69.582 -2.12 QT
+69.52 -2.12 L
+69.02 -2.12 68.715 -1.768 QT
+68.411 -1.417 68.286 -0.893 QT
+68.161 -0.37 68.161 0.114 QT
+68.161 2.083 L
+68.161 2.458 69.317 2.458 QT
+69.317 2.88 L
+66.379 2.88 L
+cp}def
+f1795092311
+f
+GR
+GS
+[1 0 0 1 152.15826 80.83817] CT
+N
+/f621424031{71.986 1.442 M
+71.986 -1.87 L
+71.001 -1.87 L
+71.001 -2.183 L
+71.782 -2.183 72.15 -2.917 QT
+72.517 -3.651 72.517 -4.511 QT
+72.861 -4.511 L
+72.861 -2.292 L
+74.564 -2.292 L
+74.564 -1.87 L
+72.861 -1.87 L
+72.861 1.411 L
+72.861 1.911 73.032 2.286 QT
+73.204 2.661 73.626 2.661 QT
+74.048 2.661 74.228 2.263 QT
+74.407 1.864 74.407 1.411 QT
+74.407 0.708 L
+74.751 0.708 L
+74.751 1.442 L
+74.751 1.817 74.611 2.185 QT
+74.47 2.552 74.204 2.786 QT
+73.939 3.021 73.548 3.021 QT
+72.829 3.021 72.407 2.583 QT
+71.986 2.146 71.986 1.442 QT
+cp}def
+f621424031
+f
+GR
+GS
+[1 0 0 1 152.15826 80.83817] CT
+N
+/f550396236{75.808 2.88 M
+75.808 2.458 L
+76.215 2.458 76.48 2.396 QT
+76.746 2.333 76.746 2.083 QT
+76.746 -1.198 L
+76.746 -1.667 76.566 -1.768 QT
+76.387 -1.87 75.855 -1.87 QT
+75.855 -2.292 L
+77.59 -2.417 L
+77.59 2.083 L
+77.59 2.333 77.816 2.396 QT
+78.043 2.458 78.418 2.458 QT
+78.418 2.88 L
+75.808 2.88 L
+cp
+76.308 -4.479 M
+76.308 -4.745 76.512 -4.948 QT
+76.715 -5.151 76.965 -5.151 QT
+77.137 -5.151 77.293 -5.065 QT
+77.449 -4.979 77.543 -4.815 QT
+77.637 -4.651 77.637 -4.479 QT
+77.637 -4.229 77.433 -4.026 QT
+77.23 -3.823 76.965 -3.823 QT
+76.715 -3.823 76.512 -4.026 QT
+76.308 -4.229 76.308 -4.479 QT
+cp}def
+f550396236
+f
+GR
+GS
+[1 0 0 1 152.15826 80.83817] CT
+N
+/f1209317938{81.767 3.021 M
+81.048 3.021 80.431 2.653 QT
+79.814 2.286 79.454 1.669 QT
+79.095 1.052 79.095 0.317 QT
+79.095 -0.229 79.298 -0.737 QT
+79.501 -1.245 79.861 -1.643 QT
+80.22 -2.042 80.712 -2.268 QT
+81.204 -2.495 81.767 -2.495 QT
+82.501 -2.495 83.111 -2.104 QT
+83.72 -1.714 84.072 -1.065 QT
+84.423 -0.417 84.423 0.317 QT
+84.423 1.052 84.064 1.669 QT
+83.704 2.286 83.095 2.653 QT
+82.486 3.021 81.767 3.021 QT
+cp
+81.767 2.661 M
+82.736 2.661 83.056 1.966 QT
+83.376 1.271 83.376 0.192 QT
+83.376 -0.417 83.314 -0.808 QT
+83.251 -1.198 83.032 -1.526 QT
+82.892 -1.729 82.681 -1.878 QT
+82.47 -2.026 82.243 -2.104 QT
+82.017 -2.183 81.767 -2.183 QT
+81.392 -2.183 81.056 -2.011 QT
+80.72 -1.839 80.501 -1.526 QT
+80.267 -1.183 80.212 -0.776 QT
+80.157 -0.37 80.157 0.192 QT
+80.157 0.864 80.275 1.403 QT
+80.392 1.942 80.743 2.302 QT
+81.095 2.661 81.767 2.661 QT
+cp}def
+f1209317938
+f
+GR
+GS
+[1 0 0 1 152.15826 80.83817] CT
+N
+/f-429861669{85.126 2.88 M
+85.126 2.458 L
+85.532 2.458 85.798 2.396 QT
+86.064 2.333 86.064 2.083 QT
+86.064 -1.198 L
+86.064 -1.526 85.97 -1.667 QT
+85.876 -1.808 85.689 -1.839 QT
+85.501 -1.87 85.126 -1.87 QT
+85.126 -2.292 L
+86.861 -2.417 L
+86.861 -1.245 L
+87.111 -1.761 87.579 -2.089 QT
+88.048 -2.417 88.611 -2.417 QT
+89.439 -2.417 89.861 -2.018 QT
+90.282 -1.62 90.282 -0.808 QT
+90.282 2.083 L
+90.282 2.333 90.54 2.396 QT
+90.798 2.458 91.22 2.458 QT
+91.22 2.88 L
+88.47 2.88 L
+88.47 2.458 L
+88.876 2.458 89.142 2.396 QT
+89.407 2.333 89.407 2.083 QT
+89.407 -0.776 L
+89.407 -1.354 89.236 -1.737 QT
+89.064 -2.12 88.532 -2.12 QT
+87.845 -2.12 87.392 -1.558 QT
+86.939 -0.995 86.939 -0.292 QT
+86.939 2.083 L
+86.939 2.333 87.204 2.396 QT
+87.47 2.458 87.876 2.458 QT
+87.876 2.88 L
+85.126 2.88 L
+cp}def
+f-429861669
+f
+GR
+GS
+0.929 0.694 0.125 RC
+1 LJ
+0.5 LW
+N
+119.017 80.838 M
+149.145 80.838 L
+S
+GR
+GS
+0.149 GC
+10.0 ML
+0.5 LW
+N
+115 90 M
+115 42 L
+248 42 L
+248 90 L
+cp
+S
+GR
+%%Trailer
+%%Pages: 1
+%%EOF

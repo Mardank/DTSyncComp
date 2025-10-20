@@ -1,0 +1,57 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{pdfpages}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{subcaption}
+
+% Set page margins
+\geometry{a4paper, margin=0.5in}
+
+% Title
+\title{Variable Complexity Analysis Results}
+\author{Compression Stackelberg Study}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+% Create a 2x2 grid of the PDFs
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{var_complexity.pdf}
+    \caption{Variable Complexity}
+    \label{fig:var_complexity}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{var_complexity_compratio.pdf}
+    \caption{Compression Ratio}
+    \label{fig:var_complexity_compratio}
+\end{subfigure}
+
+\vspace{0.5cm}
+
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{var_complexity_gain.pdf}
+    \caption{Gain}
+    \label{fig:var_complexity_gain}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{var_complexity_iterations.pdf}
+    \caption{Iterations}
+    \label{fig:var_complexity_iterations}
+\end{subfigure}
+\caption{Variable Complexity Analysis Results}
+\label{fig:all_results}
+\end{figure}
+
+\end{document}
+
