@@ -150,7 +150,7 @@ function res_out = stackelberg_algorithm(sim_struct)
     end
     
     if sim_struct.sim_setting.save_runtimes && isfield(result_leader, 'cvx_run_time')        % Save CVX runtimes
-        res_out.runtimes_over_l = runtimes_over_l;  % CVX runtimes over iterations
+        res_out.runtimes_over_l = runtimes_over_l(:, 1:l_iter);  % CVX runtimes over iterations
     end
     
 end
