@@ -51,7 +51,8 @@ sim_setting_out = struct( ...
     'MC_max', 20, ... % MC realizations actually used
     'fixed_processing_freq_server_k', false, ... % Fix server processing freq (if true)
     'fixed_bandwidth_k', false, ... % Fix bandwidth allocation (if true)
-    'allow_partial_compression', false ... % Allow sensors to not perform compression (if true)
+    'allow_partial_compression', false, ... % Allow sensors to not perform compression (if true)
+    'save_runtimes', false ... % Save runtimes
     );
 
 end

@@ -24,6 +24,8 @@ function res_out = stackelberg_algorithm(sim_struct)
     distortion_measure_l = zeros(1, L);
     utility_leader_l = zeros(1, L);
 
+    runtimes_over_l = zeros(1, L);
+
     rate_k_over_l = zeros(K, L);
     bandwidth_k_over_l = zeros(K, L);
     processing_freq_server_k_over_l = zeros(K, L);
@@ -83,6 +85,10 @@ function res_out = stackelberg_algorithm(sim_struct)
         distortion_measure_l(l_iter) = result_leader.distortion_measure;
         utility_leader_l(l_iter) = result_leader.utility_leader;
 
+        if sim_struct.sim_setting.save_runtimes && isfield(result_leader, 'cvx_run_time')
+            runtimes_over_l(l_iter) = result_leader.cvx_run_time;
+        end
+        
         %% Followers' best-responses and dual update
         beta_opt_func = @(x, k) compression_ratio_follower_single(x, k, sim_struct);
         mu_opt_func = @(x, k) mu_transmission_follower_single(x, rate_k(k), k, sim_struct);
@@ -142,4 +148,9 @@ function res_out = stackelberg_algorithm(sim_struct)
             'num_iteration', l_iter ... % Iterations performed
             );
     end
+    
+    if sim_struct.sim_setting.save_runtimes && isfield(result_leader, 'cvx_run_time')        % Save CVX runtimes
+        res_out.runtimes_over_l = runtimes_over_l(:, 1:l_iter);  % CVX runtimes over iterations
+    end
+    
 end

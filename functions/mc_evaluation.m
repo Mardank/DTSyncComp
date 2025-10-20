@@ -21,14 +21,10 @@ function res_out = mc_evaluation(sim_struct)
 %       - processing_stackelberg: server freq per user and trial [MC×K]
 %       - figu_mean_over_tmp: optional handle to running-mean figure
 
-    sim_struct.sim_setting.plot_iter_result = false;
-
     % ==== MC settings ====
     MC_max = sim_struct.sim_setting.MC_max;
 
     % ==== Allocate result buffers (per-trial and per-user) ====
-    iteration_stackelberg = zeros(MC_max, 1);
-
     T_total_stackelberg = zeros(MC_max, 1);
     mean_T_total_stackelberg = zeros(MC_max, 1);
     
@@ -42,17 +38,12 @@ function res_out = mc_evaluation(sim_struct)
     bandwidth_stackelberg = zeros(MC_max, sim_struct.K);
     processing_stackelberg = zeros(MC_max, sim_struct.K);
     
+    iteration_stackelberg = zeros(MC_max, 1);
+    runtimes_cvx = zeros(MC_max, 1);
+
     % Store the last result struct from the final trial only
     result_leader_last = [];
     
-
-    % ==== Optional live plot of T_total over MC trials ====
-    if sim_struct.sim_setting.plot_iter_result
-        fig_mean_out = figure();
-        hold on
-        xlim([0 MC_max])
-    end 
-
     % ==== Initialize first MC realization (positions, channels) ====
     mc_iter = 1;
     sim_struct.sim_env.GU_pos = get_GU_pos_mc(sim_struct, mc_iter);
@@ -60,7 +51,7 @@ function res_out = mc_evaluation(sim_struct)
 
     % ==== Main MC loop ====
     while mc_iter <= MC_max
-        try 
+        % try 
             %% Run Stackelberg (or baseline) algorithm for current realization
             res_out = stackelberg_algorithm(sim_struct);
 
@@ -77,12 +68,6 @@ function res_out = mc_evaluation(sim_struct)
                 end
             end
             
-            % Optional point update in running plot
-            if sim_struct.sim_setting.plot_iter_result
-                figure(1)
-                plot(mc_iter, res_out.T_opt, "o")
-            end 
-
             T_total_stackelberg(mc_iter) = res_out.T_opt;
     
             distortion_measure_stackelberg(mc_iter) = res_out.distortion_measure;
@@ -92,7 +77,10 @@ function res_out = mc_evaluation(sim_struct)
             if ~ismember(sim_struct.baseline_mode, ["centr", "wc"])
                 iteration_stackelberg(mc_iter) = res_out.num_iteration;
             end
-                
+            if sim_struct.sim_setting.save_runtimes && isfield(res_out, 'runtimes_over_l')
+                runtimes_cvx(mc_iter) = mean(res_out.runtimes_over_l);
+            end
+
             T_comp_stackelberg(mc_iter, :) = res_out.result_leader_last.T_compression_k;
             T_trans_stackelberg(mc_iter, :) = res_out.result_leader_last.T_transmission_k;
             T_proc_stackelberg(mc_iter, :) = res_out.result_leader_last.T_processing_k;
@@ -112,10 +100,10 @@ function res_out = mc_evaluation(sim_struct)
             sim_struct.sim_env.GU_pos = get_GU_pos_mc(sim_struct, mc_iter);
             [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_channel_mc(sim_struct, mc_iter);
     
-        catch
-            % In case of any runtime issue, refresh channels randomly and continue
-            [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_random_channel(sim_struct);
-        end
+        % catch
+        %     % In case of any runtime issue, refresh channels randomly and continue
+        %     [sim_struct.sim_env.h_k, sim_struct.sim_env.H_k] = get_random_channel(sim_struct);
+        % end
     end
     
     % ==== Calculate average number of iterations ====
@@ -142,9 +130,10 @@ function res_out = mc_evaluation(sim_struct)
         'bandwidth_stackelberg', bandwidth_stackelberg, ... % Bandwidth per user/trial
         'processing_stackelberg', processing_stackelberg ... % Server freq per user/trial
         );
-    
-        if sim_struct.sim_setting.plot_iter_result
-            res_out.figu_mean_over_tmp = fig_mean_out;
-        end 
+
+        if sim_struct.sim_setting.save_runtimes
+            res_out.runtimes_cvx = runtimes_cvx;
+        end
+            
 end  
 
