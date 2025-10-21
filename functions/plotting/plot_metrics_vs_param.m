@@ -92,7 +92,7 @@ function fig = plot_metrics_vs_param(x_vals, data_matrix, legend_labels, x_label
     lgd = legend(h, 'Location', p.Results.LegendLocation, 'FontSize', p.Results.LegendFontSize);
 
     try
-        fontsize(fig, scale=1.2);
+        fontsize(fig, scale=1.5);
     catch
         % If fontsize utility is unavailable, skip gracefully
     end

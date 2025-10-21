@@ -122,7 +122,7 @@ plot_order = [2 4 5 6 1 3]; % plotting order of series
 
 % Use generic plotting helpers (styles are handled internally)
 
-%% Plot the avg. completion time over the max compratio 
+%% Plot the avg. cost of the leader over the max compratio 
 file_name_compratio_max = 'var_compratio_max';
 
 fig_T_over_compratio_max = figure(1);

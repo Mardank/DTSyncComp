@@ -11,7 +11,7 @@ function fig = plot_time_distortion_dual_axis(x_vals, time_vec, distortion_vec, 
 %   'FigureHandle'   - reuse figure
 
     p = inputParser;
-    addParameter(p, 'LegendLocation', 'east');
+    addParameter(p, 'LegendLocation', 'best');
     addParameter(p, 'LeftYLabel', 'completion time');
     addParameter(p, 'RightYLabel', 'distortion measure');
     addParameter(p, 'FigureHandle', []);
