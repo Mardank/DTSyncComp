@@ -11,15 +11,20 @@ function fig = plot_time_distortion_dual_axis(x_vals, time_vec, distortion_vec, 
 %   'FigureHandle'   - reuse figure
 
     p = inputParser;
-    addParameter(p, 'LegendLocation', 'east');
+    addParameter(p, 'LegendLocation', 'best');
     addParameter(p, 'LeftYLabel', 'completion time');
     addParameter(p, 'RightYLabel', 'distortion measure');
     addParameter(p, 'FigureHandle', []);
     parse(p, varargin{:});
 
-    if ~isequal(size(x_vals), size(time_vec)) || ~isequal(size(x_vals), size(distortion_vec))
-        error('plot_time_distortion_dual_axis:dimensionMismatch', 'x, time, distortion must be same size');
+    % Basic validation
+    if size(x_vals, 1) ~= size(time_vec, 1)
+        error('plot_metrics_vs_param:dimensionMismatch', 'x_vals and data_matrix must have same row count');
     end
+    if size(x_vals, 1) ~= size(distortion_vec, 1)
+        error('plot_metrics_vs_param:dimensionMismatch', 'x_vals and data_matrix must have same row count');
+    end
+
 
     set(groot, 'defaultAxesTickLabelInterpreter', 'latex');
     set(groot, 'defaulttextinterpreter', 'latex');
@@ -37,16 +42,22 @@ function fig = plot_time_distortion_dual_axis(x_vals, time_vec, distortion_vec, 
     hold on
     box on
 
-    h = gobjects(2, 1);
+    h = gobjects(size(distortion_vec, 2) + size(time_vec, 2), 1);
     xlabel(x_label)
 
     yyaxis left
-    h(1) = plot(x_vals, time_vec, 'LineWidth', 1.25, 'DisplayName', '$T_k^\mathrm{total}$');
+    h(1) = plot(x_vals, time_vec(:,1), 'LineWidth', 1.25, 'DisplayName', '$T_k^\mathrm{total}$');
     ylabel(p.Results.LeftYLabel)
 
     yyaxis right
-    h(2) = plot(x_vals, distortion_vec, 'LineWidth', 1.25, 'DisplayName', '$\max_{k} D_k(\beta_k)$');
+    h(2) = plot(x_vals, distortion_vec(:,1), 'LineWidth', 1.25, 'DisplayName', '$\max_{k} D_k(\beta_k)$');
     ylabel(p.Results.RightYLabel)
+
+    yyaxis left
+    h(3) = plot(x_vals, time_vec(:,2), 'LineWidth', 1.25, 'DisplayName', '$T_k^\mathrm{total}$');
+
+    yyaxis right
+    h(4) = plot(x_vals, distortion_vec(:,2), 'LineWidth', 1.25, 'DisplayName', '$\max_{k} D_k(\beta_k)$');
 
     try
         fontsize(fig, scale=1.5);
@@ -55,7 +66,7 @@ function fig = plot_time_distortion_dual_axis(x_vals, time_vec, distortion_vec, 
 
     lgd = legend(h, 'Location', p.Results.LegendLocation, 'FontSize', 15);
     try
-        pos = lgd.Position; %#ok<NASGU>
+        pos = lgd.Position;
     catch
     end
 end

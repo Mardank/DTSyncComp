@@ -122,7 +122,7 @@ plot_order = [2 4 5 6 1 3]; % plotting order of series
 
 % Use generic plotting helpers (styles are handled internally)
 
-%% Plot the avg. completion time over the max compratio 
+%% Plot the avg. cost of the leader over the max compratio 
 file_name_compratio_max = 'var_compratio_max';
 
 fig_T_over_compratio_max = figure(1);
@@ -164,22 +164,22 @@ save_figure(fig_compratio_over_compratio_max, base_path, file_name_compratio)
 save_figure_globecom_folder(fig_compratio_over_compratio_max, base_path_two, file_name_compratio)
 
 %% Completion time versus distortion two sided
-file_name_distortion_twosided = 'var_time_distortion_two_sided';
-
-plot_id = 1;
-
-fig_time_distortion_twosided = figure(3);
-fig_time_distortion_twosided = plot_time_distortion_dual_axis( ...
-    range_compratio_max(:), ...
-    avg_T_over_compratio_max(:, plot_id), ...
-    avg_distortion_over_compratio_max(:, plot_id), ...
-    "max compression ratio $\beta^\mathrm{max}$", ...
-    'FigureHandle', fig_time_distortion_twosided);
-
-fig_time_distortion_twosided.Position(3:4) = [560 280];
-
-save_figure(fig_time_distortion_twosided, base_path, file_name_distortion_twosided)
-save_figure_globecom_folder(fig_time_distortion_twosided, base_path_two, file_name_distortion_twosided)
+% file_name_distortion_twosided = 'var_time_distortion_two_sided';
+% 
+% plot_id = 1;
+% 
+% fig_time_distortion_twosided = figure(3);
+% fig_time_distortion_twosided = plot_time_distortion_dual_axis( ...
+%     range_compratio_max(:), ...
+%     avg_T_over_compratio_max(:, plot_id), ...
+%     avg_distortion_over_compratio_max(:, plot_id), ...
+%     "max compression ratio $\beta^\mathrm{max}$", ...
+%     'FigureHandle', fig_time_distortion_twosided);
+% 
+% fig_time_distortion_twosided.Position(3:4) = [560 280];
+% 
+% save_figure(fig_time_distortion_twosided, base_path, file_name_distortion_twosided)
+% save_figure_globecom_folder(fig_time_distortion_twosided, base_path_two, file_name_distortion_twosided)
 
 %% Completion time versus distortion
 file_name_distortion = 'var_time_distortion_max_compratio';
