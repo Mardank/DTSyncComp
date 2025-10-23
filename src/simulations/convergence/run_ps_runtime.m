@@ -57,7 +57,7 @@ avg_runtimes_cvx_over_K = zeros(variation_max, 1);
 
 %% iterate over the parameter
 % Parallel loop over K values; for each K, run all baseline schemes.
-for var_iter = 1:variation_max
+parfor var_iter = 1:variation_max
     K_current = range_K(var_iter);
     
     fprintf('Started VarK: %d/%d (K=%d);\n', var_iter, variation_max, K_current)
