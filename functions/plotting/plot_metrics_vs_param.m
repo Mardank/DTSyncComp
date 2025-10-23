@@ -19,6 +19,9 @@ function fig = plot_metrics_vs_param(x_vals, data_matrix, legend_labels, x_label
     addParameter(p, 'FigureHandle', []);
     addParameter(p, 'LineStyleMap', []);
     addParameter(p, 'LegendFontSize', 12);
+    addParameter(p, 'FontScale', 1.5);
+    addParameter(p, 'LineWidth', 1.5);
+    addParameter(p, 'MarkerSize', 6);
     addParameter(p, 'PlotOrder', []);
     parse(p, varargin{:});
 
@@ -73,7 +76,8 @@ function fig = plot_metrics_vs_param(x_vals, data_matrix, legend_labels, x_label
         h(s) = plot(x_vals, data_matrix(:, s), ...
             'Color', color_lines(styleMap(s)), ...
             'Marker', marker_lines(styleMap(s)), ...
-            'LineWidth', 1.5, ...
+            'LineWidth', p.Results.LineWidth, ...
+            'MarkerSize', p.Results.MarkerSize, ...
             'LineStyle', style_lines(styleMap(s)), ...
             'DisplayName', legend_labels{s});
     end
@@ -92,7 +96,7 @@ function fig = plot_metrics_vs_param(x_vals, data_matrix, legend_labels, x_label
     lgd = legend(h, 'Location', p.Results.LegendLocation, 'FontSize', p.Results.LegendFontSize);
 
     try
-        fontsize(fig, scale=1.5);
+        fontsize(fig, scale=p.Results.FontScale);
     catch
         % If fontsize utility is unavailable, skip gracefully
     end
