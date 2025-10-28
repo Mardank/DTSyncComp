@@ -5,7 +5,7 @@ close all
 clear
 
 % Fix PRNG for reproducibility of Monte Carlo experiments
-rng(3, 'twister')
+rng(4, 'twister')
 
 % Number of users/sensors and diversity scenario parameter
 K = 96;
