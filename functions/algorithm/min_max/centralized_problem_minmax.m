@@ -65,7 +65,16 @@ converged_sca = false;
 last_relchg = NaN;
 last_iter = 0;
 
+if sim_struct.sim_setting.save_runtimes
+    total_runtime = 0;
+end
+
 for it = 1:max_it
+    if sim_struct.sim_setting.save_runtimes
+        % cvx_begin quiet; cvx_end;
+        cvx_tic;
+    end
+
     % ==== Inner CVX optimization (given current compression ratio linearization) ====
     cvx_begin
 	    cvx_solver mosek
@@ -148,6 +157,12 @@ for it = 1:max_it
             % end
     cvx_end
 
+    if sim_struct.sim_setting.save_runtimes
+        run_time = cvx_toc;
+        cvx_run_time = sum(run_time(3:5));
+        total_runtime = total_runtime + cvx_run_time;
+    end
+
     % ==== Diagnostics on solver status ====
     if cvx_status ~= "Solved"
         fprintf('CVX status is "%s"\n', cvx_status)
@@ -207,6 +222,10 @@ result_leader = struct( ...
     'utility_leader', utility_leader, ... % Objective value (time + weighted distortion)
     'last_iter', last_iter, ... % SCA iterations executed
     'last_relchg', last_relchg ... % Final relative change used for convergence check
-    );
+);
+
+if sim_struct.sim_setting.save_runtimes
+    result_leader.cvx_run_time = total_runtime;
+end
 end
 

@@ -56,6 +56,12 @@ function res_out = stackelberg_algorithm(sim_struct)
 
             distortion_measure_l(l_iter) = result_leader.distortion_measure;
             utility_leader_l(l_iter) = result_leader.utility_leader;
+
+
+            if sim_struct.sim_setting.save_runtimes && isfield(result_leader, 'cvx_run_time')
+                runtimes_over_l(l_iter) = result_leader.cvx_run_time;
+            end
+        
             break
         elseif sim_struct.baseline_mode == "wc"
             compression_ratio_fixed = ones(K, 1);
