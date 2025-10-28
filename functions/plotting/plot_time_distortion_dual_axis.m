@@ -14,6 +14,8 @@ function fig = plot_time_distortion_dual_axis(x_vals, time_vec, distortion_vec, 
     addParameter(p, 'LegendLocation', 'best');
     addParameter(p, 'LeftYLabel', 'completion time');
     addParameter(p, 'RightYLabel', 'distortion measure');
+    addParameter(p, 'LineWidth', 1.25);
+    addParameter(p, 'MarkerSize', 6);
     addParameter(p, 'FigureHandle', []);
     parse(p, varargin{:});
 
@@ -45,18 +47,30 @@ function fig = plot_time_distortion_dual_axis(x_vals, time_vec, distortion_vec, 
     xlabel(x_label)
 
     yyaxis left
-    h(1) = plot(x_vals, time_vec(:,1), 'LineWidth', 1.25, 'DisplayName', '$T_k^\mathrm{total}$');
+    h(1) = plot(x_vals, time_vec(:,1), "-x", ...
+        'LineWidth', p.Results.LineWidth, ...
+        'MarkerSize', p.Results.MarkerSize, ...
+        'DisplayName', '$T_k^\mathrm{total}$');
     ylabel(p.Results.LeftYLabel)
 
     yyaxis right
-    h(2) = plot(x_vals, distortion_vec(:,1), 'LineWidth', 1.25, 'DisplayName', '$\max_{k} D_k(\beta_k)$');
+    h(2) = plot(x_vals, distortion_vec(:,1), "-x", ...
+        'LineWidth', p.Results.LineWidth, ...
+        'MarkerSize', p.Results.MarkerSize, ...
+        'DisplayName', '$\max_{k} D_k(\beta_k)$');
     ylabel(p.Results.RightYLabel)
 
     yyaxis left
-    h(3) = plot(x_vals, time_vec(:,2), 'LineWidth', 1.25, 'DisplayName', '$T_k^\mathrm{total} ~|~ 75\%$');
+    h(3) = plot(x_vals, time_vec(:,2), "-o", ...
+        'LineWidth', p.Results.LineWidth, ...
+        'MarkerSize', p.Results.MarkerSize, ...
+        'DisplayName', '$T_k^\mathrm{total} ~|~ 75\%$');
 
     yyaxis right
-    h(4) = plot(x_vals, distortion_vec(:,2), 'LineWidth', 1.25, 'DisplayName', '$\max_{k} D_k(\beta_k) ~|~ 75\%$');
+    h(4) = plot(x_vals, distortion_vec(:,2), "-o", ...
+        'LineWidth', p.Results.LineWidth, ...
+        'MarkerSize', p.Results.MarkerSize, ...
+        'DisplayName', '$\max_{k} D_k(\beta_k) ~|~ 75\%$');
 
     try
         fontsize(fig, scale=1.5);
