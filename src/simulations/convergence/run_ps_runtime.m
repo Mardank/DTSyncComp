@@ -52,6 +52,7 @@ avg_T_proc_over_K = cell(variation_max, num_schemes);
 
 avg_iterations_over_K = zeros(variation_max, num_schemes);
 avg_runtimes_cvx_over_K = zeros(variation_max, num_schemes);
+avg_runtimes_stackelberg_over_K = zeros(variation_max, num_schemes);
 
 
 %% iterate over the parameter
@@ -69,8 +70,8 @@ parfor var_iter = 1:variation_max
     % Vary over the baseline schemes
     bs_index = 1;
     for bs_iter = calc_schemes
-        sim_struct_local.status_string = sprintf('\tVarK: iter = %.f/%.f, K = %d', ...
-            var_iter, variation_max, K_current);
+        sim_struct_local.status_string = sprintf('\tVarK: iter = %.f/%.f, K = %d, schemes = %.f/%.f', ...
+            var_iter, variation_max, K_current, bs_index, length(calc_schemes));
 
         % Set the baseline mode
         sim_struct_local.baseline_mode = list_schemes(bs_iter);
@@ -91,6 +92,7 @@ parfor var_iter = 1:variation_max
         avg_T_proc_over_K{var_iter, bs_iter} = mean(res_out.T_proc_stackelberg, 1);
     
         avg_iterations_over_K(var_iter, bs_iter) = res_out.avg_iterations;
+        avg_runtimes_stackelberg_over_K(var_iter, bs_iter) = mean(res_out.runtimes_stackelberg);
         avg_runtimes_cvx_over_K(var_iter, bs_iter) = mean(res_out.runtimes_cvx);
         
         % Prevent figure sprawl inside parallel workers
@@ -141,7 +143,9 @@ legend_labels = added_legend;
 map_plotting = [1, 2]; % style index mapping
 plot_order = [2 3 4 5 1]; % plotting order of series
 
-% Use generic plotting helpers (styles are handled internally)
+%% Save the workspace
+% Figures and .mat saved under results/vary_parameters/var_K and results/plots_globecom/var_K for pub-ready plots
+save(fullfile(base_path, [file_name_K, '.mat']))
 
 %% Plot the avg. iterations and runtime over the number of sensors K
 file_name_K = 'var_K_convergence';
@@ -151,28 +155,33 @@ clf(fig_iter_runtime_over_K);
 
 % Create two-sided plot with iterations on left and runtime on right
 yyaxis left
-plot(range_K, avg_iterations_over_K(:, 2), 'b-o', 'LineWidth', 2, 'MarkerSize', 6)
+plot(range_K, avg_iterations_over_K(:, 2), '-o', ...
+    'LineWidth', 1.5, 'MarkerSize', 10)
 ylabel('Average Number of Iterations', 'Interpreter', 'latex', 'FontSize', 12)
 ylim([0, max(avg_iterations_over_K(:, 2)) * 1.1])
 
 yyaxis right
-plot(range_K, avg_runtimes_cvx_over_K, 'LineWidth', 2, 'MarkerSize', 6)
+plot(range_K, avg_runtimes_cvx_over_K(:, 2), '-*', 'LineWidth', 1.5, 'MarkerSize', 10)
 ylabel('Average Runtime (s)', 'Interpreter', 'latex', 'FontSize', 12)
-ylim([0, max(avg_runtimes_cvx_over_K(:)) * 1.1])
+
+hold on
+grid on
+box on
+
+plot(range_K, avg_runtimes_stackelberg_over_K(:, 2), '--*', 'LineWidth', 1.5, 'MarkerSize', 10)
+ylabel('Average Runtime (s)', 'Interpreter', 'latex', 'FontSize', 12)
+ylim([0, max(avg_runtimes_stackelberg_over_K(:, 2)) * 1.1])
 
 % Common x-axis
 xlabel('Number of Sensors $K$', 'Interpreter', 'latex', 'FontSize', 12)
-xlim([0, max(range_K)] + 2)
+xlim([0, max(range_K) + 4])
 
 % Add grid
 grid on
 
 % Add legend
-legend({'Iterations', 'Runtime - centralized solution', 'Runtime - proposed scheme'}, ...
+legend({'Iterations', 'Runtime solving leaders Problem', 'Runtime - proposed scheme'}, ...
     'Interpreter', 'latex', 'FontSize', 11, 'Location', 'east')
-
-% Set title
-title('Convergence Metrics vs. Number of Sensors', 'Interpreter', 'latex', 'FontSize', 14)
 
 % Adjust figure size for better visibility
 fig_iter_runtime_over_K.Position(3:4) = [800, 500];

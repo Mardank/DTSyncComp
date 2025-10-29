@@ -131,10 +131,13 @@ plot_order = [2 4 5 6 1 3]; % plotting order of series
 
 % Use generic plotting helpers (styles are handled internally)
 
+%% Save the workspace 
+save(fullfile(base_path, [base_folder_name_compratio_max, '.mat']))
+
 %% Completion time versus distortion two sided
 file_name_distortion_twosided = 'var_time_distortion_two_sided_partialComp';
 
-plot_id = 1:2;
+plot_id = 1:3;
 
 fig_time_distortion_twosided = figure(1);
 fig_time_distortion_twosided = plot_time_distortion_dual_axis( ...
@@ -151,44 +154,6 @@ hold on
 
 save_figure(fig_time_distortion_twosided, base_path, file_name_distortion_twosided)
 save_figure_globecom_folder(fig_time_distortion_twosided, base_path_two, file_name_distortion_twosided)
-
-%% Plot the gain of proposed scheme vs baseline schemes (relative improvement)
-file_name_gain = 'var_compratio_max_partialComp_gain';
-
-% Calculate relative improvement for utility leader (cost)
-% improvement = (baseline - proposed) / baseline
-proposed_scheme_idx = 1; % Index of proposed scheme in calc_schemes
-baseline_schemes_idx = [1, 2]; % Indices of baseline schemes in calc_schemes (no centr in this sweep)
-
-gain_utility_leader = zeros(variation_max, length(baseline_schemes_idx));
-for i = 1:length(baseline_schemes_idx)
-    baseline_idx = baseline_schemes_idx(i);
-    gain_utility_leader(:, i) = (avg_utility_leader_over_compratio_max(:, baseline_idx) - ...
-                                avg_utility_leader_over_compratio_max(:, proposed_scheme_idx)) ./ ...
-                                avg_utility_leader_over_compratio_max(:, baseline_idx);
-end
-
-% Create legend for gain plot (excluding proposed scheme)
-gain_legend_labels = legend_labels(baseline_schemes_idx);
-for i = 1:length(gain_legend_labels)
-    gain_legend_labels{i} = ['gain vs ' gain_legend_labels{i}];
-end
-
-fig_gain_over_compratio_max = figure(1);
-fig_gain_over_compratio_max = plot_metrics_vs_param( ...
-    range_compratio_max(:), ...
-    gain_utility_leader, ...
-    gain_legend_labels, ...
-    "max compression ratio $\beta^\mathrm{max}$", ...
-    "relative improvement of proposed scheme", ...
-    'XScale', 'linear', ...
-    'LegendLocation', 'best', ...
-    'LineStyleMap', [1 2], ...
-    'PlotOrder', [1 2], ...
-    'FigureHandle', fig_gain_over_compratio_max);
-
-save_figure(fig_gain_over_compratio_max, base_path, file_name_gain)
-save_figure_globecom_folder(fig_gain_over_compratio_max, base_path_two, file_name_gain)
 
 %% Save the workspace 
 save(fullfile(base_path, [base_folder_name_compratio_max, '.mat']))

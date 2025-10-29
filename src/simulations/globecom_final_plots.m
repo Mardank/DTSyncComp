@@ -29,7 +29,7 @@ load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_param
     'range_compratio_max', 'avg_utility_leader_over_compratio_max', ...
     'legend_labels', 'map_plotting');
 
-plot_order = [2 4 5 1 3];
+plot_order = [2 4 5 3 1];
 
 fig_T_over_compratio_max = figure(1);
 fig_T_over_compratio_max = plot_metrics_vs_param( ...
@@ -94,18 +94,23 @@ fig_time_distortion_twosided = plot_time_distortion_dual_axis( ...
     avg_T_over_compratio_max([1, 5, 7, 9:2:30], plot_id), ...
     avg_distortion_over_compratio_max([1, 5, 7, 9:2:30], plot_id), ...
     "max compression ratio $\beta^\mathrm{max}$", ...
-    'LegendLocation', 'southeast', ...
+    'LegendLocation', 'east', ...
     'LineWidth', 1.5, ...
     'MarkerSize', 8, ...
     'FigureHandle', fig_time_distortion_twosided);
 
 hold on
-xlim([0 24])
+xlim([0 23])
+
+yyaxis right
+ylim([-0.1 2.5])
+yyaxis left
+ylim([-2.4 60])
 
 fig_time_distortion_twosided.Position(4) = 360;
 
-ldg_time_distortion = findobj(gcf, 'Type', 'Legend');
-ldg_time_distortion.Position(2) = ldg_time_distortion.Position(2) + 0.065;
+% ldg_time_distortion = findobj(gcf, 'Type', 'Legend');
+% ldg_time_distortion.Position(2) = ldg_time_distortion.Position(2) + 0.065;
 
 save_figure_globecom_folder(fig_time_distortion_twosided, base_path_two, file_name_distortion_twosided)
 
@@ -150,7 +155,7 @@ fig_gain_over_compratio_max = plot_metrics_vs_param( ...
     'FigureHandle', fig_gain_over_compratio_max);
 
 ylim([0 41])
-xlim([0 24])
+xlim([0 23])
 
 fig_gain_over_compratio_max.Position(4) = 360;
 
@@ -219,42 +224,52 @@ save_figure_globecom_folder(fig_T_over_bandwidth, base_path_two, file_name_bandw
 %% Plot the avg. iterations and runtime over the number of sensors K
 file_name_K = 'var_K_convergence';
 
-load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_parameters\var_K\var_K_convergence_MC500.mat', ...
-    'range_K', 'avg_iterations_over_K', 'avg_runtimes_cvx_over_K');
+load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_parameters\var_K\var_K_convergence.mat', ...
+    'range_K', 'avg_iterations_over_K', 'avg_runtimes_cvx_over_K', 'avg_runtimes_stackelberg_over_K');
 
 fig_iter_runtime_over_K = figure(7);
 clf(fig_iter_runtime_over_K);
 
 % Create two-sided plot with iterations on left and runtime on right
 yyaxis left
-plot(range_K, avg_iterations_over_K, '-o', ...
+plot(range_K, avg_iterations_over_K(:, 2), '-o', ...
     'LineWidth', 2, ...
     "MarkerSize", 10)
 ylabel('Avg. number of iterations', 'Interpreter', 'latex', 'FontSize', 10)
-ylim([0, max(avg_iterations_over_K) * 1.1])
+ylim([0, 10])
 
 yyaxis right
-plot(range_K, avg_runtimes_cvx_over_K, '-s', ...
+plot(range_K, avg_runtimes_cvx_over_K(:, 2), '-s', ...
     'LineWidth', 2, ...
     "MarkerSize", 10)
 ylabel('Avg. runtime (s)', 'Interpreter', 'latex', 'FontSize', 10)
-ylim([0, max(avg_runtimes_cvx_over_K) * 1.1])
+
+hold on
+grid on
+box on
+
+plot(range_K, avg_runtimes_stackelberg_over_K(:, 2), '--*', 'LineWidth', 1.5, 'MarkerSize', 10)
+ylabel('Average Runtime (s)', 'Interpreter', 'latex', 'FontSize', 12)
+ylim([0, 140])
 
 % Common x-axis
 xlabel('Number of Sensors $K$', 'Interpreter', 'latex')
-xlim([0, max(range_K) + 2])
+xlim([0, max(range_K) + 4])
 
 % Add grid
 grid on
 box on
 
 % Add legend
-legend({'Iterations', 'Runtime'}, 'Interpreter', 'latex', 'Location', 'west')
+legend({'Iterations', 'Runtime per iteration', 'Total runtime'}, 'Interpreter', 'latex', 'Location', 'east')
 
 fontsize(fig_iter_runtime_over_K, scale=1.75);
 
 % Adjust figure size for better visibility
 fig_iter_runtime_over_K.Position(4)= 460;
+
+ldg_ps_convergence = findobj(gcf, 'Type', 'Legend');
+ldg_ps_convergence.Position(2) = ldg_ps_convergence.Position(2) - 0.18;
 
 save_figure_globecom_folder(fig_iter_runtime_over_K, base_path_two, file_name_K)
 

@@ -40,6 +40,7 @@ function res_out = mc_evaluation(sim_struct)
     
     iteration_stackelberg = zeros(MC_max, 1);
     runtimes_cvx = zeros(MC_max, 1);
+    runtimes_stackelberg = zeros(MC_max, 1);
 
     % Store the last result struct from the final trial only
     result_leader_last = [];
@@ -58,7 +59,15 @@ function res_out = mc_evaluation(sim_struct)
     while mc_iter <= MC_max
         % try 
             %% Run Stackelberg (or baseline) algorithm for current realization
+            if sim_struct.sim_setting.save_runtimes
+                tic;
+            end
+            
             res_out = stackelberg_algorithm(sim_struct);
+
+            if sim_struct.sim_setting.save_runtimes
+                stackelberg_toc = toc;
+            end
 
             if sim_struct.sim_setting.print_final_result
                 % fprintf('\tT_total(l = %d) = %f;\n', res_out.num_iteration, res_out.T_opt);
@@ -84,6 +93,7 @@ function res_out = mc_evaluation(sim_struct)
             end
             if sim_struct.sim_setting.save_runtimes && isfield(res_out, 'runtimes_over_l')
                 runtimes_cvx(mc_iter) = mean(res_out.runtimes_over_l);
+                runtimes_stackelberg(mc_iter) =  stackelberg_toc;
             end
 
             T_comp_stackelberg(mc_iter, :) = res_out.result_leader_last.T_compression_k;
@@ -138,6 +148,7 @@ function res_out = mc_evaluation(sim_struct)
 
         if sim_struct.sim_setting.save_runtimes
             res_out.runtimes_cvx = runtimes_cvx;
+            res_out.runtimes_stackelberg = runtimes_stackelberg;
         end
             
 end  
