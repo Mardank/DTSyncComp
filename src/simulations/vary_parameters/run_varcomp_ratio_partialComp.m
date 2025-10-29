@@ -14,7 +14,7 @@ div_scenario = 0.6;
 % Build simulation structure and set simulation controls
 sim_struct = get_complete_struct(K, div_scenario);
 sim_struct.sim_setting.plot_iter_result = false;
-sim_struct.sim_setting.MC_max = 250; % Monte Carlo iterations
+sim_struct.sim_setting.MC_max = 100; % Monte Carlo iterations
 sim_struct.sim_setting.t_step_min = 1e-12; % min time step for stability
 
 % Initialization for dual variable and optional scaling
@@ -33,10 +33,10 @@ variation_max = length(range_compratio_max);
 default_compratio_max_k = sim_struct.sim_env.compression_ratio_max_k;
 
 % Baseline schemes and indices to compute/plot
-list_schemes = ["ps", "ps_no_comp"];
+list_schemes = ["ps", "ps_no_comp", "ps_no_comp"];
 num_schemes = length(list_schemes);
 
-calc_schemes = [1, 2];
+calc_schemes = [1, 2, 3];
 
 % Create result range over variation and schemes
 avg_T_over_compratio_max = zeros(variation_max, num_schemes);
@@ -69,6 +69,11 @@ parfor var_iter = 1:variation_max
         else
             sim_struct_local.sim_setting.allow_partial_compression = false;
         end
+        if bs_iter == 3
+            sim_struct_local.sim_param.compression_percentage = 0;
+            sim_struct_local.sim_env.compression_participants = (zeros(K, 1) ~= 0);
+        end
+        
 
         sim_struct_local.status_string = sprintf('\tVarBeta: iter = %.f/%.f, schemes = %.f/%.f', ...
             var_iter, variation_max, bs_index, length(calc_schemes));
@@ -99,7 +104,7 @@ end
 
 %% Init plotting phase
 % Prepare legend strings and defaults for plotting
-legend_schemes = {'proposed scheme', 'ps - partial compression'};
+legend_schemes = {'proposed scheme', 'ps - partial compression', 'ps - no compression'};
 added_legend = cell(1, length(calc_schemes));
 
 for schemes_iter = 1:length(calc_schemes)

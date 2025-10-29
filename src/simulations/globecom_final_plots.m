@@ -86,7 +86,7 @@ file_name_distortion_twosided = 'var_time_distortion_two_sided_partialComp';
 load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_parameters\var_compratio_max_partialComp\var_compratio_max_partialComp.mat', ...
     'range_compratio_max', 'avg_T_over_compratio_max', 'avg_distortion_over_compratio_max');
 
-plot_id = 1:2;
+plot_id = 1:3;
 
 fig_time_distortion_twosided = figure(3);
 fig_time_distortion_twosided = plot_time_distortion_dual_axis( ...
@@ -100,11 +100,12 @@ fig_time_distortion_twosided = plot_time_distortion_dual_axis( ...
     'FigureHandle', fig_time_distortion_twosided);
 
 hold on
+xlim([0 24])
 
 fig_time_distortion_twosided.Position(4) = 360;
 
 ldg_time_distortion = findobj(gcf, 'Type', 'Legend');
-ldg_time_distortion.Position(2) = ldg_time_distortion.Position(2) + 0.1;
+ldg_time_distortion.Position(2) = ldg_time_distortion.Position(2) + 0.065;
 
 save_figure_globecom_folder(fig_time_distortion_twosided, base_path_two, file_name_distortion_twosided)
 
@@ -117,7 +118,7 @@ load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_param
 % Calculate relative improvement for utility leader (cost)
 % improvement = (baseline - proposed) / baseline
 proposed_scheme_idx = 1; % Index of proposed scheme in calc_schemes
-baseline_schemes_idx = [2, 3, 4, 6]; % Indices of baseline schemes in calc_schemes (no centr in this sweep)
+baseline_schemes_idx = [2, 3, 4, 6]; % Indices of baseline schemes in calc_schemes 
 
 gain_utility_leader = zeros(variation_max, length(baseline_schemes_idx));
 for i = 1:length(baseline_schemes_idx)
@@ -148,7 +149,8 @@ fig_gain_over_compratio_max = plot_metrics_vs_param( ...
     'PlotOrder', [1 2 3 4], ...
     'FigureHandle', fig_gain_over_compratio_max);
 
-ylim([-1 41])
+ylim([0 41])
+xlim([0 24])
 
 fig_gain_over_compratio_max.Position(4) = 360;
 

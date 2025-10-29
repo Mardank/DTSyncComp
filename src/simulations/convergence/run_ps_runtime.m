@@ -156,7 +156,7 @@ ylabel('Average Number of Iterations', 'Interpreter', 'latex', 'FontSize', 12)
 ylim([0, max(avg_iterations_over_K(:, 2)) * 1.1])
 
 yyaxis right
-plot(range_K, avg_runtimes_cvx_over_K, 'r-s', 'LineWidth', 2, 'MarkerSize', 6)
+plot(range_K, avg_runtimes_cvx_over_K, 'LineWidth', 2, 'MarkerSize', 6)
 ylabel('Average Runtime (s)', 'Interpreter', 'latex', 'FontSize', 12)
 ylim([0, max(avg_runtimes_cvx_over_K(:)) * 1.1])
 
@@ -169,7 +169,7 @@ grid on
 
 % Add legend
 legend({'Iterations', 'Runtime - centralized solution', 'Runtime - proposed scheme'}, ...
-    'Interpreter', 'latex', 'FontSize', 11, 'Location', 'west')
+    'Interpreter', 'latex', 'FontSize', 11, 'Location', 'east')
 
 % Set title
 title('Convergence Metrics vs. Number of Sensors', 'Interpreter', 'latex', 'FontSize', 14)
