@@ -18,8 +18,8 @@ function fig = plot_metrics_vs_param(x_vals, data_matrix, legend_labels, x_label
     addParameter(p, 'LegendLocation', 'best');
     addParameter(p, 'FigureHandle', []);
     addParameter(p, 'LineStyleMap', []);
-    addParameter(p, 'LegendFontSize', 12);
-    addParameter(p, 'FontScale', 1.5);
+    addParameter(p, 'LegendFontSize', 14);
+    addParameter(p, 'FontSizeAxis', 15);
     addParameter(p, 'LineWidth', 1.5);
     addParameter(p, 'MarkerSize', 6);
     addParameter(p, 'PlotOrder', []);
@@ -96,7 +96,7 @@ function fig = plot_metrics_vs_param(x_vals, data_matrix, legend_labels, x_label
     lgd = legend(h, 'Location', p.Results.LegendLocation, 'FontSize', p.Results.LegendFontSize);
 
     try
-        fontsize(fig, scale=p.Results.FontScale);
+        fontsize(fig, p.Results.FontSizeAxis, "points");
     catch
         % If fontsize utility is unavailable, skip gracefully
     end

@@ -14,6 +14,8 @@ function fig = plot_time_distortion_dual_axis(x_vals, time_vec, distortion_vec, 
     addParameter(p, 'LegendLocation', 'best');
     addParameter(p, 'LeftYLabel', 'completion time');
     addParameter(p, 'RightYLabel', 'distortion measure');
+    addParameter(p, 'LegendFontSize', 12);
+    addParameter(p, 'FontSizeAxis', 15);
     addParameter(p, 'LineWidth', 1.25);
     addParameter(p, 'MarkerSize', 6);
     addParameter(p, 'FigureHandle', []);
@@ -84,15 +86,17 @@ function fig = plot_time_distortion_dual_axis(x_vals, time_vec, distortion_vec, 
         'MarkerSize', p.Results.MarkerSize, ...
         'DisplayName', '$\max_{k} D_k(\beta_k) ~|~ 0\%$');
 
-    try
-        fontsize(fig, scale=1.5);
-    catch
-    end
 
-    lgd = legend(h, 'Location', p.Results.LegendLocation, 'FontSize', 12);
+    lgd = legend(h, 'Location', p.Results.LegendLocation, 'FontSize', p.Results.LegendFontSize);
     try
         pos = lgd.Position;
     catch
+    end
+
+    try
+        fontsize(fig, p.Results.FontSizeAxis, "points");
+    catch
+        % If fontsize utility is unavailable, skip gracefully
     end
 end
 

@@ -143,12 +143,12 @@ legend_labels = added_legend;
 map_plotting = [1, 2]; % style index mapping
 plot_order = [2 3 4 5 1]; % plotting order of series
 
-%% Save the workspace
-% Figures and .mat saved under results/vary_parameters/var_K and results/plots_globecom/var_K for pub-ready plots
-save(fullfile(base_path, [file_name_K, '.mat']))
-
 %% Plot the avg. iterations and runtime over the number of sensors K
 file_name_K = 'var_K_convergence';
+
+% Save the workspace
+% Figures and .mat saved under results/vary_parameters/var_K and results/plots_globecom/var_K for pub-ready plots
+save(fullfile(base_path, [file_name_K, '.mat']))
 
 fig_iter_runtime_over_K = figure(1);
 clf(fig_iter_runtime_over_K);
