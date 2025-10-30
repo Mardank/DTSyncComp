@@ -49,27 +49,27 @@ function fig = plot_time_distortion_dual_axis(x_vals, time_vec, distortion_vec, 
     xlabel(x_label)
 
     yyaxis left
-    h(1) = plot(x_vals, time_vec(:,1), "-x", ...
+    h(1) = plot(x_vals, time_vec(:,1), "-o", ...
         'LineWidth', p.Results.LineWidth, ...
         'MarkerSize', p.Results.MarkerSize, ...
         'DisplayName', '$T_k^\mathrm{total}$');
     ylabel(p.Results.LeftYLabel)
 
     yyaxis right
-    h(2) = plot(x_vals, distortion_vec(:,1), "-x", ...
+    h(2) = plot(x_vals, distortion_vec(:,1), "-o", ...
         'LineWidth', p.Results.LineWidth, ...
         'MarkerSize', p.Results.MarkerSize, ...
         'DisplayName', '$\max_{k} D_k(\beta_k)$');
     ylabel(p.Results.RightYLabel)
 
     yyaxis left
-    h(3) = plot(x_vals, time_vec(:,2), "-o", ...
+    h(3) = plot(x_vals, time_vec(:,2), "-x", ...
         'LineWidth', p.Results.LineWidth, ...
         'MarkerSize', p.Results.MarkerSize, ...
         'DisplayName', '$T_k^\mathrm{total} ~|~ 70\%$');
 
     yyaxis right
-    h(4) = plot(x_vals, distortion_vec(:,2), "-o", ...
+    h(4) = plot(x_vals, distortion_vec(:,2), "-x", ...
         'LineWidth', p.Results.LineWidth, ...
         'MarkerSize', p.Results.MarkerSize, ...
         'DisplayName', '$\max_{k} D_k(\beta_k) ~|~ 70\%$');
@@ -87,17 +87,17 @@ function fig = plot_time_distortion_dual_axis(x_vals, time_vec, distortion_vec, 
         'DisplayName', '$\max_{k} D_k(\beta_k) ~|~ 0\%$');
 
 
+    try
+        fontsize(fig, p.Results.FontSizeAxis, "points");
+    catch
+        % If fontsize utility is unavailable, skip gracefully
+    end
     lgd = legend(h, 'Location', p.Results.LegendLocation, 'FontSize', p.Results.LegendFontSize);
     try
         pos = lgd.Position;
     catch
     end
 
-    try
-        fontsize(fig, p.Results.FontSizeAxis, "points");
-    catch
-        % If fontsize utility is unavailable, skip gracefully
-    end
 end
 
 

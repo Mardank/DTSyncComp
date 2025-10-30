@@ -90,7 +90,7 @@ fig_time_distortion_twosided = plot_time_distortion_dual_axis( ...
 hold on
 xlim([0 23])
 
-tmp_x_max_time = 45;
+tmp_x_max_time = 60;
 yyaxis right
 ylim([-0.1 2.5])
 yyaxis left
@@ -99,58 +99,57 @@ ylim([-tmp_x_max_time/2.5*0.1 tmp_x_max_time])
 fig_time_distortion_twosided.Position(3) = 480;
 fig_time_distortion_twosided.Position(4) = 480;
 
-
 ldg_time_distortion = findobj(gcf, 'Type', 'Legend');
 ldg_time_distortion.Position(2) = ldg_time_distortion.Position(2) - 0.075;
 
 save_figure_globecom_folder(fig_time_distortion_twosided, base_path_two, file_name_distortion_twosided)
 
 %% Plot the gain of proposed scheme vs baseline schemes (relative improvement)
-% file_name_gain = 'var_compratio_max_gain';
-% 
-% load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_parameters\var_compratio_max\var_compratio_max_MC500.mat', ...
-%     'variation_max');
-% 
-% % Calculate relative improvement for utility leader (cost)
-% % improvement = (baseline - proposed) / baseline
-% proposed_scheme_idx = 1; % Index of proposed scheme in calc_schemes
-% baseline_schemes_idx = [2, 3, 4, 6]; % Indices of baseline schemes in calc_schemes 
-% 
-% gain_utility_leader = zeros(variation_max, length(baseline_schemes_idx));
-% for i = 1:length(baseline_schemes_idx)
-%     baseline_idx = baseline_schemes_idx(i);
-%     gain_utility_leader(:, i) = (avg_utility_leader_over_compratio_max(:, baseline_idx) - ...
-%                                 avg_utility_leader_over_compratio_max(:, proposed_scheme_idx)) ./ ...
-%                                 avg_utility_leader_over_compratio_max(:, baseline_idx);
-% end
-% 
-% % Create legend for gain plot (excluding proposed scheme)
-% gain_legend_labels = legend_labels(baseline_schemes_idx);
-% for i = 1:length(gain_legend_labels)
-%     gain_legend_labels{i} = ['vs ' gain_legend_labels{i}];
-% end
-% 
-% fig_gain_over_compratio_max = figure(4);
-% fig_gain_over_compratio_max = plot_metrics_vs_param( ...
-%     range_compratio_max([1, 7, 9:2:30]).', ...
-%     gain_utility_leader([1, 7, 9:2:30], :) * 100, ...
-%     gain_legend_labels, ...
-%     "max compression ratio $\beta^\mathrm{max}$", ...
-%     "relative gain (\%)", ...
-%     'XScale', 'linear', ...
-%     'LegendLocation', 'northeast', ...
-%     'MarkerSize', 8, ...
-%     'LineWidth', 1.75, ...
-%     'LineStyleMap', [2 3 4 5], ...
-%     'PlotOrder', [1 2 3 4], ...
-%     'FigureHandle', fig_gain_over_compratio_max);
-% 
-% ylim([0 41])
-% xlim([0 23])
-% 
-% fig_gain_over_compratio_max.Position(4) = 360;
-% 
-% save_figure_globecom_folder(fig_gain_over_compratio_max, base_path_two, file_name_gain)
+file_name_gain = 'var_compratio_max_gain';
+
+load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_parameters\var_compratio_max\var_compratio_max_MC500.mat', ...
+    'variation_max');
+
+% Calculate relative improvement for utility leader (cost)
+% improvement = (baseline - proposed) / baseline
+proposed_scheme_idx = 1; % Index of proposed scheme in calc_schemes
+baseline_schemes_idx = [2, 3, 4, 6]; % Indices of baseline schemes in calc_schemes 
+
+gain_utility_leader = zeros(variation_max, length(baseline_schemes_idx));
+for i = 1:length(baseline_schemes_idx)
+    baseline_idx = baseline_schemes_idx(i);
+    gain_utility_leader(:, i) = (avg_utility_leader_over_compratio_max(:, baseline_idx) - ...
+                                avg_utility_leader_over_compratio_max(:, proposed_scheme_idx)) ./ ...
+                                avg_utility_leader_over_compratio_max(:, baseline_idx);
+end
+
+% Create legend for gain plot (excluding proposed scheme)
+gain_legend_labels = legend_labels(baseline_schemes_idx);
+for i = 1:length(gain_legend_labels)
+    gain_legend_labels{i} = ['vs ' gain_legend_labels{i}];
+end
+
+fig_gain_over_compratio_max = figure(4);
+fig_gain_over_compratio_max = plot_metrics_vs_param( ...
+    range_compratio_max([1, 7, 9:2:30]).', ...
+    gain_utility_leader([1, 7, 9:2:30], :) * 100, ...
+    gain_legend_labels, ...
+    "max compression ratio $\beta^\mathrm{max}$", ...
+    "relative gain (\%)", ...
+    'XScale', 'linear', ...
+    'LegendLocation', 'northeast', ...
+    'MarkerSize', 8, ...
+    'LineWidth', 1.75, ...
+    'LineStyleMap', [2 3 4 5], ...
+    'PlotOrder', [1 2 3 4], ...
+    'FigureHandle', fig_gain_over_compratio_max);
+
+ylim([0 41])
+xlim([0 23])
+
+fig_gain_over_compratio_max.Position(4) = 360;
+
+save_figure_globecom_folder(fig_gain_over_compratio_max, base_path_two, file_name_gain)
 
 %% Plot the avg. completion time over the transmit complexity 
 file_name_complexity = 'var_complexity';
@@ -215,7 +214,7 @@ save_figure_globecom_folder(fig_T_over_bandwidth, base_path_two, file_name_bandw
 %% Plot the avg. iterations and runtime over the number of sensors K
 file_name_K = 'var_K_convergence';
 
-load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_parameters\var_K\var_K_convergence.mat', ...
+load('C:\Users\mk9zd\Documents\MATLAB\compression-stackelberg\results\vary_parameters\var_K\var_run_convergenve_new.mat', ...
     'range_K', 'avg_iterations_over_K', 'avg_runtimes_cvx_over_K', 'avg_runtimes_stackelberg_over_K');
 
 fig_iter_runtime_over_K = figure(5);
@@ -243,7 +242,7 @@ plot(range_K, avg_runtimes_stackelberg_over_K(:, 2), '--*', ...
     'LineWidth', final_LineWidth, ...
     'MarkerSize', final_MarkerSize)
 ylabel('avg. runtime (s)', 'Interpreter', 'latex', 'FontSize', final_FontSizeAxis)
-ylim([0, 140])
+ylim([0, 70])
 
 % Common x-axis
 xlabel('number of sensors $K$', 'Interpreter', 'latex')
